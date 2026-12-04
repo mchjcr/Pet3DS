@@ -134,6 +134,21 @@ Updating the app does not replace the active HOME patch until you tap Apply.
 To check Luma's game patching setting, hold SELECT at startup, enable it, and
 press START to save.
 
+### Disable pets after a crash
+
+If the app opens, tap **Stock** and restart. If HOME crashes before you can open
+the app, turn the console off, hold **SELECT** at startup, uncheck **Enable game
+patching**, and press **START**. This disables loading the Pet3DS patch, along
+with patches for other titles.
+
+To remove only the active HOME patch, move `/luma/titles/0004003000008F02/` to a
+backup outside `/luma/titles/`. Also move any pending
+`/3ds/Pet3DS/home-operation.bin` before reopening Pet3DS, since automatic recovery
+can restore an old patch. Keep your selection and existing backups. Uninstalling
+the CIA does not remove the HOME patch. See the
+[full recovery procedure](docs/troubleshooting.md), including when to re-enable
+game patching.
+
 ## Building
 
 Install devkitARM, libctru, citro2d, citro3d, and tex3ds through devkitPro. Supply
@@ -202,6 +217,7 @@ hardware verification. Detailed development results and crash analysis are in
 ## Documentation
 
 - [Installation and console QR download](docs/installation.md)
+- [Disabling pets and recovering from crashes](docs/troubleshooting.md)
 - [HOME engine and installer](docs/home-integration.md)
 - [Animation coverage](docs/animation-coverage.md)
 - [Recording a console demonstration](docs/video-demo.md)

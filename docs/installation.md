@@ -80,3 +80,18 @@ To restore the original HOME Menu, tap **Stock** and restart. Your selection is
 kept so you can apply it again later. Configuration and recovery files are in
 `/3ds/Pet3DS/`; keep that directory when updating or switching formats. Updating
 the app does not replace the active HOME patch until you tap **Apply** again.
+
+## Crashes or a HOME boot loop
+
+If Pet3DS still opens, tap **Stock** and restart. If HOME cannot load, turn the
+console off, hold **SELECT** at startup, uncheck **Enable game patching**, and
+press **START**. This stops the HOME patch from loading and temporarily disables
+patching for other titles too.
+
+For permanent removal, move `/luma/titles/0004003000008F02/` out of the active
+titles directory. Before opening Pet3DS again, also move any pending
+`/3ds/Pet3DS/home-operation.bin` journal so automatic recovery cannot restore an
+older patch. Keep your selection and backups. Follow the full
+[manual cleanup and recovery instructions](troubleshooting.md) before
+re-enabling game patching. Uninstalling the CIA or deleting the 3DSX alone does
+not remove the active HOME patch.

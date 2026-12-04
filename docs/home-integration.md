@@ -163,6 +163,13 @@ distinguishes completed activation, interrupted activation, and stock
 restoration. Restoring stock moves the patch out of Luma's loading path and
 keeps the pet selection.
 
+For manual crash recovery, disable Luma's game patching and move the active
+title folder out of `/luma/titles/`. Move the pending journal before reopening
+Pet3DS: `homeRecover` can restore a backup when the active folder is absent
+and an interrupted Apply operation is recorded. The
+[user recovery instructions](troubleshooting.md) cover the exact paths and
+cleanup order.
+
 The app and earlier single-dog patch were confirmed on hardware on December 3,
 2026. The new installer was verified with sanitizers through its C functions,
 including migration, writing, reconfiguration, errors, and recovery. The package

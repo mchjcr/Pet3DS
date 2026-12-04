@@ -8,6 +8,7 @@
 - Added a direct FBI QR pointing to the latest CIA download.
 - Documented CIA/FBI and 3DSX/Universal-Updater installation separately.
 - Included both formats and the CIA validation report in release packaging.
+- Documented Stock restoration and manual crash recovery, including Luma settings and pending journals.
 
 CIA installation, HOME launch, Apply, and Stock have not yet been verified on hardware.
 The pet engine and app code are shared with the existing 3DSX build.

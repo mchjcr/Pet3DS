@@ -25,6 +25,8 @@ instructions, and license notices. Both executable formats are also uploaded
 individually. The `.elf` remains a local debugging artifact. `SHA256SUMS.txt`
 lists hashes for all downloadable assets. `CIA-VALIDATION.json` contains the
 package inspection results and hardware validation status.
+`RECOVERY.md` is included in the ZIP and as a separate release asset so crash
+recovery instructions are available even when the app cannot open.
 
 The tool updates `distribution/Pet3DS.unistore` and generates two QR images:
 

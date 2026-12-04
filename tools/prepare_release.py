@@ -57,7 +57,9 @@ def main():
     shutil.copy2(ROOT / "build/cia/validation.json", output / "CIA-VALIDATION.json")
     shutil.copy2(ROOT / "romfs/home/PET-CREDITS.txt", output)
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", output)
-    shutil.copy2(ROOT / "docs/installation.md", output / "INSTALL.md")
+    installation = (ROOT / "docs/installation.md").read_text()
+    (output / "INSTALL.md").write_text(installation.replace("](troubleshooting.md)", "](RECOVERY.md)"))
+    shutil.copy2(ROOT / "docs/troubleshooting.md", output / "RECOVERY.md")
     if (ROOT / "LICENSE").is_file():
         shutil.copy2(ROOT / "LICENSE", output)
 
@@ -113,7 +115,7 @@ def main():
         for name in ("download-qr.png", "fbi-qr.png"):
             package.write(output / name, "images/" + name)
         package.write(output / "PET-CREDITS.txt", "3ds/Pet3DS/PET-CREDITS.txt")
-        for name in ("INSTALL.md", "THIRD_PARTY_NOTICES.md", "LICENSE"):
+        for name in ("INSTALL.md", "RECOVERY.md", "THIRD_PARTY_NOTICES.md", "LICENSE"):
             if (output / name).is_file():
                 package.write(output / name, name)
     sums = [sha256(path.read_bytes()).hexdigest() + "  " + path.name
