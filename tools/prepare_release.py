@@ -58,7 +58,10 @@ def main():
     shutil.copy2(ROOT / "romfs/home/PET-CREDITS.txt", output)
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", output)
     installation = (ROOT / "docs/installation.md").read_text()
-    (output / "INSTALL.md").write_text(installation.replace("](troubleshooting.md)", "](RECOVERY.md)"))
+    installation = installation.replace("](troubleshooting.md)", "](RECOVERY.md)")
+    installation = installation.replace("](../README.md#compatibility-and-requirements)",
+                                        "](" + home + "#compatibility-and-requirements)")
+    (output / "INSTALL.md").write_text(installation)
     shutil.copy2(ROOT / "docs/troubleshooting.md", output / "RECOVERY.md")
     if (ROOT / "LICENSE").is_file():
         shutil.copy2(ROOT / "LICENSE", output)

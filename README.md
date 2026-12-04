@@ -4,7 +4,8 @@
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
 
 Add animated [VS Code Pets](https://github.com/tonybaloney/vscode-pets) to the
-HOME Menu of a New Nintendo 3DS. Choose and preview your pets in the graphical
+HOME Menu of USA-region Nintendo 3DS systems, including Old and New models in
+standard and XL sizes. Choose and preview your pets in the graphical
 app, then tap **Apply** to install the engine and HOME patch automatically.
 Restart the console to see your selection.
 
@@ -14,15 +15,31 @@ use automatic behavior or a fixed animation. Cats, squirrels, and Totoro can
 climb the left edge. Moving pets can respond to console tilt, and pets with a
 swipe animation occasionally perform it during their natural sequence.
 
-## Requirements
+## Compatibility and requirements
 
-- New Nintendo 3DS with Luma3DS.
+- USA-region Nintendo 3DS with Luma3DS; target models are listed below.
 - FBI for the CIA format, or Homebrew Launcher for the 3DSX format.
 - HOME USA title `0004003000008F02`, version `30720`.
 - **Enable game patching** enabled in Luma's configuration.
 
 The app checks the HOME version before applying the patch. Other regions and
 versions require their own profiles.
+
+| Family | Target models |
+| --- | --- |
+| Old 3DS | Nintendo 3DS, Nintendo 3DS XL |
+| New 3DS | New Nintendo 3DS, New Nintendo 3DS XL |
+
+**New 3DS hardware has been tested. Old 3DS compatibility is expected from the
+matching HOME code and resources, and still needs a console test.** The
+[Old 3DS update report](https://yls8.mtheall.com/ninupdates/titlelist.php?date=2023-05-23_00-00-33&sys=ctr&reg=E&tid=0004003000008F02)
+and [New 3DS update report](https://yls8.mtheall.com/ninupdates/titlelist.php?date=2023-05-23_00-00-41&sys=ktr&reg=E&tid=0004003000008F02)
+list the same USA HOME title and version; their ExeFS and RomFS hashes also
+match. The app uses the 268 MHz CPU setting and Legacy memory mode.
+
+Standard and XL screens use the same pixel coordinates: 400×240 for the upper
+screen per eye and 320×240 for the lower screen. XL changes the physical screen
+size, so pet positions and edge alignment stay the same.
 
 ## Download
 

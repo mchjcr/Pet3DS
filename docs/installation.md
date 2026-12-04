@@ -1,9 +1,16 @@
 # Installation
 
-Pet3DS requires a New Nintendo 3DS with Luma3DS and HOME USA title
+Pet3DS targets USA-region Nintendo 3DS, Nintendo 3DS XL, New Nintendo 3DS, and
+New Nintendo 3DS XL systems with Luma3DS and HOME USA title
 `0004003000008F02`, version `30720`. Enable **Enable game patching** in Luma's
 configuration: hold SELECT while turning on the console, enable the setting,
 and press START to save.
+
+Hardware operation has been confirmed on New 3DS. Old 3DS compatibility is
+expected because the supported HOME code and resources match, but still needs
+testing on an Old console. Standard and XL models use the same pixel
+coordinates, so pet placement is unaffected by the physical screen size. See
+the [compatibility details](../README.md#compatibility-and-requirements).
 
 Choose either format. Both contain the same pet engine and resources, use the
 same saved selection, and provide Apply and Stock restoration.
