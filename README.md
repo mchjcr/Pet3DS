@@ -30,8 +30,7 @@ versions require their own profiles.
 | Old 3DS | Nintendo 3DS, Nintendo 3DS XL |
 | New 3DS | New Nintendo 3DS, New Nintendo 3DS XL |
 
-**New 3DS hardware has been tested. Old 3DS compatibility is expected from the
-matching HOME code and resources, and still needs a console test.** The
+**Tested on New 3DS and Escorpion73849’s Old 3DS (o3DS).** The
 [Old 3DS update report](https://yls8.mtheall.com/ninupdates/titlelist.php?date=2023-05-23_00-00-33&sys=ctr&reg=E&tid=0004003000008F02)
 and [New 3DS update report](https://yls8.mtheall.com/ninupdates/titlelist.php?date=2023-05-23_00-00-41&sys=ktr&reg=E&tid=0004003000008F02)
 list the same USA HOME title and version; their ExeFS and RomFS hashes also

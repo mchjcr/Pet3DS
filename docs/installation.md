@@ -6,9 +6,8 @@ New Nintendo 3DS XL systems with Luma3DS and HOME USA title
 configuration: hold SELECT while turning on the console, enable the setting,
 and press START to save.
 
-Hardware operation has been confirmed on New 3DS. Old 3DS compatibility is
-expected because the supported HOME code and resources match, but still needs
-testing on an Old console. Standard and XL models use the same pixel
+Hardware operation has been confirmed on New 3DS and Escorpion73849’s Old 3DS
+(o3DS). Standard and XL models use the same pixel
 coordinates, so pet placement is unaffected by the physical screen size. See
 the [compatibility details](../README.md#compatibility-and-requirements).
 
