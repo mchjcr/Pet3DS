@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.1 — December 4, 2026
+
+- Added an installable `Pet3DS.cia` alongside the Homebrew Launcher format.
+- Added `make cia`, versioned HOME metadata, SD access, and AM title-query permissions.
+- Added pinned tool setup and CIA inspection of code, all 927 resources, hashes, and permissions.
+- Added a direct FBI QR pointing to the latest CIA download.
+- Documented CIA/FBI and 3DSX/Universal-Updater installation separately.
+- Included both formats and the CIA validation report in release packaging.
+
+CIA installation, HOME launch, Apply, and Stock have not yet been verified on hardware.
+The pet engine and app code are shared with the existing 3DSX build.
+
 ## v1.0.0 — December 4, 2026
 
 - First public release with an English graphical interface and documentation.

@@ -8,5 +8,7 @@ romfs/
 *.elf
 *.map
 *.smdh
+*.cia
+*.cxi
 __pycache__/
 .DS_Store

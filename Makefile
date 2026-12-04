@@ -14,6 +14,7 @@ APP_TITLE := Pet3DS
 APP_DESCRIPTION := Configure your pets for Nintendo 3DS
 APP_AUTHOR := Pet3DS
 export APP_TITLE APP_DESCRIPTION APP_AUTHOR
+CIA_VERSION ?= 1.0.1
 
 ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH)
@@ -33,7 +34,7 @@ export LD := $(CC)
 export _3DSXDEPS := $(OUTPUT).smdh
 export _3DSXFLAGS := --smdh=$(OUTPUT).smdh --romfs=$(CURDIR)/romfs
 
-.PHONY: all assets clean
+.PHONY: all assets cia clean
 all: assets
 	@mkdir -p $(BUILD)
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
@@ -43,8 +44,11 @@ assets:
 	$(PYTHON) tools/build_home_support.py
 	$(PYTHON) tools/build_ui_assets.py
 
+cia: all
+	$(PYTHON) tools/build_cia.py --version $(CIA_VERSION)
+
 clean:
-	rm -rf $(BUILD) $(TARGET).3dsx $(TARGET).smdh $(TARGET).elf $(TARGET).map
+	rm -rf $(BUILD) $(TARGET).3dsx $(TARGET).smdh $(TARGET).elf $(TARGET).map Pet3DS.cia
 else
 $(OUTPUT).3dsx: $(OUTPUT).elf $(_3DSXDEPS)
 $(OUTPUT).elf: $(OFILES)

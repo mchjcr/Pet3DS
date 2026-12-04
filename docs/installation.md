@@ -1,47 +1,82 @@
 # Installation
 
-Pet3DS requires a New Nintendo 3DS with Luma3DS, Homebrew Launcher, and HOME USA
-title `0004003000008F02`, version `30720`. Enable **Enable game patching** in
-Luma's configuration: hold SELECT while turning on the console, enable the
-setting, and press START to save.
+Pet3DS requires a New Nintendo 3DS with Luma3DS and HOME USA title
+`0004003000008F02`, version `30720`. Enable **Enable game patching** in Luma's
+configuration: hold SELECT while turning on the console, enable the setting,
+and press START to save.
 
-## Download on the console
+Choose either format. Both contain the same pet engine and resources, use the
+same saved selection, and provide Apply and Stock restoration.
+
+| Format | How to install | How to open |
+| --- | --- | --- |
+| `.cia` | FBI, from a direct QR or an SD card file | Pet3DS icon in HOME |
+| `.3dsx` | Universal-Updater or copy files to the SD card | Homebrew Launcher |
+
+The CIA is a new packaging option. Its contents and permissions have passed
+computer checks; FBI installation, launch from HOME, Apply, and Stock still
+need verification on hardware. The existing three-pet hardware result covers
+the `.3dsx` build, not an installed CIA.
+
+## Option 1: CIA with FBI
+
+Open **FBI → Remote Install → Scan QR Code**, scan this code, and confirm the
+installation. Exit FBI and open **Pet3DS** from the HOME Menu. Homebrew Launcher
+is not required to launch the installed app.
+
+![Install Pet3DS directly with FBI](images/fbi-qr.png)
+
+The QR points directly to the latest CIA:
+<https://github.com/mchjcr/Pet3DS/releases/latest/download/Pet3DS.cia>.
+It downloads an installable CIA, not a web page or UniStore. The same QR can be
+used to install future updates of this title.
+
+For installation from an SD card, download `Pet3DS.cia` from
+[Releases](https://github.com/mchjcr/Pet3DS/releases/latest), put it in `/cias/`,
+and select it in **FBI → SD → cias → Pet3DS.cia → Install and delete CIA**.
+The title ID is `000400000F37D300` and remains the same for updates.
+
+FBI installs the Pet3DS app. It does not apply the HOME pet patch; use Apply
+inside Pet3DS afterward.
+
+## Option 2: 3DSX with Homebrew Launcher
 
 Install [Universal-Updater](https://universal-team.net/projects/universal-updater)
-if it is not already available. Open Universal-Updater, go to **Settings → Select
-UniStore**, and press **Y** or tap the QR/add button. Scan this QR, add the
+if it is not already available. Open **Universal-Updater → Settings → Select
+UniStore**, then press **Y** or tap the QR/add button. Scan this code, add the
 Pet3DS store, select Pet3DS, and choose **Install Pet3DS (.3dsx)**.
 
-![Scan in Universal-Updater to download Pet3DS](images/download-qr.png)
+![Download the 3DSX with Universal-Updater](images/download-qr.png)
 
-The QR points to the project's UniStore:
+This QR points to the project's UniStore:
 <https://raw.githubusercontent.com/mchjcr/Pet3DS/main/distribution/Pet3DS.unistore>.
-It downloads the release's app, Homebrew Launcher metadata, and credits. Future
-releases can be downloaded by updating the Pet3DS store. This QR is for
-Universal-Updater; FBI's QR installer expects a `.cia` file.
+It downloads the `.3dsx`, Homebrew Launcher metadata, and credits. Open Pet3DS in
+Homebrew Launcher. Update the Pet3DS store to discover future releases.
 
-## Download on a computer
-
-Download the ZIP from the [latest release](https://github.com/mchjcr/Pet3DS/releases/latest)
-and extract it to the SD card root. The app files should be:
+Alternatively, download the ZIP from [Releases](https://github.com/mchjcr/Pet3DS/releases/latest)
+and extract it to the SD card root, or copy `Pet3DS-UI.3dsx` and
+`Pet3DS-UI.smdh` into `/3ds/Pet3DS-UI/`. The ZIP contains both formats:
 
 ```text
+/cias/Pet3DS.cia
 /3ds/Pet3DS-UI/Pet3DS-UI.3dsx
 /3ds/Pet3DS-UI/Pet3DS-UI.smdh
 /3ds/Pet3DS/PET-CREDITS.txt
 ```
 
-You can also download the `.3dsx` and `.smdh` individually and copy them into
-`/3ds/Pet3DS-UI/`. `SHA256SUMS.txt` contains checksums for the release files.
+You only need to install or open the format you prefer. `SHA256SUMS.txt` contains
+checksums for the release files. `CIA-VALIDATION.json` records the CIA content
+and permission checks, with hardware validation marked as pending.
 
 ## Apply pets to HOME
 
-Open **Pet3DS** in Homebrew Launcher. Choose pets in **Catalog**, configure them,
-and tap **Add**. Tap **Apply**, wait for the completion message, and restart the
-console. The app installs the engine, patch, and resources automatically when
-you apply your selection. Opening the app alone does not change HOME.
+Open **Pet3DS** from HOME for the CIA version or from Homebrew Launcher for the
+3DSX version. Choose pets in **Catalog**, configure them, and tap **Add**. Tap
+**Apply**, wait for the completion message, and restart the console. The app
+installs the engine, patch, and resources automatically when you apply your
+selection. Opening the app alone does not change HOME.
 
 To restore the original HOME Menu, tap **Stock** and restart. Your selection is
 kept so you can apply it again later. Configuration and recovery files are in
-`/3ds/Pet3DS/`; keep that directory when updating the app. Updating the app does
-not replace the active HOME patch until you tap **Apply** again.
+`/3ds/Pet3DS/`; keep that directory when updating or switching formats. Updating
+the app does not replace the active HOME patch until you tap **Apply** again.

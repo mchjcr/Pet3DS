@@ -16,7 +16,8 @@ swipe animation occasionally perform it during their natural sequence.
 
 ## Requirements
 
-- New Nintendo 3DS with Luma3DS and Homebrew Launcher.
+- New Nintendo 3DS with Luma3DS.
+- FBI for the CIA format, or Homebrew Launcher for the 3DSX format.
 - HOME USA title `0004003000008F02`, version `30720`.
 - **Enable game patching** enabled in Luma's configuration.
 
@@ -25,14 +26,33 @@ versions require their own profiles.
 
 ## Download
 
-Get the latest compiled app from [Releases](https://github.com/mchjcr/Pet3DS/releases/latest).
-Extract the release ZIP to the SD card root, or copy `Pet3DS-UI.3dsx` and
-`Pet3DS-UI.smdh` into `/3ds/Pet3DS-UI/`. Open **Pet3DS** in Homebrew Launcher.
-The release includes all resources needed by the app.
+Get both compiled formats from [Releases](https://github.com/mchjcr/Pet3DS/releases/latest).
+Both include the same engine and resources and use the same saved selection.
 
-To download directly on the console, open **Universal-Updater → Settings →
-Select UniStore**, press **Y** or tap the QR/add button, and scan this code.
-Select the Pet3DS store and choose **Install Pet3DS (.3dsx)**.
+| Format | Installation | Launch |
+| --- | --- | --- |
+| **CIA** | FBI: direct QR or install `Pet3DS.cia` from the SD card | Pet3DS icon in HOME |
+| **3DSX** | Universal-Updater or copy `.3dsx` and `.smdh` files to the SD card | Homebrew Launcher |
+
+### CIA: install directly with FBI
+
+Open **FBI → Remote Install → Scan QR Code**, scan this code, and confirm.
+Exit FBI and open **Pet3DS** from HOME. Homebrew Launcher is not required for
+this format.
+
+![Install Pet3DS CIA directly with FBI](docs/images/fbi-qr.png)
+
+[Direct CIA download](https://github.com/mchjcr/Pet3DS/releases/latest/download/Pet3DS.cia)
+
+The CIA is a new packaging option. Code, resources, hashes, and permissions have
+passed desktop inspection; installation and execution on hardware remain
+unverified. The existing three-pet hardware test used the 3DSX format.
+
+### 3DSX: Homebrew Launcher
+
+Open **Universal-Updater → Settings → Select UniStore**, press **Y** or tap the
+QR/add button, and scan this code. Select the Pet3DS store and choose
+**Install Pet3DS (.3dsx)**. Open Pet3DS in Homebrew Launcher.
 
 ![Download Pet3DS using Universal-Updater](docs/images/download-qr.png)
 
@@ -40,8 +60,10 @@ Select the Pet3DS store and choose **Install Pet3DS (.3dsx)**.
 [Universal-Updater](https://universal-team.net/projects/universal-updater) ·
 [Pet3DS UniStore](distribution/Pet3DS.unistore)
 
-This QR adds a Universal-Updater store. FBI's QR installer expects a `.cia` file;
-this release uses the Homebrew Launcher `.3dsx` format.
+Alternatively, extract the release ZIP to the SD card root. It contains the CIA
+under `/cias/` and the Homebrew Launcher files under `/3ds/Pet3DS-UI/`. Choose
+the format you prefer; you do not need to install both. FBI installs the app;
+**Apply** inside Pet3DS installs the HOME pet engine and patch.
 
 ## Using the app
 
@@ -134,6 +156,18 @@ assets and behavior references in `assets/vscode-pets/` are pinned to commit
 `c9ed4f736bda011f361e052e252b947928501d68`. Locally imported sprites, Nintendo
 originals, build outputs, and generated RomFS files are excluded from Git.
 
+To also generate `Pet3DS.cia`, install the CIA tools and build:
+
+```sh
+.venv/bin/python tools/setup_cia_tools.py
+make cia CIA_VERSION=1.0.1
+.venv/bin/python tools/check_cia.py
+```
+
+The CIA packages the same ELF and RomFS with HOME metadata and permissions for
+SD access and the existing HOME version query. See [Building a CIA](docs/building-cia.md)
+for tool overrides, title ID, and package validation details.
+
 ## Validation
 
 ```sh
@@ -143,6 +177,7 @@ originals, build outputs, and generated RomFS files are excluded from Git.
 .venv/bin/python tools/check_ui_texture.py
 .venv/bin/python tools/check_native_atlas.py
 .venv/bin/python tools/audit_animations.py
+.venv/bin/python tools/check_cia.py
 ```
 
 Installer tests run production C code with AddressSanitizer and
@@ -154,6 +189,9 @@ coordinates, drawing arguments, registers, the stack, and HOME touch independenc
 UI checks cover editing, cancellation, limits, pagination, unsaved exits, and
 matching drawn controls to touch regions. Desktop UI previews are generated in
 `build/ui-preview/`.
+CIA checks compare the embedded executable and all 927 RomFS resources with the
+build inputs and inspect content hashes, SD permissions, services, and metadata.
+They do not establish that the installed app launches or operates on hardware.
 
 The initial single-dog patch was confirmed on hardware on December 3, 2026.
 A later three-pet selection was confirmed working after atlas compaction.
@@ -168,6 +206,7 @@ hardware verification. Detailed development results and crash analysis are in
 - [Animation coverage](docs/animation-coverage.md)
 - [Recording a console demonstration](docs/video-demo.md)
 - [Preparing a release](docs/publishing.md)
+- [Building and inspecting the CIA](docs/building-cia.md)
 - [Changelog](CHANGELOG.md)
 
 ## License and credits

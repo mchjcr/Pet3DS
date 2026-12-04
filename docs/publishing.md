@@ -2,31 +2,44 @@
 
 Build and validate the app locally with the required original HOME files and
 imported VS Code Pets resources. The source repository does not contain the
-private build inputs.
+private build inputs. Both CIA and 3DSX are included in each release.
 
 ```sh
-make
+.venv/bin/python tools/setup_cia_tools.py
+make cia CIA_VERSION=1.0.1
+.venv/bin/python tools/check_cia.py
 .venv/bin/python tools/check_home_install.py
 .venv/bin/python tools/check_home_native.py
 .venv/bin/python tools/check_ui.py
 .venv/bin/python -m pip install -r requirements-release.txt
-.venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.0
+.venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.1
 ```
 
-Use a new version tag for each release. The packaging tool writes files to
-`build/releases/<version>/`, generates `distribution/Pet3DS.unistore`, and updates
-`docs/images/download-qr.png`. The output directory must not already exist.
+Use a new version tag for each release and match it to `CIA_VERSION`. The
+packaging tool requires a successful CIA validation report whose version and
+hash match the package. Files are written to `build/releases/<version>/`; this
+directory must not already exist.
 
-The ZIP contains the `.3dsx`, `.smdh`, credits, installation instructions, and
-license notices. The `.elf` is a local debugging artifact and is not distributed.
-`SHA256SUMS.txt` lists the hashes of all downloadable assets. The UniStore points
-to versioned release assets; its QR URL remains the same for future releases.
+The ZIP includes `cias/Pet3DS.cia`, the `.3dsx`, `.smdh`, credits, installation
+instructions, and license notices. Both executable formats are also uploaded
+individually. The `.elf` remains a local debugging artifact. `SHA256SUMS.txt`
+lists hashes for all downloadable assets. `CIA-VALIDATION.json` contains the
+package inspection results and hardware validation status.
+
+The tool updates `distribution/Pet3DS.unistore` and generates two QR images:
+
+- `docs/images/fbi-qr.png`: a direct URL to the latest `Pet3DS.cia` for FBI.
+- `docs/images/download-qr.png`: the Pet3DS UniStore URL for Universal-Updater.
+
+Both QR URLs remain stable across releases. The UniStore downloads versioned
+3DSX assets. Keep `Pet3DS.cia` as the CIA asset name so FBI's latest-download URL
+continues to work.
 
 Commit the source, changelog, and generated UniStore before pushing the release
-tag. Upload the files from the version's output directory to the GitHub release,
-with release notes describing the final behavior and validation. Publish it as
-the latest release after checking downloads. When publishing later versions,
-update the store in the same release so Universal-Updater can discover them.
+tag. Upload all files from the version's output directory to a draft GitHub
+release, with notes describing both installation options and validation. Check
+uploaded files and publish it as the latest release. Verify the public CIA
+redirect and UniStore downloads after publishing.
 
 The Pet3DS code license is GPL-3.0-only. Preserve third-party credits and asset
-terms in each release; they are separate from the code license.
+terms in every release; they are separate from the code license.

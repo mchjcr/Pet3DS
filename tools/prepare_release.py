@@ -1,4 +1,4 @@
-"""Package a local build and generate its Universal-Updater store and download QR."""
+"""Package CIA/3DSX builds and generate FBI and Universal-Updater download QRs."""
 
 import argparse
 from datetime import datetime, timezone
@@ -27,9 +27,16 @@ def main():
     if not re.fullmatch(r"v\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?", args.version):
         parser.error("Version must be a semantic version tag, for example v1.0.0")
 
-    for name in (APP + ".3dsx", APP + ".smdh", "romfs/home/PET-CREDITS.txt"):
+    for name in (APP + ".3dsx", APP + ".smdh", "Pet3DS.cia", "romfs/home/PET-CREDITS.txt",
+                 "build/cia/validation.json"):
         if not (ROOT / name).is_file():
-            parser.error("Missing " + name + "; run make first")
+            parser.error("Missing " + name + "; run make cia and tools/check_cia.py first")
+
+    validation = json.loads((ROOT / "build/cia/validation.json").read_text())
+    if validation["status"] != "passed" or validation["version"] != args.version[1:].split("-")[0]:
+        parser.error("CIA validation version does not match the release tag")
+    if validation["cia_sha256"] != sha256((ROOT / "Pet3DS.cia").read_bytes()).hexdigest():
+        parser.error("CIA has changed since validation; rerun tools/check_cia.py")
 
     output = ROOT / "build/releases" / args.version
     if output.exists():
@@ -46,6 +53,8 @@ def main():
 
     for suffix in (".3dsx", ".smdh"):
         shutil.copy2(ROOT / (APP + suffix), output)
+    shutil.copy2(ROOT / "Pet3DS.cia", output)
+    shutil.copy2(ROOT / "build/cia/validation.json", output / "CIA-VALIDATION.json")
     shutil.copy2(ROOT / "romfs/home/PET-CREDITS.txt", output)
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", output)
     shutil.copy2(ROOT / "docs/installation.md", output / "INSTALL.md")
@@ -88,16 +97,21 @@ def main():
     (distribution / "Pet3DS.unistore").write_text(store_text)
     (output / "Pet3DS.unistore").write_text(store_text)
 
-    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
-    qr.add_data(store_url)
-    qr.make(fit=True)
-    qr.make_image(fill_color="black", back_color="white").save(images / "download-qr.png")
-    shutil.copy2(images / "download-qr.png", output)
+    fbi_url = home + "/releases/latest/download/Pet3DS.cia"
+    for name, url in (("download-qr.png", store_url), ("fbi-qr.png", fbi_url)):
+        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
+        qr.add_data(url)
+        qr.make(fit=True)
+        qr.make_image(fill_color="black", back_color="white").save(images / name)
+        shutil.copy2(images / name, output)
 
     archive = output / ("Pet3DS-" + args.version + ".zip")
     with ZipFile(archive, "w", ZIP_DEFLATED) as package:
         for suffix in (".3dsx", ".smdh"):
             package.write(output / (APP + suffix), "3ds/" + APP + "/" + APP + suffix)
+        package.write(output / "Pet3DS.cia", "cias/Pet3DS.cia")
+        for name in ("download-qr.png", "fbi-qr.png"):
+            package.write(output / name, "images/" + name)
         package.write(output / "PET-CREDITS.txt", "3ds/Pet3DS/PET-CREDITS.txt")
         for name in ("INSTALL.md", "THIRD_PARTY_NOTICES.md", "LICENSE"):
             if (output / name).is_file():
@@ -107,7 +121,8 @@ def main():
     (output / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n")
     print("Release files:", output)
     print("Universal-Updater QR:", images / "download-qr.png")
-    print("QR target:", store_url)
+    print("FBI QR:", images / "fbi-qr.png")
+    print("FBI download:", fbi_url)
 
 
 if __name__ == "__main__":
