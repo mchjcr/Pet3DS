@@ -1,0 +1,129 @@
+{
+  "walk": [
+    {
+      "column": 0,
+      "row": 0,
+      "duration_ms": 130
+    },
+    {
+      "column": 1,
+      "row": 0,
+      "duration_ms": 130
+    },
+    {
+      "column": 2,
+      "row": 0,
+      "duration_ms": 130
+    }
+  ],
+  "idle": [
+    {
+      "column": 3,
+      "row": 0,
+      "duration_ms": 130
+    },
+    {
+      "column": 4,
+      "row": 0,
+      "duration_ms": 130
+    },
+    {
+      "column": 5,
+      "row": 0,
+      "duration_ms": 130
+    },
+    {
+      "column": 6,
+      "row": 0,
+      "duration_ms": 130
+    }
+  ],
+  "run": [
+    {
+      "column": 0,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 1,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 2,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 3,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 4,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 5,
+      "row": 1,
+      "duration_ms": 130
+    }
+  ],
+  "lie": [
+    {
+      "column": 6,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 7,
+      "row": 1,
+      "duration_ms": 130
+    },
+    {
+      "column": 0,
+      "row": 2,
+      "duration_ms": 130
+    }
+  ],
+  "swipe": [
+    {
+      "column": 1,
+      "row": 2,
+      "duration_ms": 130
+    },
+    {
+      "column": 2,
+      "row": 2,
+      "duration_ms": 130
+    },
+    {
+      "column": 3,
+      "row": 2,
+      "duration_ms": 130
+    }
+  ],
+  "with_ball": [
+    {
+      "column": 4,
+      "row": 2,
+      "duration_ms": 130
+    },
+    {
+      "column": 5,
+      "row": 2,
+      "duration_ms": 130
+    },
+    {
+      "column": 6,
+      "row": 2,
+      "duration_ms": 130
+    },
+    {
+      "column": 7,
+      "row": 2,
+      "duration_ms": 130
+    }
+  ]
+}

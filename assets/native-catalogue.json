@@ -1,0 +1,9613 @@
+[
+  {
+    "type": "bunny",
+    "color": "gray",
+    "frames": 55,
+    "unique_frames": 47,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "lie": [
+        "sitIdle"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft"
+      ],
+      "runLeft": [
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "bunny",
+    "color": "pink",
+    "frames": 55,
+    "unique_frames": 47,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "lie": [
+        "sitIdle"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft"
+      ],
+      "runLeft": [
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "bunny",
+    "color": "purple",
+    "frames": 55,
+    "unique_frames": 47,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "lie": [
+        "sitIdle"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft"
+      ],
+      "runLeft": [
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "bunny",
+    "color": "white",
+    "frames": 55,
+    "unique_frames": 40,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "lie": [
+        "sitIdle"
+      ],
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "standLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "walkLeft"
+      ],
+      "standRight": [
+        "lie",
+        "walkRight",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "runLeft"
+      ],
+      "runLeft": [
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "cat",
+    "color": "black",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "blue",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "blue_point",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "brown",
+    "frames": 65,
+    "unique_frames": 61,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "brown_tabby",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "calico",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "chocolate",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "cream",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "cream_tabby",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "dilute_calico",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "dilute_tortie",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "ginger_tabby",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "ginger_white",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "gray",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "gray_white",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "lightbrown",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "orange",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "seal_point",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "silver_tabby",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "solid_white",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "tabby_white",
+    "frames": 66,
+    "unique_frames": 63,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "tortoiseshell",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "cat",
+    "color": "white",
+    "frames": 66,
+    "unique_frames": 62,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "walkRight",
+        "runRight"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "chicken",
+    "color": "brown",
+    "frames": 33,
+    "unique_frames": 30,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "chicken",
+    "color": "gray",
+    "frames": 33,
+    "unique_frames": 22,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "chicken",
+    "color": "white",
+    "frames": 33,
+    "unique_frames": 22,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "clippy",
+    "color": "black",
+    "frames": 29,
+    "unique_frames": 19,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "clippy",
+    "color": "brown",
+    "frames": 29,
+    "unique_frames": 19,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "clippy",
+    "color": "green",
+    "frames": 29,
+    "unique_frames": 19,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "clippy",
+    "color": "yellow",
+    "frames": 29,
+    "unique_frames": 19,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "cockatiel",
+    "color": "brown",
+    "frames": 24,
+    "unique_frames": 13,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "cockatiel",
+    "color": "gray",
+    "frames": 24,
+    "unique_frames": 13,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "cockatiel",
+    "color": "piedpearl",
+    "frames": 24,
+    "unique_frames": 13,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "cockatiel",
+    "color": "whiteface",
+    "frames": 24,
+    "unique_frames": 13,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "crab",
+    "color": "red",
+    "frames": 34,
+    "unique_frames": 25,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "deno",
+    "color": "green",
+    "frames": 36,
+    "unique_frames": 30,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "dog",
+    "color": "akita",
+    "frames": 56,
+    "unique_frames": 47,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "dog",
+    "color": "black",
+    "frames": 26,
+    "unique_frames": 26,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "dog",
+    "color": "brown",
+    "frames": 26,
+    "unique_frames": 26,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "dog",
+    "color": "red",
+    "frames": 26,
+    "unique_frames": 26,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "dog",
+    "color": "white",
+    "frames": 26,
+    "unique_frames": 26,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "finley",
+    "color": "blue",
+    "frames": 62,
+    "unique_frames": 42,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "fox",
+    "color": "red",
+    "frames": 47,
+    "unique_frames": 33,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runRight": [
+        "lie",
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "lie",
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runRight": [
+        "lie",
+        "sitIdle",
+        "walkLeft",
+        "runLeft"
+      ],
+      "runLeft": [
+        "lie",
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "fox",
+    "color": "white",
+    "frames": 47,
+    "unique_frames": 39,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runRight": [
+        "lie",
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "lie",
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runRight": [
+        "lie",
+        "sitIdle",
+        "walkLeft",
+        "runLeft"
+      ],
+      "runLeft": [
+        "lie",
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "lie",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "frog",
+    "color": "blue",
+    "frames": 33,
+    "unique_frames": 17,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "frog",
+    "color": "green",
+    "frames": 33,
+    "unique_frames": 17,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "frog",
+    "color": "red",
+    "frames": 33,
+    "unique_frames": 17,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "black",
+    "frames": 79,
+    "unique_frames": 49,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "brown",
+    "frames": 80,
+    "unique_frames": 58,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "magical",
+    "frames": 88,
+    "unique_frames": 66,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "paint_beige",
+    "frames": 80,
+    "unique_frames": 60,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "paint_black",
+    "frames": 80,
+    "unique_frames": 58,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "paint_brown",
+    "frames": 80,
+    "unique_frames": 60,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "socks_beige",
+    "frames": 80,
+    "unique_frames": 60,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "socks_black",
+    "frames": 80,
+    "unique_frames": 59,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "socks_brown",
+    "frames": 80,
+    "unique_frames": 59,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "warrior",
+    "frames": 106,
+    "unique_frames": 65,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "horse",
+    "color": "white",
+    "frames": 80,
+    "unique_frames": 58,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standRight",
+        "standRight"
+      ],
+      "runRight": [
+        "walkRight",
+        "walkRight",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "runLeft",
+        "runRight",
+        "standLeft",
+        "standLeft",
+        "standLeft"
+      ],
+      "runLeft": [
+        "walkLeft",
+        "walkLeft",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft",
+        "standRight",
+        "standLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "mod",
+    "color": "purple",
+    "frames": 32,
+    "unique_frames": 27,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "monkey",
+    "color": "gray",
+    "frames": 17,
+    "unique_frames": 14,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "morph",
+    "color": "purple",
+    "frames": 33,
+    "unique_frames": 33,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "panda",
+    "color": "black",
+    "frames": 130,
+    "unique_frames": 25,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "panda",
+    "color": "brown",
+    "frames": 130,
+    "unique_frames": 25,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "raccoon",
+    "color": "gray",
+    "frames": 44,
+    "unique_frames": 17,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "raccoon",
+    "color": "gray_jimothy",
+    "frames": 39,
+    "unique_frames": 20,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "lie",
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "sitIdle",
+        "lie"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "rat",
+    "color": "brown",
+    "frames": 26,
+    "unique_frames": 15,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "rat",
+    "color": "gray",
+    "frames": 26,
+    "unique_frames": 15,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "rat",
+    "color": "white",
+    "frames": 26,
+    "unique_frames": 15,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "rocky",
+    "color": "gray",
+    "frames": 142,
+    "unique_frames": 45,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "runRight",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "runRight"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "rubber-duck",
+    "color": "yellow",
+    "frames": 32,
+    "unique_frames": 14,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "blue",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "brown",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "green",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "orange",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "pink",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "purple",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "red",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "warrior",
+    "frames": 80,
+    "unique_frames": 59,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "white",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "skeleton",
+    "color": "yellow",
+    "frames": 80,
+    "unique_frames": 50,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight"
+      ],
+      "standRight": [
+        "walkRight",
+        "walkRight",
+        "walkLeft",
+        "standRight"
+      ],
+      "standLeft": [
+        "walkRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "standRight"
+      ],
+      "walkLeft": [
+        "walkRight",
+        "standLeft"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "snail",
+    "color": "brown",
+    "frames": 48,
+    "unique_frames": 16,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "snake",
+    "color": "green",
+    "frames": 29,
+    "unique_frames": 21,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "squirrel",
+    "color": "black",
+    "frames": 141,
+    "unique_frames": 96,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "squirrel",
+    "color": "brown",
+    "frames": 141,
+    "unique_frames": 97,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "squirrel",
+    "color": "gray",
+    "frames": 141,
+    "unique_frames": 96,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "squirrel",
+    "color": "purple",
+    "frames": 141,
+    "unique_frames": 96,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "squirrel",
+    "color": "white",
+    "frames": 141,
+    "unique_frames": 96,
+    "texture_bytes": 262184,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "standRight": [
+        "walkRight",
+        "runRight",
+        "walkLeft"
+      ],
+      "standLeft": [
+        "walkLeft",
+        "runLeft",
+        "walkRight",
+        "climbWallLeft"
+      ],
+      "walkRight": [
+        "standRight",
+        "runRight",
+        "walkLeft",
+        "walkRight"
+      ],
+      "walkLeft": [
+        "standLeft",
+        "runLeft",
+        "climbWallLeft",
+        "walkRight",
+        "walkLeft"
+      ],
+      "runRight": [
+        "runLeft",
+        "walkRight",
+        "walkRight",
+        "standRight"
+      ],
+      "runLeft": [
+        "runRight",
+        "walkLeft",
+        "walkLeft",
+        "standLeft",
+        "climbWallLeft"
+      ],
+      "climbWallLeft": [
+        "wallDigLeft"
+      ],
+      "wallDigLeft": [
+        "wallNap"
+      ],
+      "wallNap": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "runRight",
+        "runLeft"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "totoro",
+    "color": "gray",
+    "frames": 168,
+    "unique_frames": 43,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "sitIdle",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "sitIdle"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "lie"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "sitIdle"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "climbWallLeft",
+        "sitIdle"
+      ],
+      "climbWallLeft": [
+        "wallHangLeft"
+      ],
+      "wallHangLeft": [
+        "jumpDownLeft"
+      ],
+      "jumpDownLeft": [
+        "land"
+      ],
+      "land": [
+        "sitIdle",
+        "walkRight",
+        "lie"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft"
+      ]
+    },
+    "climbs": true
+  },
+  {
+    "type": "turtle",
+    "color": "green",
+    "frames": 31,
+    "unique_frames": 19,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "turtle",
+    "color": "orange",
+    "frames": 31,
+    "unique_frames": 18,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie",
+        "swipe"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "lie"
+      ],
+      "lie": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "lie",
+        "walkRight",
+        "runRight"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "zappy",
+    "color": "yellow",
+    "frames": 53,
+    "unique_frames": 36,
+    "texture_bytes": 131112,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight",
+        "swipe"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "swipe"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "walkRight",
+        "runRight"
+      ],
+      "walkRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "runRight": [
+        "walkLeft",
+        "runLeft"
+      ],
+      "walkLeft": [
+        "sitIdle"
+      ],
+      "runLeft": [
+        "sitIdle"
+      ],
+      "chase": [
+        "idleWithBall"
+      ],
+      "idleWithBall": [
+        "walkRight",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  }
+]

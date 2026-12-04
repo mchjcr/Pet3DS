@@ -1,0 +1,12 @@
+.venv/
+assets/local-media/
+assets/local-import.json
+assets/home-original/
+build/
+romfs/
+*.3dsx
+*.elf
+*.map
+*.smdh
+__pycache__/
+.DS_Store

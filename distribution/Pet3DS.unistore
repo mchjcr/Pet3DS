@@ -1,0 +1,57 @@
+{
+  "storeInfo": {
+    "title": "Pet3DS",
+    "author": "mchjcr",
+    "description": "Pets for the Nintendo 3DS HOME Menu",
+    "file": "Pet3DS.unistore",
+    "url": "https://raw.githubusercontent.com/mchjcr/Pet3DS/main/distribution/Pet3DS.unistore",
+    "version": 3,
+    "revision": 1796416416,
+    "sheet": "Pet3DS.t3x",
+    "sheetURL": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.0/Pet3DS.t3x"
+  },
+  "storeContent": [
+    {
+      "info": {
+        "title": "Pet3DS",
+        "author": "mchjcr",
+        "description": "Choose up to three animated pets for both HOME screens.",
+        "version": "v1.0.0",
+        "last_updated": "2026-12-04 at 20:33 (UTC)",
+        "console": [
+          "3DS"
+        ],
+        "category": [
+          "utility"
+        ],
+        "icon_index": 0,
+        "sheet_index": 0,
+        "installed_files": [
+          "%3DSX%/Pet3DS-UI.3dsx"
+        ],
+        "wiki": "https://github.com/mchjcr/Pet3DS/blob/main/docs/installation.md",
+        "preinstall_message": "Requires New Nintendo 3DS, Luma game patching, and HOME USA v30720. Open Pet3DS in Homebrew Launcher, choose pets, tap Apply, then restart."
+      },
+      "Install Pet3DS (.3dsx)": {
+        "size": "24.2 MiB",
+        "script": [
+          {
+            "type": "downloadFile",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.0/Pet3DS-UI.3dsx",
+            "output": "%3DSX%/Pet3DS-UI.3dsx"
+          },
+          {
+            "type": "downloadFile",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.0/Pet3DS-UI.smdh",
+            "output": "%3DSX%/Pet3DS-UI.smdh"
+          },
+          {
+            "type": "downloadFile",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.0/PET-CREDITS.txt",
+            "output": "/3ds/Pet3DS/PET-CREDITS.txt"
+          }
+        ]
+      }
+    }
+  ]
+}
