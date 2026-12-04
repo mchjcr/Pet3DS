@@ -13,10 +13,10 @@ same saved selection, and provide Apply and Stock restoration.
 | `.cia` | FBI, from a direct QR or an SD card file | Pet3DS icon in HOME |
 | `.3dsx` | Universal-Updater or copy files to the SD card | Homebrew Launcher |
 
-The CIA is a new packaging option. Its contents and permissions have passed
-computer checks; FBI installation, launch from HOME, Apply, and Stock still
-need verification on hardware. The existing three-pet hardware result covers
-the `.3dsx` build, not an installed CIA.
+**CIA v1.0.1 was confirmed on hardware by mchjcr on December 4, 2026.** After
+removing the earlier app and HOME patch, the user installed the CIA with FBI,
+opened it from HOME, completed Apply, and confirmed that the pets appeared
+after restarting the console.
 
 ## Option 1: CIA with FBI
 
@@ -66,7 +66,7 @@ and extract it to the SD card root, or copy `Pet3DS-UI.3dsx` and
 
 You only need to install or open the format you prefer. `SHA256SUMS.txt` contains
 checksums for the release files. `CIA-VALIDATION.json` records the CIA content
-and permission checks, with hardware validation marked as pending.
+and permission checks, along with the hardware confirmation for the tested file.
 
 ## Apply pets to HOME
 

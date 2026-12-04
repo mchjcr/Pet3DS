@@ -44,9 +44,9 @@ this format.
 
 [Direct CIA download](https://github.com/mchjcr/Pet3DS/releases/latest/download/Pet3DS.cia)
 
-The CIA is a new packaging option. Code, resources, hashes, and permissions have
-passed desktop inspection; installation and execution on hardware remain
-unverified. The existing three-pet hardware test used the 3DSX format.
+**CIA hardware confirmed:** on December 4, 2026, mchjcr installed v1.0.1 through
+FBI after removing the previous app and patch, launched it from HOME, completed
+Apply, and confirmed that the pets appeared after restarting the console.
 
 ### 3DSX: Homebrew Launcher
 
@@ -206,12 +206,16 @@ matching drawn controls to touch regions. Desktop UI previews are generated in
 `build/ui-preview/`.
 CIA checks compare the embedded executable and all 927 RomFS resources with the
 build inputs and inspect content hashes, SD permissions, services, and metadata.
-They do not establish that the installed app launches or operates on hardware.
+The released v1.0.1 CIA also passed a user-confirmed console test: FBI
+installation, launch from HOME, Apply, and pets visible after restart. The
+[hardware record](assets/cia/hardware-validation.json) is tied to the tested
+file's SHA-256 so different builds do not inherit that confirmation.
 
 The initial single-dog patch was confirmed on hardware on December 3, 2026.
 A later three-pet selection was confirmed working after atlas compaction.
-The ×2 size, tilt control, and the English interface still need dedicated
-hardware verification. Detailed development results and crash analysis are in
+The CIA workflow and English interface were confirmed on December 4, 2026.
+The ×2 size and tilt control still need dedicated hardware testing.
+Detailed development results and crash analysis are in
 [HOME integration](docs/home-integration.md).
 
 ## Documentation

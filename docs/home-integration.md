@@ -6,6 +6,12 @@ SD card; restarting the console loads the new set. The menu keeps its original
 panels and gains additional pet panels.
 [Luma3DS features](https://github.com/LumaTeam/Luma3DS/wiki/Optional-features)
 
+The released CIA v1.0.1 was confirmed on hardware by mchjcr on December 4, 2026.
+After removing the earlier app, configuration and HOME patch over FTP, the user
+installed the CIA through FBI, launched it from HOME, completed Apply, and
+confirmed that the pets appeared after restarting. The tested artifact's hash
+and confirmation are recorded in `assets/cia/hardware-validation.json`.
+
 The supported profile is USA `0004003000008F02`, HOME `30720`. The generator
 checks the original code, and the app queries the installed version through AM
 before applying the patch. Internal addresses for other regions or versions

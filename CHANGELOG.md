@@ -10,7 +10,8 @@
 - Included both formats and the CIA validation report in release packaging.
 - Documented Stock restoration and manual crash recovery, including Luma settings and pending journals.
 
-CIA installation, HOME launch, Apply, and Stock have not yet been verified on hardware.
+CIA v1.0.1 was confirmed on hardware by mchjcr on December 4, 2026: fresh FBI
+installation, launch from HOME, Apply, and pets visible after restarting.
 The pet engine and app code are shared with the existing 3DSX build.
 
 ## v1.0.0 — December 4, 2026
@@ -26,4 +27,5 @@ The pet engine and app code are shared with the existing 3DSX build.
 
 Requires New Nintendo 3DS with Luma3DS and HOME USA version 30720.
 Desktop and ARM checks pass. A three-pet selection has been confirmed on hardware;
-×2 size, tilt, and the English interface still need dedicated hardware testing.
+At this release, ×2 size, tilt, and the English interface still needed dedicated
+hardware testing. The later CIA workflow confirmation is recorded under v1.0.1.

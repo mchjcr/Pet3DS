@@ -9,7 +9,7 @@ import struct
 import subprocess
 import tempfile
 
-from build_cia import ROOT, TITLE_ID, find_tool
+from build_cia import ROOT, TITLE_ID, find_tool, hardware_validation
 
 
 def main():
@@ -86,11 +86,11 @@ def main():
                          "all RomFS files match build inputs", "SD read/write and AM title-query permissions",
                          "application title ID and release version", "banner and icon", "main thread priority", "256 KiB stack"],
               "signatures": "Homebrew test signatures; requires Luma3DS",
-              "hardware_validation": "pending: FBI installation, HOME launch, Apply, Stock"}
+              "hardware_validation": hardware_validation(cia_hash, manifest["version"])}
     destination = ROOT / "build/cia/validation.json"
     destination.write_text(json.dumps(report, indent=2) + "\n")
     print("CIA code,", len(actual), "resources, content hashes, metadata and permissions verified")
-    print("Hardware installation and execution remain unverified")
+    print("Hardware validation:", report["hardware_validation"]["status"])
 
 
 if __name__ == "__main__":

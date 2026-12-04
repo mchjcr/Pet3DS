@@ -16,6 +16,15 @@ ROOT = Path(__file__).resolve().parents[1]
 TITLE_ID = 0x000400000F37D300
 
 
+def hardware_validation(cia_hash, version):
+    records = ROOT / "assets/cia/hardware-validation.json"
+    if records.is_file():
+        for record in json.loads(records.read_text())["records"]:
+            if record["cia_sha256"] == cia_hash and record["version"] == version:
+                return {"status": "confirmed", **record}
+    return {"status": "not_recorded", "note": "No console test recorded for this exact CIA file."}
+
+
 def find_tool(name):
     configured = os.environ.get(name.upper())
     local = ROOT / "build/cia-tools" / name
@@ -74,12 +83,13 @@ def main():
                 "cia_sha256": sha256(temporary.read_bytes()).hexdigest(),
                 "romfs": {str(path.relative_to(ROOT / "romfs")): sha256(path.read_bytes()).hexdigest()
                           for path in sorted((ROOT / "romfs").rglob("*")) if path.is_file()},
-                "hardware_validation": "pending"}
+                "hardware_validation": hardware_validation(
+                    sha256(temporary.read_bytes()).hexdigest(), f"{major}.{minor}.{micro}")}
     shutil.copy2(temporary, cia)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("CIA built:", cia)
     print("Title ID:", manifest["title_id"])
-    print("CIA installation, launch, Apply and Stock need hardware verification")
+    print("Hardware validation:", manifest["hardware_validation"]["status"])
 
 
 if __name__ == "__main__":

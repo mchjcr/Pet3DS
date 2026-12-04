@@ -69,6 +69,10 @@ main thread priority, and stack size. Its report is `build/cia/validation.json`.
 Homebrew uses test signatures, so installation and execution require Luma3DS.
 Content integrity checks are separate from Nintendo signature validation.
 
-These are package checks, not a console boot test. Before claiming hardware
-support for the CIA, verify installation in FBI, launch from HOME, configuration
-saving, Apply, Stock, and recovery behavior on the supported console.
+The released v1.0.1 CIA was confirmed on hardware by mchjcr on December 4, 2026:
+fresh FBI installation, launch from HOME, Apply, and pets visible after restart.
+The evidence is recorded in `assets/cia/hardware-validation.json` with the tested
+file's SHA-256. Build and inspection reports mark hardware validation as
+`confirmed` only when the version and hash match that record. Other builds use
+`not_recorded` until their own console test is recorded. Package inspection and
+user-confirmed console testing are reported separately.

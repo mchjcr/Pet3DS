@@ -1,0 +1,19 @@
+{
+  "records": [
+    {
+      "artifact": "Pet3DS.cia",
+      "version": "1.0.1",
+      "release": "v1.0.1",
+      "cia_sha256": "cf164d20f013963101d3f42deffe087ae0ab2135186b3f87c0b213e2f35adc76",
+      "date": "2026-12-04",
+      "confirmed_by": "mchjcr",
+      "setup": "Fresh FBI installation after removing the earlier 3DSX app, configuration, HOME patch and SD backups over FTP",
+      "checks": [
+        "FBI QR download and CIA installation",
+        "Launch from the HOME Menu",
+        "Apply completes from the installed CIA",
+        "Pets appear in the HOME Menu after restarting the console"
+      ]
+    }
+  ]
+}
