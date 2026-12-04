@@ -4,6 +4,18 @@ These steps apply to both CIA and 3DSX. Pet3DS installs its HOME patch on the SD
 card when you tap **Apply**. Uninstalling the CIA or deleting the `.3dsx` does
 not remove that patch.
 
+## Stuck on Closing software after HOME → Close
+
+Earlier builds can wait indefinitely during graphics cleanup when closed from
+HOME. Use **START** inside the app to exit on v1.0.1. Version v1.0.2 corrects
+the shutdown wait in both CIA and 3DSX; update using FBI or Universal-Updater.
+The corrected path passed a desktop regression, and console confirmation of
+HOME → Close is still pending.
+
+If the console is already stuck, turn it off by holding POWER, then restart.
+If HOME starts normally, install the app update. If HOME itself fails to start,
+use the patch-disabling procedure below.
+
 ## If you can still open the app
 
 Open Pet3DS, tap **Stock**, wait for the completion message, and restart the

@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.0.2 — December 4, 2026
+
+- Fixed app shutdown waiting for VBlank after HOME → Close suspends the renderer.
+- Drain the GPU queue before freeing textures, render targets, and Citro2D buffers.
+- Made graphics cleanup safe to call repeatedly and after partial initialization.
+- Added a regression check for HOME Close without VBlank, START exit, and cleanup ordering.
+
+The regression reproduces the old hang and passes with the updated cleanup.
+The HOME → Close fix still needs confirmation on a console, for CIA and 3DSX.
+The existing v1.0.1 hardware record covers installation, launch, Apply, and pets in HOME.
+
 ## v1.0.1 — December 4, 2026
 
 - Added an installable `Pet3DS.cia` alongside the Homebrew Launcher format.

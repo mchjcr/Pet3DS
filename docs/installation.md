@@ -81,6 +81,17 @@ kept so you can apply it again later. Configuration and recovery files are in
 `/3ds/Pet3DS/`; keep that directory when updating or switching formats. Updating
 the app does not replace the active HOME patch until you tap **Apply** again.
 
+## Closing the app
+
+**START** opens the app's exit flow and lets you save or discard pending changes.
+**HOME → Close** uses the system's close flow; save first because the app cannot
+show its save/discard prompt during that closure.
+
+Version v1.0.2 corrects a graphics shutdown wait that could leave earlier builds
+stuck on **Closing software**. Install the updated CIA or 3DSX using your chosen
+method above. The fix passed desktop regression checks; HOME → Close still
+needs confirmation on hardware. On v1.0.1, use START to avoid the reported hang.
+
 ## Crashes or a HOME boot loop
 
 If Pet3DS still opens, tap **Stock** and restart. If HOME cannot load, turn the

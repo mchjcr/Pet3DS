@@ -82,6 +82,12 @@ The top screen shows an animated preview. **Top** and **Bottom** choose which
 screen's pets are shown; while editing or browsing the catalog, the preview
 shows the pet being configured. The interface uses the 3DS system font.
 
+Use **START** to exit with the app's save/discard prompt. You can also press
+**HOME → Close**; save your changes first, since system closure does not show
+the app's exit prompt. Version v1.0.2 corrects the shutdown wait that could leave
+v1.0.1 stuck on **Closing software**. The new close path passed the desktop
+regression and still needs console confirmation.
+
 The following image is a desktop rendering of the production UI with an
 approximate font:
 
@@ -175,7 +181,7 @@ To also generate `Pet3DS.cia`, install the CIA tools and build:
 
 ```sh
 .venv/bin/python tools/setup_cia_tools.py
-make cia CIA_VERSION=1.0.1
+make cia CIA_VERSION=1.0.2
 .venv/bin/python tools/check_cia.py
 ```
 
@@ -189,6 +195,7 @@ for tool overrides, title ID, and package validation details.
 .venv/bin/python tools/check_home_install.py
 .venv/bin/python tools/check_home_native.py
 .venv/bin/python tools/check_ui.py
+.venv/bin/python tools/check_ui_shutdown.py
 .venv/bin/python tools/check_ui_texture.py
 .venv/bin/python tools/check_native_atlas.py
 .venv/bin/python tools/audit_animations.py
@@ -204,6 +211,9 @@ coordinates, drawing arguments, registers, the stack, and HOME touch independenc
 UI checks cover editing, cancellation, limits, pagination, unsaved exits, and
 matching drawn controls to touch regions. Desktop UI previews are generated in
 `build/ui-preview/`.
+The shutdown regression runs the production graphics cleanup with VBlank
+disabled, checks GPU completion before resource release, and covers START,
+partial initialization, and repeated cleanup.
 CIA checks compare the embedded executable and all 927 RomFS resources with the
 build inputs and inspect content hashes, SD permissions, services, and metadata.
 The released v1.0.1 CIA also passed a user-confirmed console test: FBI

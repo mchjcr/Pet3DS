@@ -146,11 +146,24 @@ void uiGpuDraw(const UiState *ui) {
 }
 
 void uiGpuFree(void) {
-    if (c3dReady) C3D_FrameSync();
-    for (unsigned i = 0; i <= MAX_PETS; i++) if (live[i].ready) C3D_TexDelete(&live[i].texture);
+    // HOME Close can leave Citro3D's VBlank callbacks disabled. FrameSync
+    // would wait forever. Fini drains the GPU queue without waiting for VBlank,
+    // before textures and Citro2D's vertex buffers are released.
+    if (c3dReady) C3D_Fini();
+    c3dReady = false;
+    for (unsigned i = 0; i <= MAX_PETS; i++) {
+        if (live[i].ready) C3D_TexDelete(&live[i].texture);
+        memset(&live[i], 0, sizeof(live[i]));
+    }
     if (sheet) C2D_SpriteSheetFree(sheet);
     if (font) C2D_FontFree(font);
     if (textBuffer) C2D_TextBufDelete(textBuffer);
     if (c2dReady) C2D_Fini();
-    if (c3dReady) C3D_Fini();
+    c2dReady = false;
+    sheet = NULL;
+    font = NULL;
+    textBuffer = NULL;
+    atlas = (C2D_Image){0};
+    targets[0] = targets[1] = NULL;
+    state = NULL;
 }

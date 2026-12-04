@@ -14,7 +14,7 @@ APP_TITLE := Pet3DS
 APP_DESCRIPTION := Configure your pets for Nintendo 3DS
 APP_AUTHOR := Pet3DS
 export APP_TITLE APP_DESCRIPTION APP_AUTHOR
-CIA_VERSION ?= 1.0.1
+CIA_VERSION ?= 1.0.2
 
 ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH)
