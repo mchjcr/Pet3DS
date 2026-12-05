@@ -1,15 +1,14 @@
 # Region availability and progress
 
-> **v1.0.3 is temporarily withdrawn** after a reported SD saving failure.
-> Public CIA/3DSX downloads and existing QR codes currently provide v1.0.2,
-> which supports USA HOME only. The v1.0.3 availability below describes the
-> withdrawn build pending investigation.
+> **v1.0.4 corrects v1.0.3's SD saving failure.** Saving was confirmed on the
+> affected CIA installation. Both formats include the correction, and existing
+> QR codes continue to work.
 
-Pet3DS v1.0.3 detects the running HOME Menu and checks its installed title and
+Pet3DS v1.0.4 detects the running HOME Menu and checks its installed title and
 version. **HOME → Region** also allows manual selection. A manual choice that
 conflicts with the detected HOME is rejected.
 
-| Region | HOME title | Supported version | Available in v1.0.3 | Progress / remaining work |
+| Region | HOME title | Supported version | Available in v1.0.4 | Progress / remaining work |
 | --- | --- | --- | --- | --- |
 | USA | `0004003000008F02` | 30720 | Pets, battery percentage, or both | New battery combination awaits console testing |
 | EUR / AUS | `0004003000009802` | 29696 | Pets or battery percentage separately | Combining both remains pending; executable padding is insufficient |

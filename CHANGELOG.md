@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.4 — December 5, 2026
+
+- Check existing SD directories before attempting mkdir, accepting confirmed directories when the 3DS filesystem returns a native error value.
+- Save HOME settings through a temporary file and backup, then rename into an absent destination.
+- Share the same replacement/rollback routine with pets.cfg and load home.cfg.bak if the primary file is missing.
+- Show the failing file, operation and POSIX/native FS error on Save/Apply failures.
+- Added regression fixtures for FAT destination collisions, native directory errors, repeated saves, disk-full/write failures and rollback.
+
+CIA saving was confirmed by mchjcr on December 5, 2026 for the FTP-uploaded
+candidate, with its hash recorded in `assets/cia/hardware-validation.json`.
+The 3DSX was reproduced byte-for-byte from the same ELF/resources and includes
+the same storage corrections. Apply and 3DSX saving still need console confirmation.
+v1.0.3 is superseded by this corrected release. Existing QR destinations remain unchanged.
+
 ## v1.0.3 — December 5, 2026
 
 - Added persistent HOME settings for battery percentage, pets, and automatic/manual region selection.

@@ -1,8 +1,8 @@
 #include "home_options.h"
+#include "storage.h"
 
 #include <errno.h>
 #include <stdio.h>
-#include <sys/stat.h>
 
 #define OPTIONS_PATH "sdmc:/3ds/Pet3DS/home.cfg"
 
@@ -31,6 +31,7 @@ HomeRegion homeRegionFromTitle(uint64_t title) {
 bool homeOptionsLoad(HomeOptions *options) {
     *options = (HomeOptions){HOME_AUTO, false, true};
     FILE *file = fopen(OPTIONS_PATH, "r");
+    if (!file && errno == ENOENT) file = fopen(OPTIONS_PATH ".bak", "r");
     if (!file) return errno == ENOENT;
     unsigned version, region, battery, pets;
     bool valid = fscanf(file, "PET3DS_HOME %u %u %u %u", &version, &region, &battery, &pets) == 4 &&
@@ -43,19 +44,16 @@ bool homeOptionsLoad(HomeOptions *options) {
     return valid;
 }
 
-static bool directory(const char *path) {
-    if (mkdir(path, 0777) == 0) return true;
-    struct stat info;
-    return errno == EEXIST && stat(path, &info) == 0 && S_ISDIR(info.st_mode);
-}
-
 bool homeOptionsSave(const HomeOptions *options) {
-    if ((unsigned)options->region >= HOME_UNKNOWN ||
-        !directory("sdmc:/3ds") || !directory("sdmc:/3ds/Pet3DS")) return false;
+    storageClearError();
+    if ((unsigned)options->region >= HOME_UNKNOWN) return storageFail("Invalid HOME region", OPTIONS_PATH, EINVAL);
+    if (!storageDirectory("sdmc:/3ds") || !storageDirectory("sdmc:/3ds/Pet3DS")) return false;
     FILE *file = fopen(OPTIONS_PATH ".tmp", "w");
-    if (!file) return false;
+    if (!file) return storageFail("Could not open settings for writing", OPTIONS_PATH ".tmp", errno);
     bool valid = fprintf(file, "PET3DS_HOME 1 %u %u %u\n", options->region,
                          options->battery, options->pets) > 0;
-    if (fclose(file) != 0) valid = false;
-    return valid && rename(OPTIONS_PATH ".tmp", OPTIONS_PATH) == 0;
+    int error = valid ? 0 : errno;
+    if (fclose(file) != 0 && valid) { error = errno; valid = false; }
+    if (!valid) return storageFail("Could not write settings", OPTIONS_PATH ".tmp", error);
+    return storageReplace(OPTIONS_PATH ".tmp", OPTIONS_PATH, OPTIONS_PATH ".bak");
 }

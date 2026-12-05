@@ -14,6 +14,24 @@
         "Apply completes from the installed CIA",
         "Pets appear in the HOME Menu after restarting the console"
       ]
+    },
+    {
+      "artifact": "Pet3DS.cia",
+      "version": "1.0.4",
+      "release": "v1.0.4",
+      "status": "saving_confirmed",
+      "cia_sha256": "66ec640296927f1121ca7e28effbabf0e645844a25e6a3c0bf7fcb3917de3e2d",
+      "date": "2026-12-05",
+      "confirmed_by": "mchjcr",
+      "setup": "Installed the FTP-uploaded Pet3DS-1.0.4-test.cia after v1.0.3 Save/Apply failures",
+      "checks": [
+        "User confirmed the CIA now saves changes"
+      ],
+      "pending": [
+        "Apply success on the fixed candidate",
+        "3DSX saving on console",
+        "New battery and regional functions on console"
+      ]
     }
   ]
 }

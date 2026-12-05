@@ -28,7 +28,7 @@ def main():
         parser.error("Version must be a semantic version tag, for example v1.0.0")
 
     for name in (APP + ".3dsx", APP + ".smdh", "Pet3DS.cia", "romfs/home/PET-CREDITS.txt",
-                 "build/cia/validation.json"):
+                 "build/cia/validation.json", "build/3dsx-validation.json"):
         if not (ROOT / name).is_file():
             parser.error("Missing " + name + "; run make cia and tools/check_cia.py first")
 
@@ -37,6 +37,11 @@ def main():
         parser.error("CIA validation version does not match the release tag")
     if validation["cia_sha256"] != sha256((ROOT / "Pet3DS.cia").read_bytes()).hexdigest():
         parser.error("CIA has changed since validation; rerun tools/check_cia.py")
+    launcher_validation = json.loads((ROOT / "build/3dsx-validation.json").read_text())
+    if launcher_validation["status"] != "passed" or launcher_validation["version"] != validation["version"] or \
+            launcher_validation["3dsx_sha256"] != sha256((ROOT / (APP + ".3dsx")).read_bytes()).hexdigest() or \
+            launcher_validation["cia_sha256"] != validation["cia_sha256"]:
+        parser.error("3DSX validation does not match the current release; run tools/check_3dsx.py")
 
     output = ROOT / "build/releases" / args.version
     if output.exists():
@@ -55,6 +60,7 @@ def main():
         shutil.copy2(ROOT / (APP + suffix), output)
     shutil.copy2(ROOT / "Pet3DS.cia", output)
     shutil.copy2(ROOT / "build/cia/validation.json", output / "CIA-VALIDATION.json")
+    shutil.copy2(ROOT / "build/3dsx-validation.json", output / "3DSX-VALIDATION.json")
     shutil.copy2(ROOT / "romfs/home/PET-CREDITS.txt", output)
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", output)
     installation = (ROOT / "docs/installation.md").read_text()

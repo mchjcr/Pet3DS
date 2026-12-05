@@ -4,6 +4,21 @@ These steps apply to both CIA and 3DSX. Pet3DS installs its HOME patch on the SD
 card when you tap **Apply**. Uninstalling the CIA or deleting the `.3dsx` does
 not remove that patch.
 
+## Save failed in v1.0.3
+
+v1.0.3 was withdrawn after a console report that Save and Apply both
+failed to write the selection. These buttons share the HOME settings/pet
+configuration save step; the old message did not identify which file failed.
+
+v1.0.4 checks existing directories first, uses a temporary
+file and backup for both configurations, and displays the failing operation,
+path and filesystem error. Its desktop regression passes, and mchjcr confirmed
+CIA saving on the affected console. The 3DSX uses the same corrected executable;
+its console saving and the corrected build's Apply still need confirmation.
+Keep existing configurations for diagnosis rather
+than deleting them to work around the failure. The fallback files are
+`/3ds/Pet3DS/home.cfg.bak` and `/3ds/Pet3DS/pets.cfg.bak`.
+
 ## Stuck on Closing software after HOME → Close
 
 Earlier builds can wait indefinitely during graphics cleanup when closed from

@@ -325,7 +325,7 @@ def main():
         binary = temp / "check"
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined", "-I", str(ROOT / "include"),
                         str(source), str(ROOT / "source/ui.c"), str(ROOT / "source/ui_view.c"), str(ROOT / "source/pets.c"),
-                        str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), "-o", str(binary)], check=True)
+                        str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), str(ROOT / "source/storage.c"), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], cwd=temp, check=True)
         variants = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
         atlas = Image.open(ROOT / "build/ui-thumbnails.png").convert("RGBA")

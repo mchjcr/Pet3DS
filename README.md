@@ -1,9 +1,8 @@
 # Pet3DS
 
-> **v1.0.3 is temporarily withdrawn** following a reported failure to save
-> changes/write to the SD card on a console. Public downloads and both existing
-> QR codes currently serve **v1.0.2 (USA HOME only)** while the issue is investigated.
-> The battery and EUR/JPN features described below belong to the withdrawn v1.0.3 build.
+> **v1.0.4 fixes the SD saving failure reported in v1.0.3.** CIA saving was
+> confirmed on the affected console. CIA and 3DSX include the same correction;
+> existing QR codes remain compatible.
 
 [![Latest release](https://img.shields.io/github/v/release/mchjcr/Pet3DS)](https://github.com/mchjcr/Pet3DS/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
@@ -247,7 +246,7 @@ To also generate `Pet3DS.cia`, install the CIA tools and build:
 
 ```sh
 .venv/bin/python tools/setup_cia_tools.py
-make cia CIA_VERSION=1.0.3
+make cia CIA_VERSION=1.0.4
 .venv/bin/python tools/check_cia.py
 ```
 
@@ -259,6 +258,7 @@ for tool overrides, title ID, and package validation details.
 
 ```sh
 .venv/bin/python tools/check_home_install.py
+.venv/bin/python tools/check_storage.py
 .venv/bin/python tools/check_home_native.py
 .venv/bin/python tools/check_home_region.py
 .venv/bin/python tools/check_battery_native.py
@@ -272,6 +272,7 @@ for tool overrides, title ID, and package validation details.
 .venv/bin/python tools/check_native_atlas.py
 .venv/bin/python tools/audit_animations.py
 .venv/bin/python tools/check_cia.py
+.venv/bin/python tools/check_3dsx.py
 ```
 
 Installer tests run production C code with AddressSanitizer and

@@ -41,7 +41,7 @@ def main():
         source.write_text(HARNESS)
         subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror',
                         '-fsanitize=address,undefined', '-I', str(ROOT / 'include'),
-                        str(source), str(ROOT / 'source/pets.c'), str(ROOT / 'source/behavior.c'),
+                        str(source), str(ROOT / 'source/pets.c'), str(ROOT / 'source/behavior.c'), str(ROOT / 'source/storage.c'),
                         '-o', str(binary)], check=True)
         output = subprocess.check_output([str(binary)], cwd=temp, text=True)
     observed = {int(v): (int(states), int(actions)) for v, states, actions in

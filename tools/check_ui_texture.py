@@ -39,7 +39,7 @@ def main():
         subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror',
                         '-fsanitize=address,undefined', '-I', str(ROOT / 'include'),
                         str(source), str(ROOT / 'source/ui_texture.c'),
-                        str(ROOT / 'source/pets.c'), str(ROOT / 'source/behavior.c'),
+                        str(ROOT / 'source/pets.c'), str(ROOT / 'source/behavior.c'), str(ROOT / 'source/storage.c'),
                         '-o', str(binary)], check=True)
         for name in ['cat_black_idle', 'cat_black_wallclimb', 'dog_brown_walk', 'crab_red_idle']:
             animation = ROOT / 'romfs/pets' / (name + '.p3a')

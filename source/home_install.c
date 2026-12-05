@@ -1,6 +1,7 @@
 #include "home_install.h"
 #include "home_profile.h"
 #include "catalogue.h"
+#include "storage.h"
 
 #include <dirent.h>
 #include <errno.h>
@@ -63,9 +64,7 @@ static int exists(const char *path) {
 }
 
 static bool directory(const char *path) {
-    if (mkdir(path, 0777) == 0) return true;
-    struct stat info;
-    return errno == EEXIST && stat(path, &info) == 0 && S_ISDIR(info.st_mode);
+    return storageDirectory(path);
 }
 
 static bool readFile(const char *path, FileData *file, size_t maximum) {

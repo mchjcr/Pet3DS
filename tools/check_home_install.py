@@ -219,7 +219,7 @@ def main():
         subprocess.run([compiler, *flags, "-Drename=testRename", "-c", str(ROOT / "source/home_install.c"), "-o", str(installer)], check=True)
         binary = temporary / "check"
         subprocess.run([compiler, *flags, str(source), str(ROOT / "source/pets.c"),
-                        str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), str(installer), "-o", str(binary)], check=True)
+                        str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), str(ROOT / "source/storage.c"), str(installer), "-o", str(binary)], check=True)
         def run(*arguments):
             subprocess.run([str(binary), *map(str, arguments)], cwd=temporary, check=True)
         run("catalogue")

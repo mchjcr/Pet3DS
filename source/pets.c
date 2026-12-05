@@ -1,5 +1,6 @@
 #include "pets.h"
 #include "catalogue.h"
+#include "storage.h"
 
 #include <errno.h>
 #include <stdio.h>
@@ -165,50 +166,36 @@ void petDraw(const Pet *pet, uint8_t *framebuffer, int baseline, int xOffset) {
     }
 }
 
-static bool ensureDirectory(const char *path) {
-    if (mkdir(path, 0777) == 0) return true;
-    if (errno != EEXIST) return false;
-    struct stat info;
-    return stat(path, &info) == 0 && S_ISDIR(info.st_mode);
-}
-
 bool configSave(const Pet *pets, unsigned count) {
-    if (count > MAX_PETS) return false;
+    storageClearError();
+    if (count > MAX_PETS) return storageFail("Invalid pet count", CONFIG_PATH, EINVAL);
     for (unsigned i = 0; i < count; i++) {
         if (pets[i].variant >= VARIANT_COUNT ||
             pets[i].action >= VARIANTS[pets[i].variant].animationCount ||
-            pets[i].scale < 1 || pets[i].scale > 2 || pets[i].automatic > 1 || pets[i].screen > 1 || pets[i].tilt > 1) return false;
+            pets[i].scale < 1 || pets[i].scale > 2 || pets[i].automatic > 1 || pets[i].screen > 1 || pets[i].tilt > 1) {
+            return storageFail("Invalid pet selection", CONFIG_PATH, EINVAL);
+        }
     }
-    if (!ensureDirectory("sdmc:/3ds") || !ensureDirectory("sdmc:/3ds/Pet3DS")) return false;
+    if (!storageDirectory("sdmc:/3ds") || !storageDirectory("sdmc:/3ds/Pet3DS")) return false;
     FILE *file = fopen(CONFIG_PATH ".tmp", "w");
-    if (!file) return false;
+    if (!file) return storageFail("Could not open selection for writing", CONFIG_PATH ".tmp", errno);
     bool valid = fprintf(file, "PET3DS 3\n") > 0;
+    int error = valid ? 0 : errno;
     for (unsigned i = 0; i < count; i++) {
         const Variant *variant = &VARIANTS[pets[i].variant];
         const char *action = ANIMATIONS[variant->firstAnimation + pets[i].action].name;
         if (fprintf(file, "%s %s %s %u %u %u %u\n", variant->species, variant->color, action,
                     pets[i].scale, pets[i].automatic, pets[i].screen, pets[i].tilt) < 0) {
             valid = false;
+            error = errno;
         }
     }
-    if (fclose(file) != 0) valid = false;
+    if (fclose(file) != 0 && valid) { error = errno; valid = false; }
     if (!valid) {
         remove(CONFIG_PATH ".tmp");
-        return false;
+        return storageFail("Could not write selection", CONFIG_PATH ".tmp", error);
     }
-    struct stat info;
-    bool previousExists = stat(CONFIG_PATH, &info) == 0;
-    if (!previousExists && errno != ENOENT) return false;
-    // libctru replaces a rename destination by deleting it first. Keep the
-    // previous configuration under a different name until the save completes.
-    if (previousExists && rename(CONFIG_PATH, CONFIG_PATH ".bak") != 0) return false;
-    if (rename(CONFIG_PATH ".tmp", CONFIG_PATH) == 0) {
-        remove(CONFIG_PATH ".bak");
-        return true;
-    }
-    if (previousExists) rename(CONFIG_PATH ".bak", CONFIG_PATH);
-    remove(CONFIG_PATH ".tmp");
-    return false;
+    return storageReplace(CONFIG_PATH ".tmp", CONFIG_PATH, CONFIG_PATH ".bak");
 }
 
 bool configLoad(Pet *pets, unsigned *count) {

@@ -94,7 +94,7 @@ def main():
         binary = temp / "check"
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
                         "-I", str(temp), "-I", str(ROOT / "include"), str(temp / "check.c"),
-                        str(ROOT / "source/home_options.c"), "-o", str(binary)], check=True)
+                        str(ROOT / "source/home_options.c"), str(ROOT / "source/storage.c"), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
 
 

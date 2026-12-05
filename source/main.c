@@ -5,6 +5,7 @@
 #include "home_profile.h"
 #include "ui.h"
 #include "ui_gpu.h"
+#include "storage.h"
 
 static void detectHome(UiState *ui) {
     u64 running = 0;
@@ -67,7 +68,7 @@ static void command(UiState *ui, UiAction action, unsigned index) {
             ui->dirty = false;
             uiStatus(ui, "Selection saved");
             if (action == UI_EXIT_SAVE) ui->running = false;
-        } else uiMessage(ui, "Save failed", "Could not write the selection to the SD card.");
+        } else uiMessage(ui, "Save failed", storageError());
     } else if (action == UI_APPLY) {
         HomeRegion region = selectedRegion(ui);
         unsigned count = ui->home.pets && homeRegionInfo(region)->pets ? ui->count : 0;
@@ -80,7 +81,7 @@ static void command(UiState *ui, UiAction action, unsigned index) {
             return;
         }
         if (!saveSelection(ui)) {
-            uiMessage(ui, "Save failed", "Could not save the selection to the SD card.");
+            uiMessage(ui, "Save failed", storageError());
             return;
         }
         ui->dirty = false;
