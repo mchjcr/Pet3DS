@@ -59,10 +59,12 @@ def main():
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", output)
     installation = (ROOT / "docs/installation.md").read_text()
     installation = installation.replace("](troubleshooting.md)", "](RECOVERY.md)")
+    installation = installation.replace("](regions.md)", "](REGIONS.md)")
     installation = installation.replace("](../README.md#compatibility-and-requirements)",
                                         "](" + home + "#compatibility-and-requirements)")
     (output / "INSTALL.md").write_text(installation)
     shutil.copy2(ROOT / "docs/troubleshooting.md", output / "RECOVERY.md")
+    shutil.copy2(ROOT / "docs/regions.md", output / "REGIONS.md")
     if (ROOT / "LICENSE").is_file():
         shutil.copy2(ROOT / "LICENSE", output)
 
@@ -90,7 +92,7 @@ def main():
                 "icon_index": 0, "sheet_index": 0,
                 "installed_files": ["%3DSX%/" + APP + ".3dsx"],
                 "wiki": home + "/blob/main/docs/installation.md",
-                "preinstall_message": "Requires New Nintendo 3DS, Luma game patching, and HOME USA v30720. Open Pet3DS in Homebrew Launcher, choose pets, tap Apply, then restart.",
+                "preinstall_message": "Requires Luma game patching and HOME USA v30720, EUR v29696, or JPN v31745. Open Pet3DS, choose pets and HOME settings, Apply, then restart. EUR supports pets or battery separately.",
             },
             "Install Pet3DS (.3dsx)": {
                 "size": f"{sum((output / (APP + s)).stat().st_size for s in ('.3dsx', '.smdh')) / 1024 / 1024:.1f} MiB",
@@ -118,7 +120,7 @@ def main():
         for name in ("download-qr.png", "fbi-qr.png"):
             package.write(output / name, "images/" + name)
         package.write(output / "PET-CREDITS.txt", "3ds/Pet3DS/PET-CREDITS.txt")
-        for name in ("INSTALL.md", "RECOVERY.md", "THIRD_PARTY_NOTICES.md", "LICENSE"):
+        for name in ("INSTALL.md", "RECOVERY.md", "REGIONS.md", "THIRD_PARTY_NOTICES.md", "LICENSE"):
             if (output / name).is_file():
                 package.write(output / name, name)
     sums = [sha256(path.read_bytes()).hexdigest() + "  " + path.name

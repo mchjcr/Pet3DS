@@ -38,8 +38,10 @@ with manual cleanup.
 
 ## Remove the active patch from the SD card
 
-All paths below are relative to the SD card root and refer to the supported
-HOME USA title, **`0004003000008F02`**.
+All paths below are relative to the SD card root. The examples use USA HOME
+**`0004003000008F02`**. For EUR substitute **`0004003000009802`**; for JPN
+substitute **`0004003000008202`** throughout. Move the complete title folder to
+also remove battery HUD, font and exheader overrides.
 
 1. On a computer, create a new backup directory such as
    `/luma/backups/Pet3DS/manual-recovery-01/`. Use a different name if it already

@@ -1,4 +1,7 @@
-/* HOME USA 30720. Update the stock lower footer and the upper UI layout. */
+/* Update the stock lower footer and upper layout for the selected HOME profile. */
+#ifndef HOME_DRAW_RESUME
+#define HOME_DRAW_RESUME 0x00266c00
+#endif
 .syntax unified
 .arch armv6k
 .fpu vfp
@@ -35,5 +38,5 @@ original:
     vpop {d0-d7}
     pop {r0-r12, lr}
     push {r4-r6, lr}
-    ldr pc, =0x00266c00
+    ldr pc, =HOME_DRAW_RESUME
     .ltorg

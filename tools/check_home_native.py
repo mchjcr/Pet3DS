@@ -36,11 +36,16 @@ class Motion(ctypes.LittleEndianStructure):
 
 
 class Machine:
-    def __init__(self, package=None):
+    def __init__(self, package=None, region="USA"):
         package = package or ROOT / "build/native-check"
+        profile = json.loads((ROOT / "assets/home-profiles.json").read_text())[region]
+        self.draw = int(profile["draw"], 16)
+        self.resume_address = self.draw + 4
+        self.engine = int(profile["engine"], 16)
         self.uc = Uc(UC_ARCH_ARM, UC_MODE_ARM)
         self.uc.mem_map(0x100000, 0x300000)
-        self.uc.mem_write(0x100000, (ROOT / "assets/home-original/code.bin").read_bytes())
+        original = ROOT / "assets/home-original"
+        self.uc.mem_write(0x100000, ((original if region == "USA" else original / region) / "code.bin").read_bytes())
         patch = (package / "code.ips").read_bytes()
         assert patch[:5] == b"PATCH" and patch[-3:] == b"EOF"
         position = 5
@@ -113,14 +118,14 @@ class Machine:
         self.tick = 100000000
         self.count = self.get(SETTINGS + 4)
         self.profiles = [Profile.from_buffer_copy(bytes(self.uc.mem_read(SETTINGS + 8 + i * 232, 232))) for i in range(self.count)]
-        self.code = bytes(self.uc.mem_read(0x305600, 2560))
+        self.code = bytes(self.uc.mem_read(self.engine, 0x306000 - self.engine))
         self.readonly = bytes(self.uc.mem_read(SETTINGS, 2560))
         self.recalculations = 0
         self.enables = []
-        self.uc.hook_add(UC_HOOK_CODE, self.enable, begin=0x166AB0, end=0x166AB0)
-        self.uc.hook_add(UC_HOOK_CODE, self.find, begin=0x229314, end=0x229314)
-        self.uc.hook_add(UC_HOOK_CODE, self.calculate, begin=0x1A1AD4, end=0x1A1AD4)
-        self.uc.hook_add(UC_HOOK_CODE, self.resume, begin=RESUME, end=RESUME)
+        for function, key in ((self.enable, "enable_tilt"), (self.find, "find_pane"), (self.calculate, "calculate")):
+            address = int(profile[key], 16)
+            self.uc.hook_add(UC_HOOK_CODE, function, begin=address, end=address)
+        self.uc.hook_add(UC_HOOK_CODE, self.resume, begin=self.resume_address, end=self.resume_address)
         self.uc.hook_add(UC_HOOK_INTR, self.interrupt)
 
     def put(self, address, value):
@@ -197,9 +202,9 @@ class Machine:
             self.uc.reg_write(UC_ARM_REG_D0 + i, value)
         self.uc.reg_write(UC_ARM_REG_SP, STACK)
         self.uc.reg_write(UC_ARM_REG_LR, 0x123456)
-        self.uc.emu_start(DRAW, RESUME + 4, count=100000)
-        assert self.uc.reg_read(UC_ARM_REG_PC) == RESUME
-        assert bytes(self.uc.mem_read(0x305600, 2560)) == self.code
+        self.uc.emu_start(self.draw, self.resume_address + 4, count=100000)
+        assert self.uc.reg_read(UC_ARM_REG_PC) == self.resume_address
+        assert bytes(self.uc.mem_read(self.engine, 0x306000 - self.engine)) == self.code
         assert bytes(self.uc.mem_read(SETTINGS, 2560)) == self.readonly
         assert bytes(self.uc.mem_read(BSS_START, BSS_END - BSS_START)) == self.bss
         for index, profile in enumerate(self.profiles):
@@ -249,8 +254,9 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", type=Path)
+    parser.add_argument("--region", choices=("USA", "EUR", "JPN"), default="USA")
     args = parser.parse_args()
-    machine = Machine(args.package)
+    machine = Machine(args.package, args.region)
     observed = [set() for _ in range(machine.count)]
     for frame in range(3500):
         machine.step(0)
@@ -265,8 +271,8 @@ def main():
         else:
             assert 9 not in observed[i]
     # Touches must leave natural motion unchanged on both screens.
-    baseline = Machine(args.package)
-    touched = Machine(args.package)
+    baseline = Machine(args.package, args.region)
+    touched = Machine(args.package, args.region)
     for frame in range(60):
         touched.put(HID + 46 * 4, frame % 8)
         touched.put(HID + (50 + (frame % 8) * 2) * 4,
@@ -280,7 +286,7 @@ def main():
                 touched.uc.mem_read(touched.runtime[screen], 3572)), "Touch changed pet behavior"
         assert bytes(touched.uc.mem_read(HID, 0x1000)) == hid_before
     # The sensor has the original project's polarity and a neutral calibration.
-    tilted = Machine(args.package)
+    tilted = Machine(args.package, args.region)
     eligible = [i for i, p in enumerate(tilted.profiles) if p.flags & 1 and p.flags & 4 and p.speed > 0]
     assert eligible
     for screen in range(2):
@@ -308,7 +314,7 @@ def main():
     assert all(not tilted.motion(i).tiltDriven for i in eligible), "Neutral did not release control"
     # Held tilt must allow the boundary transition and never pin a pet against a wall.
     for side in [-1, 1]:
-        edged = Machine(args.package)
+        edged = Machine(args.package, args.region)
         for screen in range(2): edged.step(screen, accel=125)
         for i in eligible:
             m = edged.motion(i)
@@ -363,8 +369,8 @@ def main():
     for screen in range(2): tilted.step(screen, accel=125)
     for screen in range(2): tilted.step(screen, accel=425)
     # Opted-out and fixed pets ignore the same accelerometer input.
-    ignored = Machine(args.package)
-    baseline_ignored = Machine(args.package)
+    ignored = Machine(args.package, args.region)
+    baseline_ignored = Machine(args.package, args.region)
     for fixture in [ignored, baseline_ignored]:
         for i, profile in enumerate(fixture.profiles):
             profile.flags &= ~(1 if i % 2 else 4)

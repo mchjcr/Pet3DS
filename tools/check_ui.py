@@ -197,6 +197,49 @@ int main(void) {
     unsigned count=0;
     assert(configLoad(reloaded,&count) && count==ui.count && reloaded[0].tilt==0);
     for(unsigned i=0;i<count;i++) animationFree(&reloaded[i].animation);
+    ui.detectedRegion=HOME_USA;
+    ui.homeVersion=30720;
+    uiCommand(&ui,UI_HOME_SETTINGS,0);
+    assert(ui.mode==UI_HOME_OPTIONS && !ui.home.battery && ui.home.pets);
+    hitboxes(&ui);
+    uiCommand(&ui,UI_BATTERY,0);
+    assert(ui.home.battery && ui.dirty);
+    uiCommand(&ui,UI_HOME_PETS,0);
+    assert(!ui.home.pets && ui.count==count);
+    snapshot(&ui,"home-settings-usa");
+    assert(homeOptionsSave(&ui.home));
+    HomeOptions options;
+    assert(homeOptionsLoad(&options) && options.battery && !options.pets && options.region==HOME_AUTO);
+    uiCommand(&ui,UI_HOME_REGION,0);
+    uiCommand(&ui,UI_HOME_REGION,0);
+    assert(ui.home.region==HOME_EUR);
+    ui.detectedRegion=HOME_EUR;
+    ui.homeVersion=29696;
+    hitboxes(&ui);
+    snapshot(&ui,"home-settings-eur");
+    uiCommand(&ui,UI_HOME_PETS,0);
+    assert(ui.home.pets);
+    uiCommand(&ui,UI_HOME_PETS,0);
+    assert(!ui.home.pets);
+    uiCommand(&ui,UI_HOME_REGION,0);
+    assert(ui.home.region==HOME_JPN);
+    uiCommand(&ui,UI_HOME_REGION,0);
+    assert(ui.home.region==HOME_KOR);
+    uiCommand(&ui,UI_BATTERY,0); // A previously enabled option can always be turned off.
+    assert(!ui.home.battery);
+    uiCommand(&ui,UI_BATTERY,0);
+    assert(!ui.home.battery);
+    for(unsigned i=0;i<3;i++) uiCommand(&ui,UI_HOME_REGION,0);
+    assert(ui.home.region==HOME_AUTO);
+    ui.detectedRegion=HOME_UNKNOWN;
+    ui.homeVersion=0;
+    hitboxes(&ui);
+    snapshot(&ui,"home-settings-unknown");
+    uiCommand(&ui,UI_BACK,0);
+    assert(ui.mode==UI_LIST && ui.dirty);
+    FILE *bad=fopen("sdmc:/3ds/Pet3DS/home.cfg","w");
+    assert(bad); fputs("PET3DS_HOME 1 999 1 1\n",bad); fclose(bad);
+    assert(!homeOptionsLoad(&options) && options.region==HOME_AUTO && !options.battery && options.pets);
     uiFree(&ui);
     puts("UI state, edits, cancel, limits, touch release, drag, paging and hitboxes passed");
     return 0;
@@ -282,7 +325,7 @@ def main():
         binary = temp / "check"
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined", "-I", str(ROOT / "include"),
                         str(source), str(ROOT / "source/ui.c"), str(ROOT / "source/ui_view.c"), str(ROOT / "source/pets.c"),
-                        str(ROOT / "source/behavior.c"), "-o", str(binary)], check=True)
+                        str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], cwd=temp, check=True)
         variants = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
         atlas = Image.open(ROOT / "build/ui-thumbnails.png").convert("RGBA")

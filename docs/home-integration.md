@@ -12,11 +12,35 @@ installed the CIA through FBI, launched it from HOME, completed Apply, and
 confirmed that the pets appeared after restarting. The tested artifact's hash
 and confirmation are recorded in `assets/cia/hardware-validation.json`.
 
-The supported profile is USA `0004003000008F02`, HOME `30720`. The generator
+The supported profiles are USA `0004003000008F02` / `30720`, EUR
+`0004003000009802` / `29696`, and JPN `0004003000008202` / `31745`.
+Their hashes and addresses are pinned in `assets/home-profiles.json`. The generator
 checks the original code, and the app queries the installed version through AM
 before applying the patch. Internal addresses for other regions or versions
-require their own profiles. The supported code's SHA-256 hash is
+require their own profiles. The USA code's SHA-256 hash is
 `51fb5219d50e088679a0186e6f7abf43d55492954014af8e19331493c013a399`.
+
+All three launchers have the same verified hash and use the shared stock
+template. Regional code uses separate draw, panel lookup and calculation
+addresses. APT identifies the running HOME; an AM fallback accepts a unique
+installed regional title. Ambiguous results require manual selection, followed
+by installed-title and version validation. Restoration and journal recovery
+always target the selected/journaled title, respectively.
+
+The optional battery patch replaces the date with percentage and adds MCU
+service access through a regional exheader. Pinned R-YaTian r9 IPS records are
+checked against original hooks/padding and merged only when disjoint. USA/JPN
+can combine both engines. EUR's 2,548 padding bytes fit the 2,544-byte pet
+engine but cannot also fit the 484-byte battery payload; this combination is
+blocked. Pet3DS changes the payload's `moveq` cache fallback to `movle` so a
+negative syscall result also uses the cached reading. ARM tests cover values,
+service errors, stack/register preservation, regional drawing and tilt.
+
+`tools/fetch_home_originals.py` uses the CDN from 3DNUS to fetch just HOME,
+verifies content against its TMD, extracts with ctrtool, and checks the pinned
+code/launcher hashes. It does not install a CIA or modify a console. These new
+profiles and battery combinations require hardware tests before claiming
+console validation.
 
 The hook intercepts the layout drawing function at `0x266bfc`. It updates the
 bottom action panel and top UI layout, then executes the original instruction

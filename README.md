@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
 
 Add animated [VS Code Pets](https://github.com/tonybaloney/vscode-pets) to the
-HOME Menu of USA-region Nintendo 3DS systems, including Old and New models in
+HOME Menu of USA, EUR and JPN Nintendo 3DS systems, including Old and New models in
 standard and XL sizes. Choose and preview your pets in the graphical
 app, then tap **Apply** to install the engine and HOME patch automatically.
 Restart the console to see your selection.
@@ -17,13 +17,31 @@ swipe animation occasionally perform it during their natural sequence.
 
 ## Compatibility and requirements
 
-- USA-region Nintendo 3DS with Luma3DS; target models are listed below.
+- USA, EUR or JPN Nintendo 3DS with Luma3DS; target models are listed below.
 - FBI for the CIA format, or Homebrew Launcher for the 3DSX format.
-- HOME USA title `0004003000008F02`, version `30720`.
+- A supported HOME title and version from the table below.
 - **Enable game patching** enabled in Luma's configuration.
 
-The app checks the HOME version before applying the patch. Other regions and
-versions require their own profiles.
+The app detects the running HOME through APT, with an installed-title fallback,
+and checks its version before applying. **HOME settings** also offers a manual
+region choice; a choice that conflicts with the detected HOME is rejected.
+
+| Region | HOME title | Version | Pets | Battery percentage | Combined |
+| --- | --- | --- | --- | --- | --- |
+| USA | `0004003000008F02` | 30720 | Yes | Yes | Yes |
+| EUR | `0004003000009802` | 29696 | Yes | Yes | Choose one |
+| JPN | `0004003000008202` | 31745 | Yes | Yes | Yes |
+
+EUR has insufficient executable padding for both engines together. Applying
+both is blocked before replacing the active patch. KOR, CHN and TWN titles are
+recognized for region selection/restoration, but patch profiles are unavailable.
+The new regional and battery builds have passed desktop/ARM checks and still
+need console testing; earlier hardware confirmations below cover USA pets.
+
+KOR, CHN and TWN are in preparation: region recognition is implemented, while
+their pet/battery profiles and hardware tests remain pending. EUR's combined
+mode also remains pending. See [region availability and progress](docs/regions.md)
+for every title, available features and remaining work. AUS uses the EUR HOME profile.
 
 | Family | Target models |
 | --- | --- |
@@ -88,10 +106,18 @@ size, then tap **Add**. In **My pets**, tap a card to edit it. **Done** confirms
 changes; **Cancel** or B returns without keeping editor changes. **Delete**
 removes the selected pet. Arrows and horizontal swipes change pages.
 
-**Save** writes your selection to the SD card. **Apply** saves it and generates
+Open **HOME** for **Battery percentage**, **Pets in HOME**, and **Region**.
+Battery percentage replaces the date in the top-screen HUD, using
+[R-YaTian's battery patch](https://github.com/R-YaTian/3ds-battery-patches).
+It can be applied with an empty pet list or with **Pets in HOME: Off**. For EUR,
+turn off either pets or battery. Changes take effect after **Apply** and restart.
+Turn battery off and Apply to return to the original HUD while keeping pets.
+
+**Save** writes your selection and HOME settings to the SD card. **Apply** saves them and generates
 the HOME patch and resources. **Stock** backs up the active patch and restores
 the original HOME Menu. Restart after Apply or Stock. Applying an empty list
-also restores stock. Stock keeps your selection so you can apply it again later.
+restores stock when battery is off. Stock keeps your selection and settings so
+you can apply them again later.
 When exiting with unsaved changes, choose to save, discard, or return to editing.
 
 The top screen shows an animated preview. **Top** and **Bottom** choose which
@@ -144,13 +170,18 @@ Configuration is stored at `/3ds/Pet3DS/pets.cfg`. Version 3 includes species,
 variant, fixed animation, size, mode, screen, and tilt. Versions 1 and 2 are
 loaded with tilt enabled by default. Version 1 pets load in automatic mode on
 the bottom screen. Keep `/3ds/Pet3DS/` when updating the app.
+HOME settings are saved separately at `/3ds/Pet3DS/home.cfg`; older installs
+default to automatic region detection, pets enabled, and battery disabled.
 
 Apply backs up the active title directory to
-`/luma/backups/Pet3DS/<operation-id>/0004003000008F02/`, generates and verifies
+`/luma/backups/Pet3DS/<operation-id>/<HOME-title>/`, generates and verifies
 new files, then activates them by renaming the directory. The journal at
 `/3ds/Pet3DS/home-operation.bin` allows interrupted operations to be recovered
 when the app is opened again. Generated files are `code.ips`,
 `romfs/launcher_LZ.bin`, `PET-CREDITS.txt`, and `PET3DS.id`.
+Battery adds `exheader.bin`, `romfs/hud_LZ.bin`, `romfs/font/Hud_JP.bcfnt`, and
+`BATTERY-LICENSE.txt`. Battery-only installs omit `launcher_LZ.bin`.
+Recovery reads the target title from the journal, independently of current settings.
 
 Updating the app does not replace the active HOME patch until you tap Apply.
 To check Luma's game patching setting, hold SELECT at startup, enable it, and
@@ -163,7 +194,7 @@ the app, turn the console off, hold **SELECT** at startup, uncheck **Enable game
 patching**, and press **START**. This disables loading the Pet3DS patch, along
 with patches for other titles.
 
-To remove only the active HOME patch, move `/luma/titles/0004003000008F02/` to a
+To remove only the active HOME patch, move `/luma/titles/<HOME-title>/` to a
 backup outside `/luma/titles/`. Also move any pending
 `/3ds/Pet3DS/home-operation.bin` before reopening Pet3DS, since automatic recovery
 can restore an old patch. Keep your selection and existing backups. Uninstalling
@@ -174,9 +205,23 @@ game patching.
 ## Building
 
 Install devkitARM, libctru, citro2d, citro3d, and tex3ds through devkitPro. Supply
-compatible original HOME resources at `assets/home-original/code.bin` and
-`assets/home-original/launcher_LZ.bin`. The generator checks their SHA-256 hashes.
+compatible original USA HOME resources at `assets/home-original/code.bin` and
+`assets/home-original/launcher_LZ.bin`, with EUR/JPN equivalents in the `EUR/`
+and `JPN/` subfolders. The generator checks their SHA-256 hashes against
+`assets/home-profiles.json`.
 These original files are not included in the source repository.
+
+To fetch and extract the exact originals from the public Nintendo CDN used by
+[3DNUS](https://github.com/wyatt8740/3DNUS), run:
+
+```sh
+.venv/bin/python tools/setup_cia_tools.py
+.venv/bin/python tools/fetch_home_originals.py --regions USA EUR JPN
+```
+
+This downloads only HOME and verifies decrypted content and extracted hashes.
+It writes no console/NAND data. Battery resources are fetched from pinned r9
+archives during the build, with SHA-256 verification; `bsdtar` or `7z` is required.
 
 Import assets from a local installation of VS Code Pets 1.37.0, then build:
 
@@ -197,7 +242,7 @@ To also generate `Pet3DS.cia`, install the CIA tools and build:
 
 ```sh
 .venv/bin/python tools/setup_cia_tools.py
-make cia CIA_VERSION=1.0.2
+make cia CIA_VERSION=1.0.3
 .venv/bin/python tools/check_cia.py
 ```
 
@@ -210,6 +255,12 @@ for tool overrides, title ID, and package validation details.
 ```sh
 .venv/bin/python tools/check_home_install.py
 .venv/bin/python tools/check_home_native.py
+.venv/bin/python tools/check_home_region.py
+.venv/bin/python tools/check_battery_native.py
+.venv/bin/python tools/check_home_native.py --package build/native-check-EUR --region EUR
+.venv/bin/python tools/check_home_native.py --package build/native-check-JPN --region JPN
+.venv/bin/python tools/check_home_native.py --package build/native-battery-check
+.venv/bin/python tools/check_home_native.py --package build/native-battery-check-JPN --region JPN
 .venv/bin/python tools/check_ui.py
 .venv/bin/python tools/check_ui_shutdown.py
 .venv/bin/python tools/check_ui_texture.py
@@ -247,6 +298,7 @@ Detailed development results and crash analysis are in
 ## Documentation
 
 - [Installation and console QR download](docs/installation.md)
+- [Available regions and progress](docs/regions.md)
 - [Disabling pets and recovering from crashes](docs/troubleshooting.md)
 - [HOME engine and installer](docs/home-integration.md)
 - [Animation coverage](docs/animation-coverage.md)

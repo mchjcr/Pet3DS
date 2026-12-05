@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.3 — December 5, 2026
+
+- Added persistent HOME settings for battery percentage, pets, and automatic/manual region selection.
+- Integrated pinned R-YaTian r9 battery HUD patches for USA/EUR/JPN; percentage replaces the date.
+- Corrected the battery payload's negative syscall error fallback to preserve cached readings.
+- Added verified HOME pet engines for EUR 29696 and JPN 31745, alongside USA 30720.
+- Supported combined pets/battery for USA and JPN; EUR requires choosing one because executable padding is insufficient.
+- Detect the running HOME via APT and validate installed title/version before applying manual choices.
+- Made backups, Stock, rollback and interrupted-operation recovery target the correct regional title.
+- Added a HOME-only downloader/extractor using the same public CDN as 3DNUS.
+- Added regional installer, detection, battery IPC and ARM execution checks.
+- Documented available regions, pending profiles, and the EUR combined-mode limitation.
+- Preserved the existing FBI and Universal-Updater QR destinations.
+
+The new battery and regional combinations still require console validation.
+
 ## v1.0.2 — December 4, 2026
 
 - Fixed app shutdown waiting for VBlank after HOME → Close suspends the renderer.

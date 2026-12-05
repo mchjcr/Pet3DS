@@ -19,3 +19,17 @@ Nintendo HOME USA version 30720 resources. These resources retain their owners'
 rights. Nintendo originals and locally imported source sprites are excluded
 from the source repository. Building locally requires supplying compatible
 original files and the VS Code Pets extension assets as described in the README.
+
+Battery support is based on [R-YaTian/3ds-battery-patches](https://github.com/R-YaTian/3ds-battery-patches),
+release r9, with credits to nowrep, LittleFIve233, Trademarked69, James-Makoto
+and R-YaTian. Its MIT license (David Rosca, 2017) is preserved in
+`assets/battery/LICENSE.md`, bundled in RomFS, and installed with the battery patch.
+Pet3DS changes its negative syscall error fallback to retain the cached percentage.
+HUD/font/exheader resources retain their original owners' rights and remain
+outside the source repository. The build verifies the upstream archive hashes.
+
+Regional IDs and customization references were checked against
+[AromaKitsune's guide source](https://github.com/AromaKitsune/aromakitsune.github.io/blob/master/pages/3DS-Home-Menu-UI-Layout-Customization.md),
+[AromaKitsune's battery links](https://aromakitsune.github.io/3DS-Custom-Home-Menu-UI),
+and [Axities' guide](https://axities.github.io/). Original HOME resources are
+fetched through the public CDN documented in [3DNUS](https://github.com/wyatt8740/3DNUS).

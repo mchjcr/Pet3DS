@@ -36,7 +36,7 @@ Supply the original HOME and extension resources as described in the README.
 Then run:
 
 ```sh
-make cia CIA_VERSION=1.0.2
+make cia CIA_VERSION=1.0.3
 .venv/bin/python tools/check_cia.py
 ```
 
@@ -44,7 +44,7 @@ make cia CIA_VERSION=1.0.2
 For packaging an already current build:
 
 ```sh
-.venv/bin/python tools/build_cia.py --version 1.0.2
+.venv/bin/python tools/build_cia.py --version 1.0.3
 ```
 
 CIA versions support major and minor values from 0 to 63 and micro values from

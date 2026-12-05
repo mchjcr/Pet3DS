@@ -1,0 +1,26 @@
+{
+  "USA": {
+    "title": "0004003000008F02",
+    "version": 30720,
+    "code_sha256": "51fb5219d50e088679a0186e6f7abf43d55492954014af8e19331493c013a399",
+    "launcher_sha256": "826e92ec59b98aaf20fab4014a5dccc1dbaa634aaa4f95498bcf3d7944795834",
+    "draw": "0x266bfc", "engine": "0x305600", "find_pane": "0x229314",
+    "enable_tilt": "0x166ab0", "calculate": "0x1a1ad4", "battery_combination": true
+  },
+  "EUR": {
+    "title": "0004003000009802",
+    "version": 29696,
+    "code_sha256": "5f4d8d0e80d8e7d6fafcefa0630c5106473ade4658585cfb499a6ec3324d89a7",
+    "launcher_sha256": "826e92ec59b98aaf20fab4014a5dccc1dbaa634aaa4f95498bcf3d7944795834",
+    "draw": "0x266c30", "engine": "0x30560c", "find_pane": "0x229600",
+    "enable_tilt": "0x166ab0", "calculate": "0x1a1ad4", "battery_combination": false
+  },
+  "JPN": {
+    "title": "0004003000008202",
+    "version": 31745,
+    "code_sha256": "435b471ea85ff492f7847597322df853e615dd319301af2c1da494ba63386fe9",
+    "launcher_sha256": "826e92ec59b98aaf20fab4014a5dccc1dbaa634aaa4f95498bcf3d7944795834",
+    "draw": "0x266778", "engine": "0x305600", "find_pane": "0x229348",
+    "enable_tilt": "0x166ab0", "calculate": "0x1a1bd4", "battery_combination": true
+  }
+}

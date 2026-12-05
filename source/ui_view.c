@@ -46,6 +46,12 @@ static const char *buttonLabel(const UiState *ui, UiAction action) {
         case UI_EXIT_SAVE: return "Save and exit";
         case UI_EXIT_DISCARD: return "Exit without saving";
         case UI_DISMISS: return "OK";
+        case UI_HOME_SETTINGS: return "HOME";
+        case UI_BATTERY: return ui->home.battery ? "Battery percentage: On" : "Battery percentage: Off";
+        case UI_HOME_PETS: {
+            HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
+            return !homeRegionInfo(region)->pets ? "Pets unavailable" : ui->home.pets ? "Pets in HOME: On" : "Pets in HOME: Off";
+        }
         default: return "";
     }
 }
@@ -63,6 +69,8 @@ static bool chosen(const UiState *ui, UiAction action) {
         case UI_TILT: return ui->draft.tilt != 0;
         case UI_SIZE_SMALL: return ui->draft.scale == 1;
         case UI_SIZE_LARGE: return ui->draft.scale == 2;
+        case UI_BATTERY: return ui->home.battery;
+        case UI_HOME_PETS: return ui->home.pets;
         default: return false;
     }
 }
@@ -84,8 +92,14 @@ static void button(const UiState *ui, const UiCanvas *c, UiHit hit) {
     c->rect(c->context, inner, 6, fill);
     const char *label = buttonLabel(ui, hit.action);
     char count[48];
+    if (hit.action == UI_HOME_REGION) {
+        const char *name = homeRegionInfo(ui->home.region)->name;
+        snprintf(count, sizeof(count), ui->home.region == HOME_AUTO ? "Region: Auto (%s)" : "Region: %s",
+                 ui->home.region == HOME_AUTO ? homeRegionInfo(ui->detectedRegion)->name : name);
+        label = count;
+    }
     if (hit.action == UI_TAB_PETS) {
-        snprintf(count, sizeof(count), "My pets  %u/%u", ui->count, MAX_PETS);
+        snprintf(count, sizeof(count), "My pets %u/%u", ui->count, MAX_PETS);
         label = count;
     }
     if (hit.action == UI_TAB_CATALOGUE && hit.rect.y < 40) label = "Catalog";
@@ -187,6 +201,15 @@ void uiRender(const UiState *ui, const UiCanvas *c) {
         const char *body = ui->mode == UI_MESSAGE ? ui->message : "Your selection has unsaved changes.";
         text(c, (UiRect){32, 42, 256, 28}, 0.64f, INK, title, UI_TEXT_LEFT);
         text(c, (UiRect){32, 78, 256, ui->mode == UI_MESSAGE ? 90 : 28}, 0.46f, MUTED, body, UI_TEXT_WRAP);
+    } else if (ui->mode == UI_HOME_OPTIONS) {
+        text(c, (UiRect){12, 8, 296, 28}, 0.64f, INK, "HOME settings", UI_TEXT_LEFT);
+        char version[96];
+        snprintf(version, sizeof(version), "Detected: %s · HOME v%u", homeRegionInfo(ui->detectedRegion)->name, ui->homeVersion);
+        text(c, (UiRect){12, 78, 296, 18}, 0.39f, MUTED, version, UI_TEXT_LEFT);
+        text(c, (UiRect){12, 138, 296, 26}, 0.38f, MUTED, "Replaces the HUD date. Apply and restart.", UI_TEXT_WRAP);
+        HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
+        text(c, (UiRect){12, 200, 296, 10}, 0.32f, MUTED, region == HOME_EUR ?
+             "EUR: choose pets or battery separately" : "Pets and battery: USA / EUR / JPN", UI_TEXT_CENTER);
     } else if (ui->mode == UI_EDITOR) editor(ui, c);
     else {
         c->rect(c->context, (UiRect){0, 0, 320, 44}, 0, WHITE);

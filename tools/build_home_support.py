@@ -224,24 +224,30 @@ def stock_layout(layout, upper, screen):
     return rebuild_layout(layout, sections)
 
 
-def build_engine(code, output):
+def build_engine(code, output, profile=None):
+    profile = profile or {"draw": hex(DRAW), "engine": "0x305600", "find_pane": "0x229314",
+                          "enable_tilt": "0x166ab0", "calculate": "0x1a1ad4"}
+    draw, engine = int(profile["draw"], 16), int(profile["engine"], 16)
     devkitarm = Path(os.environ.get("DEVKITARM", "/opt/devkitpro/devkitARM"))
     compiler = devkitarm / "bin/arm-none-eabi-gcc"
     objects = []
     for source in ("home_multi_hook.s", "home_native.c", "behavior.c"):
         obj = output / (source + ".o")
-        subprocess.run([str(compiler), "-c", "-Os", "-march=armv6k", "-mtune=mpcore", "-mfloat-abi=hard",
+        flags = ["-x", "assembler-with-cpp"] if source.endswith(".s") else []
+        subprocess.run([str(compiler), "-c", "-Os", "-march=armv6k", "-mtune=mpcore", "-mfloat-abi=hard", *flags,
+                        f"-DHOME_DRAW_RESUME={draw + 4:#x}", f"-DHOME_FIND_PANE_ADDRESS={profile['find_pane']}",
+                        f"-DHOME_ENABLE_TILT_ADDRESS={profile['enable_tilt']}", f"-DHOME_CALCULATE_ADDRESS={profile['calculate']}",
                         "-mword-relocations", "-ffreestanding", "-fno-builtin", "-ffunction-sections",
                         "-fdata-sections", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
                         "-I", str(ROOT / "include"), str(ROOT / "source" / source), "-o", str(obj)], check=True)
         objects.append(str(obj))
     script = output / "native.ld"
-    script.write_text("SECTIONS { .text 0x305600 : { *(.text) *(.text.native_tick) *(.text*) } "
+    script.write_text(f"SECTIONS {{ .text {engine:#x} : {{ *(.text) *(.text.native_tick) *(.text*) }} "
                       ".rodata 0x329d80 : { *(.rodata*) } /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) } }")
     elf = output / "native.elf"
     subprocess.run([str(compiler), "-nostdlib", "-T", str(script), "-Wl,-e,home_multi_hook", *objects, "-o", str(elf)], check=True)
     records = []
-    for section, address, end in ((".text", 0x305600, 0x306000), (".rodata", 0x329d80, 0x32a000)):
+    for section, address, end in ((".text", engine, 0x306000), (".rodata", 0x329d80, 0x32a000)):
         binary = output / (section[1:] + ".bin")
         subprocess.run([str(compiler.with_name("arm-none-eabi-objcopy")), "-O", "binary", "-j", section,
                         str(elf), str(binary)], check=True)
@@ -252,8 +258,10 @@ def build_engine(code, output):
     for address, size in ((0x329600, 1864),):
         if code[address - CODE_BASE:address - CODE_BASE + size] != bytes(size):
             raise ValueError("Native settings or state overlap original data")
-    branch = struct.pack("<I", 0xEA000000 | ((0x305600 - DRAW - 8) >> 2 & 0xFFFFFF))
-    records.insert(0, (DRAW - CODE_BASE, branch))
+    if code[draw - CODE_BASE:draw - CODE_BASE + 4] != struct.pack("<I", 0xE92D4070):
+        raise ValueError("Unexpected draw entry instruction")
+    branch = struct.pack("<I", 0xEA000000 | ((engine - draw - 8) >> 2 & 0xFFFFFF))
+    records.insert(0, (draw - CODE_BASE, branch))
     ips = bytearray(b"PATCH")
     for offset, data in records:
         ips.extend(offset.to_bytes(3, "big") + len(data).to_bytes(2, "big") + data)
@@ -284,6 +292,24 @@ def main():
         files[f"timg/PetAtlas{index}.bclim"] = blank
         files[f"timg/PetBlank{index}.bclim"] = blank
     (output / "stock-template.darc").write_bytes(archive_with_extra_files(archive, files))
+    profiles = json.loads((ROOT / "assets/home-profiles.json").read_text())
+    for region, profile in profiles.items():
+        source = original if region == "USA" else original / region
+        region_code = (source / "code.bin").read_bytes()
+        region_launcher = (source / "launcher_LZ.bin").read_bytes()
+        if hashlib.sha256(region_code).hexdigest() != profile["code_sha256"] or \
+                hashlib.sha256(region_launcher).hexdigest() != profile["launcher_sha256"]:
+            raise ValueError(f"Unexpected {region} HOME originals")
+        destination = output / region
+        destination.mkdir(exist_ok=True)
+        region_analysis = analysis / region
+        region_analysis.mkdir(exist_ok=True)
+        region_ips, size = build_engine(region_code, region_analysis, profile)
+        (destination / "native.ips").write_bytes(region_ips)
+        # All three verified launchers are identical; only the engine differs.
+        if region_launcher != launcher:
+            raise ValueError("Regional launcher needs its own stock template")
+        print(f"{region} HOME {profile['version']}: engine {size} bytes")
     factory = (ROOT / "assets/vscode-pets/reference/pet_factory.ts").read_text()
     types = (ROOT / "assets/vscode-pets/reference/types.ts").read_text()
     names = dict(re.findall(r"(\w+) = '([^']+)'", types.split("export const enum PetType {")[1].split("}")[0]))
@@ -298,6 +324,9 @@ def main():
     credits = (ROOT / "assets/vscode-pets/CREDITS.md").read_text()
     credits += "\n" + (ROOT / "assets/vscode-pets/LICENSE").read_text()
     credits += "\n" + (ROOT / "assets/native-dog/license.txt").read_text()
+    credits += "\nBattery support: R-YaTian/3ds-battery-patches r9; nowrep, LittleFIve233, "
+    credits += "Trademarked69, James-Makoto, R-YaTian. Negative syscall fallback adapted by Pet3DS.\n"
+    credits += (ROOT / "assets/battery/LICENSE.md").read_text()
     (output / "PET-CREDITS.txt").write_text(credits)
     print(f"Native engine {code_size}/2560 bytes, {len(records)} native profiles with species state graphs")
 

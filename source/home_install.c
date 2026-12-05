@@ -10,7 +10,6 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#define ACTIVE "sdmc:/luma/titles/" HOME_TITLE
 #define STAGE "sdmc:/luma/titles/Pet3DS-stage"
 #define JOURNAL "sdmc:/3ds/Pet3DS/home-operation.bin"
 #define MARKER "PET3DS.id"
@@ -28,6 +27,20 @@ typedef struct {
     uint64_t id;
     char backup[160];
 } Operation;
+
+static HomeRegion operationRegion(const Operation *operation) {
+    char expected[160];
+    for (HomeRegion region = HOME_USA; region < HOME_UNKNOWN; region++) {
+        snprintf(expected, sizeof(expected), "sdmc:/luma/backups/Pet3DS/%llu/%s",
+                 (unsigned long long)operation->id, homeRegionInfo(region)->title);
+        if (!strcmp(expected, operation->backup)) return region;
+    }
+    return HOME_UNKNOWN;
+}
+
+static void activePath(char *path, size_t size, HomeRegion region) {
+    snprintf(path, size, "sdmc:/luma/titles/%s", homeRegionInfo(region)->title);
+}
 
 static uint32_t read32(const void *source) {
     uint32_t value;
@@ -125,7 +138,7 @@ static bool operationRead(Operation *operation) {
         memcpy(operation, file.data, sizeof(*operation));
         valid = operation->magic == 0x50334453 && operation->restore <= 1 &&
                 memchr(operation->backup, '\0', sizeof(operation->backup)) &&
-                strncmp(operation->backup, "sdmc:/luma/backups/Pet3DS/", 24) == 0;
+                operationRegion(operation) != HOME_UNKNOWN;
     }
     free(file.data);
     return valid;
@@ -148,13 +161,15 @@ const char *homeRecover(void) {
     if (present < 0) return "Could not read the pending operation";
     Operation operation;
     if (!operationRead(&operation)) return "Invalid installation journal";
-    int active = exists(ACTIVE), backup = exists(operation.backup);
+    char target[80];
+    activePath(target, sizeof(target), operationRegion(&operation));
+    int active = exists(target), backup = exists(operation.backup);
     if (active < 0 || backup < 0) return "Could not check the backup";
     if (operation.restore) {
-        if (active && !backup && rename(ACTIVE, operation.backup) != 0) return "Could not complete the restoration";
+        if (active && !backup && rename(target, operation.backup) != 0) return "Could not complete the restoration";
     } else if (!active && backup) {
-        if (rename(operation.backup, ACTIVE) != 0) return "Could not recover the previous HOME patch";
-    } else if (active && backup && !markerMatches(ACTIVE, operation.id)) {
+        if (rename(operation.backup, target) != 0) return "Could not recover the previous HOME patch";
+    } else if (active && backup && !markerMatches(target, operation.id)) {
         return "The pending operation needs review";
     }
     if (!removeTree(STAGE)) return "Could not clean up the pending installation";
@@ -162,14 +177,14 @@ const char *homeRecover(void) {
     return NULL;
 }
 
-static bool operationPrepare(Operation *operation, uint64_t id, bool restore) {
+static bool operationPrepare(Operation *operation, uint64_t id, bool restore, HomeRegion region) {
     if (!directory("sdmc:/3ds") || !directory("sdmc:/3ds/Pet3DS") ||
         !directory("sdmc:/luma") || !directory("sdmc:/luma/titles") ||
         !directory("sdmc:/luma/backups") || !directory("sdmc:/luma/backups/Pet3DS")) return false;
     *operation = (Operation){.magic = 0x50334453, .restore = restore, .id = id};
     char parent[96];
     snprintf(parent, sizeof(parent), "sdmc:/luma/backups/Pet3DS/%llu", (unsigned long long)id);
-    snprintf(operation->backup, sizeof(operation->backup), "%s/" HOME_TITLE, parent);
+    snprintf(operation->backup, sizeof(operation->backup), "%s/%s", parent, homeRegionInfo(region)->title);
     return directory(parent) && exists(operation->backup) == 0;
 }
 
@@ -179,14 +194,21 @@ static bool journalWrite(const Operation *operation) {
 }
 
 const char *homeRestore(uint64_t operationId) {
+    return homeRestoreRegion(operationId, HOME_USA);
+}
+
+const char *homeRestoreRegion(uint64_t operationId, HomeRegion region) {
+    if (region <= HOME_AUTO || region >= HOME_UNKNOWN) return "Select a known HOME region";
     const char *error = homeRecover();
     if (error) return error;
-    int active = exists(ACTIVE);
+    char target[80];
+    activePath(target, sizeof(target), region);
+    int active = exists(target);
     if (active < 0) return "Could not access HOME";
     if (active == 0) return NULL;
     Operation operation;
-    if (!operationPrepare(&operation, operationId, true) || !journalWrite(&operation)) return "Could not prepare the backup";
-    if (rename(ACTIVE, operation.backup) != 0) return "Could not back up the current patch";
+    if (!operationPrepare(&operation, operationId, true, region) || !journalWrite(&operation)) return "Could not prepare the backup";
+    if (rename(target, operation.backup) != 0) return "Could not back up the current patch";
     if (remove(JOURNAL) != 0) return "Stock restored. Journal cleanup pending";
     return NULL;
 }
@@ -469,9 +491,13 @@ static bool ipsRecord(FILE *file, uint32_t address, const void *data, uint16_t s
     return fwrite(header, 1, 5, file) == 5 && fwrite(data, 1, size, file) == size;
 }
 
-static bool writeCode(const Pet *pets, unsigned count) {
+static bool writeCode(const Pet *pets, unsigned count, HomeRegion region, bool battery) {
     FileData code = {0};
-    if (!readFile("romfs:/home/native.ips", &code, 16384)) return false;
+    char source[128];
+    if (battery) snprintf(source, sizeof(source), "romfs:/home/battery/%s/%s",
+                          homeRegionInfo(region)->name, count ? "pets.ips" : "code.ips");
+    else snprintf(source, sizeof(source), "romfs:/home/%s/native.ips", homeRegionInfo(region)->name);
+    if (!readFile(source, &code, 16384)) return false;
     bool valid = code.size >= 8 && !memcmp(code.data, "PATCH", 5) && !memcmp(code.data + code.size - 3, "EOF", 3);
     HomeSettings settings = {.magic = 0x50334453, .count = count};
     for (unsigned i = 0; i < count; i++) {
@@ -482,24 +508,64 @@ static bool writeCode(const Pet *pets, unsigned count) {
     }
     FILE *file = valid ? fopen(STAGE "/code.ips", "wb") : NULL;
     valid = file && fwrite(code.data, 1, code.size - 3, file) == code.size - 3 &&
-            ipsRecord(file, HOME_SETTINGS_ADDRESS, &settings, sizeof(settings)) && fwrite("EOF", 1, 3, file) == 3;
+            (!count || ipsRecord(file, HOME_SETTINGS_ADDRESS, &settings, sizeof(settings))) &&
+            fwrite("EOF", 1, 3, file) == 3;
     if (file && fclose(file) != 0) valid = false;
-    free(code.data);
-    if (!valid) return false;
     FileData saved = {0};
-    valid = readFile(STAGE "/code.ips", &saved, 16384) &&
-            saved.size == code.size + 5 + sizeof(settings);
+    valid = valid && readFile(STAGE "/code.ips", &saved, 16384) &&
+            saved.size == code.size + (count ? 5 + sizeof(settings) : 0);
     if (valid) {
         size_t offset = code.size - 3;
-        valid = !memcmp(saved.data + offset + 5, &settings, sizeof(settings));
+        valid = !memcmp(saved.data, code.data, offset) &&
+                !memcmp(saved.data + saved.size - 3, "EOF", 3) &&
+                (!count || !memcmp(saved.data + offset + 5, &settings, sizeof(settings)));
     }
+    free(code.data);
     free(saved.data);
     return valid;
 }
 
+static bool writeBattery(HomeRegion region, bool pets) {
+    char source[160], destination[160];
+    const char *files[] = {"exheader.bin", "romfs/hud_LZ.bin", "romfs/font/Hud_JP.bcfnt"};
+    if (!directory(STAGE "/romfs/font")) return false;
+    for (unsigned i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
+        snprintf(source, sizeof(source), "romfs:/home/battery/%s/%s", homeRegionInfo(region)->name, files[i]);
+        snprintf(destination, sizeof(destination), STAGE "/%s", files[i]);
+        FileData data = {0};
+        if (!readFile(source, &data, 2 * 1024 * 1024)) return false;
+        bool valid = true;
+        if (i == 0) {
+            uint64_t title = 0;
+            if (data.size == 2048) memcpy(&title, data.data + 0x200, sizeof(title));
+            valid = data.size == 2048 && title == homeRegionInfo(region)->titleId;
+            // The combined engine occupies the rest of the existing text page.
+            if (valid && pets) write32(data.data + 0x18, 0x206000);
+        }
+        valid = valid && writeFile(destination, data.data, data.size);
+        free(data.data);
+        if (!valid) return false;
+    }
+    FileData license = {0};
+    bool valid = readFile("romfs:/home/battery/LICENSE.md", &license, 65536) &&
+                 writeFile(STAGE "/BATTERY-LICENSE.txt", license.data, license.size);
+    free(license.data);
+    return valid;
+}
+
 const char *homeApply(const Pet *pets, unsigned count, uint64_t operationId) {
+    return homeApplyOptions(pets, count, operationId, HOME_USA, false);
+}
+
+const char *homeApplyOptions(const Pet *pets, unsigned count, uint64_t operationId,
+                             HomeRegion region, bool battery) {
     if (count > MAX_PETS) return "Invalid pet count";
-    if (count == 0) return homeRestore(operationId);
+    if (region <= HOME_AUTO || region >= HOME_UNKNOWN) return "Select a known HOME region";
+    const HomeRegionInfo *profile = homeRegionInfo(region);
+    if (count && !profile->pets) return "Pet patches are supported for USA, EUR and JPN";
+    if (battery && !profile->battery) return "Battery percentage is supported for USA, EUR and JPN";
+    if (count && battery && !profile->combined) return "EUR currently supports pets or battery separately. Disable one in HOME settings";
+    if (count == 0 && !battery) return homeRestoreRegion(operationId, region);
     const char *error = homeRecover();
     if (error) return error;
     for (unsigned i = 0; i < count; i++) {
@@ -509,22 +575,25 @@ const char *homeApply(const Pet *pets, unsigned count, uint64_t operationId) {
         }
     }
     Operation operation;
-    if (!operationPrepare(&operation, operationId, false)) return "Could not prepare the backup";
+    if (!operationPrepare(&operation, operationId, false, region)) return "Could not prepare the backup";
     if (!removeTree(STAGE) || !directory(STAGE) || !directory(STAGE "/romfs")) return "Could not prepare files";
     if (!writeFile(STAGE "/" MARKER, &operationId, sizeof(operationId))) return "Could not write the operation ID";
     FileData archive = {0};
-    bool valid = buildArchive(pets, count, &archive) && writeLauncher(&archive);
+    bool valid = !count || (buildArchive(pets, count, &archive) && writeLauncher(&archive));
     free(archive.data);
-    if (!valid || !writeCode(pets, count)) return "Could not generate the patch";
+    if (!valid || !writeCode(pets, count, region, battery) ||
+        (battery && !writeBattery(region, count != 0))) return "Could not generate the patch";
     FileData credits = {0};
     valid = readFile("romfs:/home/PET-CREDITS.txt", &credits, 65536) &&
             writeFile(STAGE "/PET-CREDITS.txt", credits.data, credits.size);
     free(credits.data);
     if (!valid || !journalWrite(&operation)) return "Could not save the installation";
-    int active = exists(ACTIVE);
-    if (active < 0 || (active && rename(ACTIVE, operation.backup) != 0)) return "Could not back up the previous HOME patch";
-    if (rename(STAGE, ACTIVE) != 0) {
-        if (active) rename(operation.backup, ACTIVE);
+    char target[80];
+    activePath(target, sizeof(target), region);
+    int active = exists(target);
+    if (active < 0 || (active && rename(target, operation.backup) != 0)) return "Could not back up the previous HOME patch";
+    if (rename(STAGE, target) != 0) {
+        if (active) rename(operation.backup, target);
         return "Could not activate the patch";
     }
     if (remove(JOURNAL) != 0) return "Patch applied. Journal cleanup pending";

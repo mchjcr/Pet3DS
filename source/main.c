@@ -6,48 +6,102 @@
 #include "ui.h"
 #include "ui_gpu.h"
 
-static const char *compatibility(void) {
+static void detectHome(UiState *ui) {
+    u64 running = 0;
+    if (R_SUCCEEDED(APT_GetAppletInfo(APPID_HOMEMENU, &running, NULL, NULL, NULL, NULL))) {
+        ui->detectedRegion = homeRegionFromTitle(running);
+    }
+    if (R_FAILED(amInit())) return;
+    if (ui->detectedRegion == HOME_UNKNOWN) {
+        unsigned found = 0;
+        HomeRegion candidate = HOME_UNKNOWN;
+        for (HomeRegion region = HOME_USA; region < HOME_UNKNOWN; region++) {
+            u64 title = homeRegionInfo(region)->titleId;
+            AM_TitleEntry entry;
+            if (R_SUCCEEDED(AM_GetTitleInfo(MEDIATYPE_NAND, 1, &title, &entry))) {
+                candidate = region;
+                found++;
+            }
+        }
+        // Ambiguous/missing titles require manual selection; never assume USA.
+        if (found == 1) ui->detectedRegion = candidate;
+    }
+    if (ui->detectedRegion != HOME_UNKNOWN) {
+        u64 title = homeRegionInfo(ui->detectedRegion)->titleId;
+        AM_TitleEntry entry;
+        if (R_SUCCEEDED(AM_GetTitleInfo(MEDIATYPE_NAND, 1, &title, &entry))) ui->homeVersion = entry.version;
+    }
+    amExit();
+}
+
+static HomeRegion selectedRegion(const UiState *ui) {
+    return ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
+}
+
+static const char *compatibility(const UiState *ui, bool patch) {
+    HomeRegion region = selectedRegion(ui);
+    const HomeRegionInfo *profile = homeRegionInfo(region);
+    if (!profile->titleId) return "Could not detect HOME. Select its region in HOME settings.";
+    if (ui->detectedRegion != HOME_UNKNOWN && region != ui->detectedRegion) {
+        return "The selected region does not match the detected HOME Menu.";
+    }
+    if (patch && !profile->battery && !profile->pets) return "No patch profile is available for this HOME region.";
+    if (patch && ui->home.battery && !profile->battery) return "Battery percentage is supported for USA, EUR and JPN.";
     if (R_FAILED(amInit())) return "Could not verify the HOME version.";
-    u64 title = 0x0004003000008F02ULL;
+    u64 title = profile->titleId;
     AM_TitleEntry entry;
     Result result = AM_GetTitleInfo(MEDIATYPE_NAND, 1, &title, &entry);
     amExit();
-    if (R_FAILED(result)) return "Could not read the HOME USA version.";
-    return entry.version == HOME_VERSION ? NULL : "This patch requires HOME USA version 30720.";
+    if (R_FAILED(result)) return "The selected HOME title is not installed on this console.";
+    return !patch || entry.version == profile->version ? NULL : "This HOME version is not supported by the selected patch profile.";
+}
+
+static bool saveSelection(UiState *ui) {
+    return homeOptionsSave(&ui->home) && configSave(ui->pets, ui->count);
 }
 
 static void command(UiState *ui, UiAction action, unsigned index) {
     if (!uiCommand(ui, action, index)) return;
     if (action == UI_SAVE || action == UI_EXIT_SAVE) {
-        if (configSave(ui->pets, ui->count)) {
+        if (saveSelection(ui)) {
             ui->dirty = false;
             uiStatus(ui, "Selection saved");
             if (action == UI_EXIT_SAVE) ui->running = false;
         } else uiMessage(ui, "Save failed", "Could not write the selection to the SD card.");
     } else if (action == UI_APPLY) {
-        const char *error = ui->count ? compatibility() : NULL;
+        HomeRegion region = selectedRegion(ui);
+        unsigned count = ui->home.pets && homeRegionInfo(region)->pets ? ui->count : 0;
+        const char *error = compatibility(ui, count != 0 || ui->home.battery);
+        if (!error && count && ui->home.battery && !homeRegionInfo(region)->combined) {
+            error = "EUR currently supports pets or battery separately. Turn off one option in HOME settings.";
+        }
         if (error) {
             uiMessage(ui, "Compatibility", error);
             return;
         }
-        if (!configSave(ui->pets, ui->count)) {
+        if (!saveSelection(ui)) {
             uiMessage(ui, "Save failed", "Could not save the selection to the SD card.");
             return;
         }
         ui->dirty = false;
         ui->busy = true;
-        uiMessage(ui, "Applying pets", "Preparing textures and a HOME backup.");
+        uiMessage(ui, "Applying HOME", "Preparing the selected patches and a HOME backup.");
         uiGpuDraw(ui);
-        error = homeApply(ui->pets, ui->count, osGetTime());
+        error = homeApplyOptions(ui->pets, count, osGetTime(), region, ui->home.battery);
         ui->busy = false;
         if (error) uiMessage(ui, "Apply failed", error);
-        else if (ui->count) uiMessage(ui, "Pets applied", "Restart the console to see your selection in the HOME Menu.");
-        else uiMessage(ui, "Stock HOME ready", "Restart the console to load the HOME Menu without pets.");
+        else if (ui->home.battery) uiMessage(ui, "HOME patches applied", count ?
+            "Restart to see your pets and battery percentage. The percentage replaces the HUD date." :
+            "Restart to see the battery percentage in place of the HUD date. No pet patch was installed.");
+        else if (count) uiMessage(ui, "Pets applied", "Restart the console to see your selection in the HOME Menu.");
+        else uiMessage(ui, "Stock HOME ready", "Restart the console to load stock HOME. Your selection is kept.");
     } else if (action == UI_RESTORE) {
+        const char *error = compatibility(ui, false);
+        if (error) { uiMessage(ui, "Compatibility", error); return; }
         ui->busy = true;
         uiMessage(ui, "Restoring HOME", "Backing up the active patch.");
         uiGpuDraw(ui);
-        const char *error = homeRestore(osGetTime());
+        error = homeRestoreRegion(osGetTime(), selectedRegion(ui));
         ui->busy = false;
         if (error) uiMessage(ui, "Restore failed", error);
         else uiMessage(ui, "Stock HOME ready", "Restart the console to load stock HOME. Your pet selection is kept.");
@@ -67,6 +121,13 @@ static void keys(UiState *ui, u32 down) {
         return;
     }
     if (down & KEY_SELECT) { command(ui, UI_SAVE, 0); return; }
+    if (ui->mode == UI_HOME_OPTIONS) {
+        if (down & KEY_A) command(ui, UI_APPLY, 0);
+        if (down & KEY_LEFT || down & KEY_RIGHT) command(ui, UI_HOME_REGION, 0);
+        if (down & KEY_X) command(ui, UI_BATTERY, 0);
+        if (down & KEY_Y) command(ui, UI_HOME_PETS, 0);
+        return;
+    }
     if (ui->mode == UI_EDITOR) {
         if (down & KEY_A) { command(ui, UI_COMMIT, 0); return; }
         if (down & KEY_L) command(ui, UI_COLOR_PREVIOUS, 0);
@@ -112,6 +173,7 @@ int main(int argc, char **argv) {
     }
     UiState ui;
     uiInit(&ui);
+    detectHome(&ui);
     ui.seed = (uint32_t)osGetTime();
     const char *recovery = homeRecover();
     if (recovery) uiMessage(&ui, "Pending installation", recovery);

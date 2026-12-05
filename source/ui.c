@@ -94,6 +94,10 @@ bool uiInit(UiState *ui) {
     memset(ui, 0, sizeof(*ui));
     ui->running = true;
     ui->seed = 1;
+    ui->detectedRegion = HOME_UNKNOWN;
+    if (!homeOptionsLoad(&ui->home)) {
+        uiMessage(ui, "HOME settings", "Could not read home.cfg. Default HOME settings loaded.");
+    }
     if (!configLoad(ui->pets, &ui->count)) {
         uiMessage(ui, "Configuration", "Could not read pets.cfg. You can choose your pets again.");
         return false;
@@ -202,6 +206,25 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
     if (action == UI_SAVE) {
         return ui->mode != UI_EDITOR || commitDraft(ui);
     }
+    if (ui->mode == UI_HOME_OPTIONS) {
+        HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
+        const HomeRegionInfo *profile = homeRegionInfo(region);
+        if (action == UI_BACK) ui->mode = UI_LIST;
+        else if (action == UI_EXIT) {
+            ui->mode = UI_LIST;
+            return uiCommand(ui, action, index);
+        } else if (action == UI_BATTERY && (profile->battery || ui->home.battery)) {
+            ui->home.battery = !ui->home.battery;
+            ui->dirty = true;
+        } else if (action == UI_HOME_PETS && profile->pets) {
+            ui->home.pets = !ui->home.pets;
+            ui->dirty = true;
+        } else if (action == UI_HOME_REGION) {
+            ui->home.region = (ui->home.region + 1) % HOME_UNKNOWN;
+            ui->dirty = true;
+        }
+        return action == UI_APPLY;
+    }
     if (action == UI_EXIT || action == UI_BACK) {
         if (ui->mode == UI_EDITOR) {
             animationFree(&ui->draft.animation);
@@ -235,6 +258,7 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
         return false;
     }
     switch (action) {
+        case UI_HOME_SETTINGS: ui->mode = UI_HOME_OPTIONS; break;
         case UI_TAB_PETS: ui->tab = UI_PETS; break;
         case UI_TAB_CATALOGUE:
             ui->tab = UI_CATALOGUE;
@@ -295,6 +319,15 @@ unsigned uiHits(const UiState *ui, UiHit *hits, unsigned capacity) {
         addHit(hits, capacity, &count, UI_EXIT_SAVE, 0, (UiRect){32, 108, 256, 32}, true);
         addHit(hits, capacity, &count, UI_EXIT_DISCARD, 0, (UiRect){32, 146, 256, 32}, true);
         addHit(hits, capacity, &count, UI_BACK, 0, (UiRect){32, 184, 256, 32}, true);
+    } else if (ui->mode == UI_HOME_OPTIONS) {
+        HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
+        const HomeRegionInfo *profile = homeRegionInfo(region);
+        addHit(hits, capacity, &count, UI_HOME_REGION, 0, (UiRect){12, 44, 296, 30}, true);
+        addHit(hits, capacity, &count, UI_BATTERY, 0, (UiRect){12, 106, 296, 30}, profile->battery || ui->home.battery);
+        addHit(hits, capacity, &count, UI_HOME_PETS, 0, (UiRect){12, 168, 296, 30}, profile->pets);
+        addHit(hits, capacity, &count, UI_BACK, 0, (UiRect){12, 210, 96, 28}, true);
+        addHit(hits, capacity, &count, UI_SAVE, 0, (UiRect){116, 210, 80, 28}, true);
+        addHit(hits, capacity, &count, UI_APPLY, 0, (UiRect){204, 210, 104, 28}, true);
     } else if (ui->mode == UI_EDITOR) {
         addHit(hits, capacity, &count, UI_BACK, 0, (UiRect){12, 8, 32, 28}, true);
         addHit(hits, capacity, &count, UI_COLOR_PREVIOUS, 0, (UiRect){84, 48, 28, 34}, true);
@@ -312,8 +345,9 @@ unsigned uiHits(const UiState *ui, UiHit *hits, unsigned capacity) {
         addHit(hits, capacity, &count, ui->newPet ? UI_BACK : UI_DELETE, 0, (UiRect){12, 210, 144, 28}, true);
         addHit(hits, capacity, &count, UI_COMMIT, 0, (UiRect){164, 210, 144, 28}, !ui->newPet || ui->count < MAX_PETS);
     } else {
-        addHit(hits, capacity, &count, UI_TAB_PETS, 0, (UiRect){12, 8, 144, 30}, true);
-        addHit(hits, capacity, &count, UI_TAB_CATALOGUE, 0, (UiRect){164, 8, 144, 30}, true);
+        addHit(hits, capacity, &count, UI_TAB_PETS, 0, (UiRect){12, 8, 120, 30}, true);
+        addHit(hits, capacity, &count, UI_TAB_CATALOGUE, 0, (UiRect){140, 8, 96, 30}, true);
+        addHit(hits, capacity, &count, UI_HOME_SETTINGS, 0, (UiRect){244, 8, 64, 30}, true);
         unsigned items = uiItemCount(ui), first = uiFocus(ui) / 4 * 4;
         for (unsigned i = 0; i < 4 && first + i < items; i++) {
             addHit(hits, capacity, &count, UI_PICK_CARD, first + i, (UiRect){12 + (int)(i % 2) * 152, 52 + (int)(i / 2) * 62, 144, 54}, true);

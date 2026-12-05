@@ -1,8 +1,11 @@
 # Installation
 
-Pet3DS targets USA-region Nintendo 3DS, Nintendo 3DS XL, New Nintendo 3DS, and
-New Nintendo 3DS XL systems with Luma3DS and HOME USA title
-`0004003000008F02`, version `30720`. Enable **Enable game patching** in Luma's
+Pet3DS targets USA, EUR and JPN Nintendo 3DS, Nintendo 3DS XL, New Nintendo 3DS, and
+New Nintendo 3DS XL systems with Luma3DS and the
+[supported HOME versions](../README.md#compatibility-and-requirements).
+See [region availability and progress](regions.md) for KOR/CHN/TWN preparation,
+EUR's combined-mode limitation and hardware validation status.
+Enable **Enable game patching** in Luma's
 configuration: hold SELECT while turning on the console, enable the setting,
 and press START to save.
 
@@ -75,6 +78,12 @@ checksums for the release files. `CIA-VALIDATION.json` records the CIA content
 and permission checks, along with the hardware confirmation for the tested file.
 
 ## Apply pets to HOME
+
+Open **HOME** in the app to select automatic/manual region detection, toggle
+battery percentage, and enable/disable pets. Battery replaces the date in the
+HUD. USA/JPN support both options together; EUR requires one option at a time.
+Save keeps these settings; Apply installs them and requires a restart. The new
+regional/battery builds are pending hardware confirmation.
 
 Open **Pet3DS** from HOME for the CIA version or from Homebrew Launcher for the
 3DSX version. Choose pets in **Catalog**, configure them, and tap **Add**. Tap

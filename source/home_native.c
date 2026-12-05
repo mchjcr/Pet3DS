@@ -3,7 +3,7 @@
 typedef unsigned char Byte;
 
 static void *findPane(void *layout, const char *name) {
-    return ((void *(*)(void *, const char *))0x229314)(layout, name);
+    return ((void *(*)(void *, const char *))HOME_FIND_PANE_ADDRESS)(layout, name);
 }
 
 void native_tick(void *layout, unsigned screen) {
@@ -26,7 +26,7 @@ void native_tick(void *layout, unsigned screen) {
     int tiltDirection = 0;
     if (settings->tiltEnabled[screen]) {
         tiltDirection = tiltRead(&data->tilt, (volatile const uint32_t *)0x10000000, tick, elapsed);
-        if (tiltEnableDue(&data->tilt, tick)) ((int (*)(void))0x166ab0)();
+        if (tiltEnableDue(&data->tilt, tick)) ((int (*)(void))HOME_ENABLE_TILT_ADDRESS)();
     }
     for (unsigned i = 0; i < settings->count; i++) {
         const PetProfile *profile = &settings->pets[i];
@@ -70,5 +70,5 @@ void native_tick(void *layout, unsigned screen) {
         picture[0xd2] = 0;
         root[0xb7] &= ~0x30;
     }
-    ((void (*)(void *, void *))0x1a1ad4)(*(void **)(wrapper + 0x38), *(void **)(wrapper + 0x48));
+    ((void (*)(void *, void *))HOME_CALCULATE_ADDRESS)(*(void **)(wrapper + 0x38), *(void **)(wrapper + 0x48));
 }

@@ -11,6 +11,7 @@ import tempfile
 
 from build_assets import ROOT
 from native_formats import darc_entries, decompress_lz11, layout_sections, pane_section
+from build_battery_support import ips_records, merge_ips
 
 HARNESS = r'''
 #include "pets.h"
@@ -147,7 +148,18 @@ int main(int argc, char **argv) {
         puts("All variants, 732 animation selections and species movement passed");
         return 0;
     }
-    if (!strcmp(argv[1], "recover")) error = homeRecover();
+    if (!strncmp(argv[1], "battery", 7) || !strncmp(argv[1], "regional", 8)) {
+        HomeRegion region = strstr(argv[1], "eur") ? HOME_EUR : strstr(argv[1], "jpn") ? HOME_JPN :
+                            strstr(argv[1], "kor") ? HOME_KOR : HOME_USA;
+        Pet pets[MAX_PETS]={0};
+        unsigned count=0;
+        if (strstr(argv[1], "combined") || !strncmp(argv[1], "regional", 8)) assert(configLoad(pets,&count) && count);
+        failActivation=strstr(argv[1], "fail") != NULL;
+        error=homeApplyOptions(pets,count,strtoull(argv[2],NULL,10),region,strncmp(argv[1],"regional",8)!=0);
+        for(unsigned i=0;i<count;i++) animationFree(&pets[i].animation);
+    }
+    else if (!strcmp(argv[1], "stock-eur")) error=homeRestoreRegion(strtoull(argv[2],NULL,10),HOME_EUR);
+    else if (!strcmp(argv[1], "recover")) error = homeRecover();
     else if (!strcmp(argv[1], "restore")) error = homeRestore(strtoull(argv[2], NULL, 10));
     else {
         Pet pets[MAX_PETS] = {0};
@@ -178,8 +190,8 @@ def files(archive):
     return {entry.name: archive[entry.offset:entry.offset + entry.size] for entry in darc_entries(archive)}
 
 
-def journal(sd, number, restore=False):
-    destination = f"sdmc:/luma/backups/Pet3DS/{number}/0004003000008F02"
+def journal(sd, number, restore=False, title="0004003000008F02"):
+    destination = f"sdmc:/luma/backups/Pet3DS/{number}/{title}"
     (sd / "3ds/Pet3DS/home-operation.bin").write_bytes(
         struct.pack("<IIQ160s", 0x50334453, restore, number, destination.encode()))
     return sd / destination.removeprefix("sdmc:/")
@@ -207,7 +219,7 @@ def main():
         subprocess.run([compiler, *flags, "-Drename=testRename", "-c", str(ROOT / "source/home_install.c"), "-o", str(installer)], check=True)
         binary = temporary / "check"
         subprocess.run([compiler, *flags, str(source), str(ROOT / "source/pets.c"),
-                        str(ROOT / "source/behavior.c"), str(installer), "-o", str(binary)], check=True)
+                        str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), str(installer), "-o", str(binary)], check=True)
         def run(*arguments):
             subprocess.run([str(binary), *map(str, arguments)], cwd=temporary, check=True)
         run("catalogue")
@@ -287,6 +299,68 @@ def main():
         backup.parent.mkdir(parents=True)
         run("recover")
         assert not active.exists() and backup.exists()
+        run("battery-usa", 401)
+        assert not (active / "romfs/launcher_LZ.bin").exists()
+        upstream = ROOT / "romfs/home/battery/USA"
+        assert (active / "code.ips").read_bytes() == (upstream / "code.ips").read_bytes()
+        assert (active / "exheader.bin").read_bytes() == (upstream / "exheader.bin").read_bytes()
+        run("battery-combined", 402)
+        combined = (active / "code.ips").read_bytes()
+        expected = merge_ips(patch, (upstream / "code.ips").read_bytes())
+        assert sorted(ips_records(combined)) == sorted(ips_records(expected))
+        assert struct.unpack_from("<I", (active / "exheader.bin").read_bytes(), 0x18)[0] == 0x206000
+        assert (active / "romfs/launcher_LZ.bin").read_bytes() == launcher
+        package = ROOT / "build/native-battery-check"
+        shutil.copytree(active, package, dirs_exist_ok=True)
+        for region, title in (("EUR", "0004003000009802"), ("JPN", "0004003000008202")):
+            target = sd / "luma/titles" / title
+            target.mkdir(parents=True)
+            (target / "previous.bin").write_bytes(region.encode())
+            number = 403 if region == "EUR" else 404
+            run("battery-" + region.lower(), number)
+            assert (sd / f"luma/backups/Pet3DS/{number}" / title / "previous.bin").read_bytes() == region.encode()
+            source = ROOT / "romfs/home/battery" / region
+            for name in ("code.ips", "exheader.bin", "romfs/hud_LZ.bin", "romfs/font/Hud_JP.bcfnt"):
+                assert (target / name).read_bytes() == (source / name).read_bytes()
+            assert not (target / "romfs/launcher_LZ.bin").exists()
+            assert (active / "code.ips").read_bytes() == combined
+        eur = sd / "luma/titles/0004003000009802"
+        eur_patch = (eur / "code.ips").read_bytes()
+        run("battery-fail-eur", 405, "error")
+        assert (eur / "code.ips").read_bytes() == eur_patch
+        run("recover")
+        header = temporary / "romfs:/home/battery/EUR/exheader.bin"
+        preserved = header.read_bytes()
+        header.write_bytes(preserved[:0x200] + bytes(8) + preserved[0x208:])
+        run("battery-eur", 406, "error")
+        assert (eur / "code.ips").read_bytes() == eur_patch
+        header.write_bytes(preserved)
+        run("battery-kor", 407, "error")
+        assert not (sd / "luma/titles/000400300000A902").exists()
+        run("stock-eur", 408)
+        assert not eur.exists() and (active / "code.ips").read_bytes() == combined
+        backup = journal(sd, 409, title="0004003000009802")
+        backup.mkdir(parents=True)
+        (backup / "previous.bin").write_bytes(b"EUR recovery")
+        run("recover")
+        assert (eur / "previous.bin").read_bytes() == b"EUR recovery"
+        assert (active / "code.ips").read_bytes() == combined
+        for region, title, number in (("EUR", "0004003000009802", 411), ("JPN", "0004003000008202", 412)):
+            run("regional-" + region.lower(), number)
+            target = sd / "luma/titles" / title
+            assert (target / "romfs/launcher_LZ.bin").read_bytes() == launcher
+            assert not (target / "exheader.bin").exists()
+            expected = ips_records((ROOT / f"romfs/home/{region}/native.ips").read_bytes())
+            actual = ips_records((target / "code.ips").read_bytes())
+            assert actual[:-1] == expected
+            assert actual[-1] == ips_records(patch)[-1]  # Identical pet settings.
+            shutil.copytree(target, ROOT / f"build/native-check-{region}", dirs_exist_ok=True)
+        run("battery-combined-jpn", 413)
+        jpn = sd / "luma/titles/0004003000008202"
+        shutil.copytree(jpn, ROOT / "build/native-battery-check-JPN", dirs_exist_ok=True)
+        before = (eur / "code.ips").read_bytes()
+        run("battery-combined-eur", 414, "error")
+        assert (eur / "code.ips").read_bytes() == before
         (sd / "3ds/Pet3DS/home-operation.bin").write_bytes(b"damaged journal")
         run("recover", 0, "error")
         assert (sd / "3ds/Pet3DS/home-operation.bin").exists()
