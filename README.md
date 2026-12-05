@@ -1,5 +1,10 @@
 # Pet3DS
 
+> **v1.0.3 is temporarily withdrawn** following a reported failure to save
+> changes/write to the SD card on a console. Public downloads and both existing
+> QR codes currently serve **v1.0.2 (USA HOME only)** while the issue is investigated.
+> The battery and EUR/JPN features described below belong to the withdrawn v1.0.3 build.
+
 [![Latest release](https://img.shields.io/github/v/release/mchjcr/Pet3DS)](https://github.com/mchjcr/Pet3DS/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
 

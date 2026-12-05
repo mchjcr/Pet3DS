@@ -1,5 +1,10 @@
 # Region availability and progress
 
+> **v1.0.3 is temporarily withdrawn** after a reported SD saving failure.
+> Public CIA/3DSX downloads and existing QR codes currently provide v1.0.2,
+> which supports USA HOME only. The v1.0.3 availability below describes the
+> withdrawn build pending investigation.
+
 Pet3DS v1.0.3 detects the running HOME Menu and checks its installed title and
 version. **HOME → Region** also allows manual selection. A manual choice that
 conflicts with the detected HOME is rejected.

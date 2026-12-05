@@ -6,9 +6,9 @@
     "file": "Pet3DS.unistore",
     "url": "https://raw.githubusercontent.com/mchjcr/Pet3DS/main/distribution/Pet3DS.unistore",
     "version": 3,
-    "revision": 1796484243,
+    "revision": 1796485047,
     "sheet": "Pet3DS.t3x",
-    "sheetURL": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.3/Pet3DS.t3x"
+    "sheetURL": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.2/Pet3DS.t3x"
   },
   "storeContent": [
     {
@@ -16,8 +16,8 @@
         "title": "Pet3DS",
         "author": "mchjcr",
         "description": "Choose up to three animated pets for both HOME screens.",
-        "version": "v1.0.3",
-        "last_updated": "2026-12-05 at 15:24 (UTC)",
+        "version": "v1.0.2",
+        "last_updated": "2026-12-04 at 21:18 (UTC)",
         "console": [
           "3DS"
         ],
@@ -30,24 +30,24 @@
           "%3DSX%/Pet3DS-UI.3dsx"
         ],
         "wiki": "https://github.com/mchjcr/Pet3DS/blob/main/docs/installation.md",
-        "preinstall_message": "Requires Luma game patching and HOME USA v30720, EUR v29696, or JPN v31745. Open Pet3DS, choose pets and HOME settings, Apply, then restart. EUR supports pets or battery separately."
+        "preinstall_message": "v1.0.3 is temporarily withdrawn after a reported SD saving failure. This download is v1.0.2: USA HOME v30720 only; Luma game patching required. Open Pet3DS, choose pets, Apply, then restart."
       },
       "Install Pet3DS (.3dsx)": {
-        "size": "24.4 MiB",
+        "size": "24.2 MiB",
         "script": [
           {
             "type": "downloadFile",
-            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.3/Pet3DS-UI.3dsx",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.2/Pet3DS-UI.3dsx",
             "output": "%3DSX%/Pet3DS-UI.3dsx"
           },
           {
             "type": "downloadFile",
-            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.3/Pet3DS-UI.smdh",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.2/Pet3DS-UI.smdh",
             "output": "%3DSX%/Pet3DS-UI.smdh"
           },
           {
             "type": "downloadFile",
-            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.3/PET-CREDITS.txt",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.2/PET-CREDITS.txt",
             "output": "/3ds/Pet3DS/PET-CREDITS.txt"
           }
         ]
