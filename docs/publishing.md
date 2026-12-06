@@ -24,6 +24,7 @@ make cia
 .venv/bin/python tools/check_ui_shutdown.py
 .venv/bin/python -m pip install -r requirements-release.txt
 .venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.5
+.venv/bin/python tools/check_release.py --version v1.0.5
 ```
 
 Use a new version tag for each release and match it to `CIA_VERSION`. The
@@ -31,31 +32,32 @@ packaging tool requires a successful CIA validation report whose version and
 hash match the package. Files are written to `build/releases/<version>/`; this
 directory must not already exist.
 
-The ZIP includes `cias/Pet3DS.cia`, the `.3dsx`, `.smdh`, credits, installation
-instructions, and license notices. Both executable formats are also uploaded
-individually. The `.elf` remains a local debugging artifact. `SHA256SUMS.txt`
-lists hashes for all downloadable assets. `CIA-VALIDATION.json` contains the
-package inspection results and hardware validation status. `3DSX-VALIDATION.json`
-records that the 3DSX matches the same ELF and embedded resources.
-`RECOVERY.md` is included in the ZIP and as a separate release asset so crash
-recovery instructions are available even when the app cannot open.
-`REGIONS.md` is included in the ZIP and as a separate asset, listing available
-regional profiles, limitations and work in preparation.
+Publish only the six files at the root of the output directory: `Pet3DS.cia`,
+`Pet3DS-UI.3dsx`, `Pet3DS-v1.0.5.zip`, `Pet3DS.unistore`, `fbi-qr.png` and
+`download-qr.png`. The ZIP includes both formats, `.smdh` launcher metadata,
+credits, installation/recovery/region instructions and license notices.
+Validation reports and `SHA256SUMS.txt` remain under the local `validation/`
+subdirectory and are not uploaded as release assets. The `.elf` remains local.
 
-The tool updates `distribution/Pet3DS.unistore` and generates two QR images:
+The tool updates `distribution/Pet3DS.unistore`, writes the launcher `.smdh`
+and the UniStore icon `.t3x` into `distribution/`, and retains the original QR
+images byte-for-byte for this repository:
 
 - `docs/images/fbi-qr.png`: a direct URL to the latest `Pet3DS.cia` for FBI.
 - `docs/images/download-qr.png`: the Pet3DS UniStore URL for Universal-Updater.
 
-Both QR URLs remain stable across releases. The UniStore downloads versioned
-3DSX assets. Keep `Pet3DS.cia` as the CIA asset name so FBI's latest-download URL
-continues to work.
+Both QR URLs remain stable across releases. The UniStore downloads the
+versioned 3DSX release asset, plus metadata/icon files from immutable source-tag
+URLs. These service files need no separate user-facing release downloads.
+Keep `Pet3DS.cia` as the CIA asset name so FBI's latest-download URL works.
 
-Commit the source, changelog, and generated UniStore before pushing the release
-tag. Upload all files from the version's output directory to a draft GitHub
-release, with notes describing both installation options and validation. Check
-uploaded files and publish it as the latest release. Verify the public CIA
-redirect and UniStore downloads after publishing.
+Commit source, changelog and generated distribution files, then push the new
+tag before advancing `main`. This exposes the immutable metadata/icon URLs
+while the old UniStore remains available on `main`. Upload only the six root
+files to a draft release. Include both QR images directly in its notes. Verify
+uploaded hashes, publish as latest, then push `main` so the UniStore switches
+to downloads that are already public. Verify the old CIA QR redirect and the
+bare UniStore QR URL after publishing.
 
 The Pet3DS code license is GPL-3.0-only. Preserve third-party credits and asset
 terms in every release; they are separate from the code license.

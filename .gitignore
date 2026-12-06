@@ -10,6 +10,7 @@ romfs/
 *.map
 /Pet3DS-UI.lst
 *.smdh
+!/distribution/Pet3DS-UI.smdh
 *.cia
 *.cxi
 __pycache__/

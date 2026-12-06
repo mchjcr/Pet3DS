@@ -1,7 +1,7 @@
 # Character candidates and directional artwork
 
 These samples were inspected for future additions. Miku, Charmander, Vulpix,
-Riolu and Lucario are now integrated locally. Jigglypuff, Snorlax, Mew and
+Riolu and Lucario are included in v1.0.5. Jigglypuff, Snorlax, Mew and
 Mudkip remain research options.
 
 ## Golden Sun Djinns
@@ -11,7 +11,7 @@ Mudkip remain research options.
 The following Golden Sun Universe files were inspected during the initial
 research. A complete directional sheet was subsequently found in
 [TheAXPerience's GoldenSunDjinnGuide](https://github.com/TheAXPerience/GoldenSunDjinnGuide/blob/f61b0688b253fa187f0b25be62bce10fc3655002/goldensunguide/public/assets/Game%20Boy%20Advance%20-%20Golden%20Sun%202%20The%20Lost%20Age%20-%20Djinns.png)
-and now supplies all four local Djinn profiles.
+and now supplies all four Djinn profiles.
 
 ![Current directional Djinn profiles](images/djinn-directional-preview.png)
 
@@ -63,7 +63,7 @@ entries, so it does not supply the missing four-character Djinn set.
 
 ![Miku idle and both walking directions](images/miku-preview.png)
 
-Miku's local implementation uses the right-facing walk from MikuPet, mirrored
+Miku's Miku'n POP implementation uses the right-facing walk from MikuPet, mirrored
 by Pet3DS for leftward movement. It retains 20 idle frames and three walking
 frames; Run accelerates walking. See [the source review](miku-research.md) and
 [bundled credits](../assets/characters/CREDITS.md) for BYP Studio, Chaim

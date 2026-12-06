@@ -1,10 +1,10 @@
 # Miku source and adaptation
 
-Miku is now included in the local development catalogue. See
+Miku is included in the v1.0.5 catalogue. See
 [character behavior and validation](characters.md) and
 [bundled artwork credits](../assets/characters/CREDITS.md).
 
-The local catalogue now offers three styles: **Miku'n POP**, **Retro** from
+The catalogue offers three styles: **Miku'n POP**, **Retro** from
 magonxesp/Miku and **Shimeji** from AlexanderGracetantiono/Shimeji-Miku-V2.
 All three have directional movement. The Retro source provides eight running
 poses; Shimeji provides distinct walking/running sequences. The source files,
@@ -51,4 +51,4 @@ The ignored `build/miku-research/` directory contains the downloaded files,
 32-pixel strips, animated previews and `miku-options-preview.png`.
 The samples record the initial research. Production assets now use the pinned
 files in `assets/characters/sources.json` and the conversion in
-`tools/character_assets.py`; no public release has been created for the addition.
+`tools/character_assets.py` and are included in v1.0.5.

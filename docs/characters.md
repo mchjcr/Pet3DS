@@ -1,6 +1,6 @@
-# Additional characters (local development)
+# Additional characters
 
-The unreleased catalogue adds the following characters to the existing VS Code
+Pet3DS v1.0.5 adds the following characters to the existing VS Code
 Pets collection:
 
 | Character | Variant | Animations |
@@ -33,7 +33,7 @@ Pets collection:
 | Agumon | Orange | Idle, walk, run |
 | Gabumon | Blue | Idle, walk, run |
 
-These additions bring the local catalogue to **54 species, 127 variants and
+These additions bring the catalogue to **54 species, 127 variants and
 865 animation choices**. The original 95 variant indices are retained. Existing
 saved selections still load by species/color/action. Up to three pets can be
 mixed across the two screens; Pokemon and Miku automatic movement and tilt use the current engine.
@@ -112,8 +112,10 @@ Validation commands:
 .venv/bin/python tools/check_ui.py
 ```
 
-The additions are local and pending console testing. No release is published
-by these build or validation commands.
+The user reported console testing of the development CIA. Automated validation
+covers the release CIA/3DSX, saved selections, UI and ARM rendering for the
+supported regional profiles. These build/validation commands do not publish
+releases themselves.
 
 For future characters, moving profiles must include a confirmed side-facing
 walk aligned with positive X. Use the renderer's mirroring or a supported

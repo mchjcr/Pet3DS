@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v1.0.5 — December 5, 2026
+
+- Simplified release downloads to CIA, 3DSX, an SD ZIP, UniStore and the two unchanged QR images; validation reports remain local and notices are bundled.
 - Expanded the development catalogue to 54 species, 127 variants and 865 animation choices, preserving all previous variant indices and saved selection keys.
 - Added fourteen Pokemon, four Golden Sun Djinn elements, Kirby, Waddle Dee, Sonic, Tails, Knuckles, Yoshi, Mario, Luigi, Link, Agumon and Gabumon.
 - Added three Hatsune Miku styles: Miku'n POP, Retro and Shimeji, with directional movement and their source sequences.

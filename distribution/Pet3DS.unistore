@@ -6,9 +6,9 @@
     "file": "Pet3DS.unistore",
     "url": "https://raw.githubusercontent.com/mchjcr/Pet3DS/main/distribution/Pet3DS.unistore",
     "version": 3,
-    "revision": 1796486030,
+    "revision": 1796517574,
     "sheet": "Pet3DS.t3x",
-    "sheetURL": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.4/Pet3DS.t3x"
+    "sheetURL": "https://raw.githubusercontent.com/mchjcr/Pet3DS/v1.0.5/distribution/Pet3DS.t3x"
   },
   "storeContent": [
     {
@@ -16,8 +16,8 @@
         "title": "Pet3DS",
         "author": "mchjcr",
         "description": "Choose up to three animated pets for both HOME screens.",
-        "version": "v1.0.4",
-        "last_updated": "2026-12-05 at 15:53 (UTC)",
+        "version": "v1.0.5",
+        "last_updated": "2026-12-06 at 00:39 (UTC)",
         "console": [
           "3DS"
         ],
@@ -33,22 +33,17 @@
         "preinstall_message": "Requires Luma game patching and HOME USA v30720, EUR v29696, or JPN v31745. Open Pet3DS, choose pets and HOME settings, Apply, then restart. EUR supports pets or battery separately."
       },
       "Install Pet3DS (.3dsx)": {
-        "size": "24.5 MiB",
+        "size": "27.7 MiB",
         "script": [
           {
             "type": "downloadFile",
-            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.4/Pet3DS-UI.3dsx",
+            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.5/Pet3DS-UI.3dsx",
             "output": "%3DSX%/Pet3DS-UI.3dsx"
           },
           {
             "type": "downloadFile",
-            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.4/Pet3DS-UI.smdh",
+            "file": "https://raw.githubusercontent.com/mchjcr/Pet3DS/v1.0.5/distribution/Pet3DS-UI.smdh",
             "output": "%3DSX%/Pet3DS-UI.smdh"
-          },
-          {
-            "type": "downloadFile",
-            "file": "https://github.com/mchjcr/Pet3DS/releases/download/v1.0.4/PET-CREDITS.txt",
-            "output": "/3ds/Pet3DS/PET-CREDITS.txt"
           }
         ]
       }

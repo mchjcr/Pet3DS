@@ -155,5 +155,5 @@ provenance/usage reference.
 
 Every downloaded XML, image and credit record is identified by URL and SHA-256
 in `assets/characters/sources.json`. Source files remain in the ignored
-`assets/characters/source/` directory. This is a local development addition;
-no character release was published as part of its preparation.
+`assets/characters/source/` directory. These character additions are included
+in v1.0.5; their original rights remain separate from the code license.

@@ -58,38 +58,35 @@ def main():
     downloads = home + "/releases/download/" + args.version + "/"
     store_url = "https://raw.githubusercontent.com/" + args.repository + "/main/distribution/Pet3DS.unistore"
 
-    for suffix in (".3dsx", ".smdh"):
-        shutil.copy2(ROOT / (APP + suffix), output)
+    shutil.copy2(ROOT / (APP + ".3dsx"), output)
     shutil.copy2(ROOT / "Pet3DS.cia", output)
-    shutil.copy2(ROOT / "build/cia/validation.json", output / "CIA-VALIDATION.json")
-    shutil.copy2(ROOT / "build/3dsx-validation.json", output / "3DSX-VALIDATION.json")
-    shutil.copy2(ROOT / "romfs/home/PET-CREDITS.txt", output)
-    shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", output)
+    internal = output / "validation"
+    internal.mkdir()
+    shutil.copy2(ROOT / "build/cia/validation.json", internal / "CIA-VALIDATION.json")
+    shutil.copy2(ROOT / "build/3dsx-validation.json", internal / "3DSX-VALIDATION.json")
     installation = (ROOT / "docs/installation.md").read_text()
     installation = installation.replace("](troubleshooting.md)", "](RECOVERY.md)")
     installation = installation.replace("](regions.md)", "](REGIONS.md)")
     installation = installation.replace("](../README.md#compatibility-and-requirements)",
                                         "](" + home + "#compatibility-and-requirements)")
-    (output / "INSTALL.md").write_text(installation)
-    shutil.copy2(ROOT / "docs/troubleshooting.md", output / "RECOVERY.md")
-    shutil.copy2(ROOT / "docs/regions.md", output / "REGIONS.md")
-    if (ROOT / "LICENSE").is_file():
-        shutil.copy2(ROOT / "LICENSE", output)
-
+    # UniStore infrastructure lives at immutable source-tag URLs, keeping the
+    # release's visible downloads focused on installation files.
+    metadata_url = "https://raw.githubusercontent.com/" + args.repository + "/" + args.version + "/distribution/"
+    shutil.copy2(ROOT / (APP + ".smdh"), distribution / (APP + ".smdh"))
     icon_tool = Path(os.environ.get("DEVKITPRO", "/opt/devkitpro")) / "tools/bin/tex3ds"
     subprocess.run([str(icon_tool), "-f", "rgba8", "-z", "auto", "-o",
-                    str(output / "Pet3DS.t3x"), str(ROOT / "icon.png")], check=True)
-    scripts = [{"type": "downloadFile", "file": downloads + APP + suffix,
-                "output": "%3DSX%/" + APP + suffix} for suffix in (".3dsx", ".smdh")]
-    scripts.append({"type": "downloadFile", "file": downloads + "PET-CREDITS.txt",
-                    "output": "/3ds/Pet3DS/PET-CREDITS.txt"})
+                    str(distribution / "Pet3DS.t3x"), str(ROOT / "icon.png")], check=True)
+    scripts = [{"type": "downloadFile", "file": downloads + APP + ".3dsx",
+                "output": "%3DSX%/" + APP + ".3dsx"},
+               {"type": "downloadFile", "file": metadata_url + APP + ".smdh",
+                "output": "%3DSX%/" + APP + ".smdh"}]
     store = {
         "storeInfo": {
             "title": "Pet3DS", "author": args.repository.split("/")[0],
             "description": "Pets for the Nintendo 3DS HOME Menu",
             "file": "Pet3DS.unistore", "url": store_url,
             "version": 3, "revision": int(now.timestamp()),
-            "sheet": "Pet3DS.t3x", "sheetURL": downloads + "Pet3DS.t3x",
+            "sheet": "Pet3DS.t3x", "sheetURL": metadata_url + "Pet3DS.t3x",
         },
         "storeContent": [{
             "info": {
@@ -103,7 +100,7 @@ def main():
                 "preinstall_message": "Requires Luma game patching and HOME USA v30720, EUR v29696, or JPN v31745. Open Pet3DS, choose pets and HOME settings, Apply, then restart. EUR supports pets or battery separately.",
             },
             "Install Pet3DS (.3dsx)": {
-                "size": f"{sum((output / (APP + s)).stat().st_size for s in ('.3dsx', '.smdh')) / 1024 / 1024:.1f} MiB",
+                "size": f"{sum((ROOT / (APP + s)).stat().st_size for s in ('.3dsx', '.smdh')) / 1024 / 1024:.1f} MiB",
                 "script": scripts,
             },
         }],
@@ -113,27 +110,36 @@ def main():
     (output / "Pet3DS.unistore").write_text(store_text)
 
     fbi_url = home + "/releases/latest/download/Pet3DS.cia"
+    legacy_qrs = {"download-qr.png": "3b93febdea004c1a3eb2956c81592ce6ec9ebac56f9fab5565cad12d64b923aa",
+                  "fbi-qr.png": "dffa0123abce22694fa962a59d7fd45dc7f390031c384a3cdf5f26a5006f1544"}
     for name, url in (("download-qr.png", store_url), ("fbi-qr.png", fbi_url)):
-        qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
-        qr.add_data(url)
-        qr.make(fit=True)
-        qr.make_image(fill_color="black", back_color="white").save(images / name)
+        if args.repository == "mchjcr/Pet3DS":
+            if not (images / name).is_file() or sha256((images / name).read_bytes()).hexdigest() != legacy_qrs[name]:
+                parser.error("Restore the original QR image before packaging: " + name)
+        else:
+            qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=4)
+            qr.add_data(url)
+            qr.make(fit=True)
+            qr.make_image(fill_color="black", back_color="white").save(images / name)
         shutil.copy2(images / name, output)
 
     archive = output / ("Pet3DS-" + args.version + ".zip")
     with ZipFile(archive, "w", ZIP_DEFLATED) as package:
         for suffix in (".3dsx", ".smdh"):
-            package.write(output / (APP + suffix), "3ds/" + APP + "/" + APP + suffix)
+            package.write(ROOT / (APP + suffix), "3ds/" + APP + "/" + APP + suffix)
         package.write(output / "Pet3DS.cia", "cias/Pet3DS.cia")
         for name in ("download-qr.png", "fbi-qr.png"):
             package.write(output / name, "images/" + name)
-        package.write(output / "PET-CREDITS.txt", "3ds/Pet3DS/PET-CREDITS.txt")
-        for name in ("INSTALL.md", "RECOVERY.md", "REGIONS.md", "THIRD_PARTY_NOTICES.md", "LICENSE"):
-            if (output / name).is_file():
-                package.write(output / name, name)
+        package.write(ROOT / "romfs/home/PET-CREDITS.txt", "3ds/Pet3DS/PET-CREDITS.txt")
+        package.writestr("INSTALL.md", installation)
+        package.write(ROOT / "docs/troubleshooting.md", "RECOVERY.md")
+        package.write(ROOT / "docs/regions.md", "REGIONS.md")
+        for name in ("THIRD_PARTY_NOTICES.md", "LICENSE"):
+            if (ROOT / name).is_file():
+                package.write(ROOT / name, name)
     sums = [sha256(path.read_bytes()).hexdigest() + "  " + path.name
             for path in sorted(output.iterdir()) if path.is_file()]
-    (output / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n")
+    (internal / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n")
     print("Release files:", output)
     print("Universal-Updater QR:", images / "download-qr.png")
     print("FBI QR:", images / "fbi-qr.png")

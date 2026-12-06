@@ -1,8 +1,8 @@
 # Pet3DS
 
-> **v1.0.4 fixes the SD saving failure reported in v1.0.3.** CIA saving was
-> confirmed on the affected console. CIA and 3DSX include the same correction;
-> existing QR codes remain compatible.
+> **v1.0.5 includes the expanded, grouped character catalogue and three Miku
+> styles in both CIA and 3DSX.** Existing selections and QR codes remain
+> compatible, including the SD saving correction introduced in v1.0.4.
 
 [![Latest release](https://img.shields.io/github/v/release/mchjcr/Pet3DS)](https://github.com/mchjcr/Pet3DS/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
@@ -19,13 +19,13 @@ use automatic behavior or a fixed animation. Cats, squirrels, and Totoro can
 climb the left edge. Moving pets can respond to console tilt, and pets with a
 swipe animation occasionally perform it during their natural sequence.
 
-The local development catalogue also includes four Golden Sun Djinn elements
+The v1.0.5 catalogue also includes four Golden Sun Djinn elements
 with directional walking, fourteen Pokemon, Hatsune Miku and characters from
 Kirby, Sonic, Mario, Zelda and Digimon. Miku has three selectable styles, and
 the catalogue groups original pets, Pokemon, Digimon and the remaining themes.
-See
-[additional characters](docs/characters.md) for animations, source credits and
-development status. These additions are not yet in the published v1.0.4 release.
+See [additional characters](docs/characters.md) for animations and source
+credits. The complete catalogue has 54 species, 127 variants and 865 animation
+choices.
 
 ## Compatibility and requirements
 
