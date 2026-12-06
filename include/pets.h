@@ -10,6 +10,7 @@
 typedef struct {
     const char *name;
     const char *path;
+    const char *label;
 } AnimationInfo;
 
 typedef struct {

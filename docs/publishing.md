@@ -4,9 +4,13 @@ Build and validate the app locally with the required original HOME files and
 imported VS Code Pets resources. The source repository does not contain the
 private build inputs. Both CIA and 3DSX are included in each release.
 
+Set the final version in `include/app_version.h` before building; remove the
+`-dev` suffix for a public release. The app, launcher descriptions and CIA
+metadata all derive from this header. The example below assumes `1.0.5`.
+
 ```sh
 .venv/bin/python tools/setup_cia_tools.py
-make cia CIA_VERSION=1.0.4
+make cia
 .venv/bin/python tools/check_cia.py
 .venv/bin/python tools/check_3dsx.py
 .venv/bin/python tools/check_storage.py
@@ -19,7 +23,7 @@ make cia CIA_VERSION=1.0.4
 .venv/bin/python tools/check_ui.py
 .venv/bin/python tools/check_ui_shutdown.py
 .venv/bin/python -m pip install -r requirements-release.txt
-.venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.4
+.venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.5
 ```
 
 Use a new version tag for each release and match it to `CIA_VERSION`. The

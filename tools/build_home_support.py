@@ -90,12 +90,19 @@ def pack_texture(raw):
 
 def build_variant(variant, output, speeds):
     species, color = variant["type"], variant["color"]
-    reference = (ROOT / "assets/vscode-pets/reference/pets" / f"{species.replace('-', '')}.ts")
-    text = reference.read_text()
-    sequence = text.split("sequence =", 1)[1].split("};", 1)[0]
-    graph = {}
-    for state, choices in re.findall(r"state: States\.(\w+),\s*(?://[^\n]*\n\s*)*possibleNextStates:\s*\[([^]]*)\]", sequence):
-        graph[state] = re.findall(r"States\.(\w+)", choices)
+    if "behavior" in variant:
+        graph = {state: choices[:] for state, choices in variant["behavior"]["transitions"].items()}
+        starting_state = variant["behavior"]["starting_state"]
+        speed = variant["behavior"]["speed"]
+    else:
+        reference = (ROOT / "assets/vscode-pets/reference/pets" / f"{species.replace('-', '')}.ts")
+        text = reference.read_text()
+        sequence = text.split("sequence =", 1)[1].split("};", 1)[0]
+        graph = {}
+        for state, choices in re.findall(r"state: States\.(\w+),\s*(?://[^\n]*\n\s*)*possibleNextStates:\s*\[([^]]*)\]", sequence):
+            graph[state] = re.findall(r"States\.(\w+)", choices)
+        starting_state = re.search(r"startingState: States\.(\w+)", sequence)[1]
+        speed = speeds[species]
     if not graph or max(map(len, graph.values())) > 6:
         raise ValueError(f"Unsupported state graph {species}")
     source_graph = {state: choices[:] for state, choices in graph.items()}
@@ -111,7 +118,7 @@ def build_variant(variant, output, speeds):
     profile = Profile()
     profile.flags = 1
     profile.scale = 1
-    profile.initialState = STATES.index(re.search(r"startingState: States\.(\w+)", sequence)[1])
+    profile.initialState = STATES.index(starting_state)
     profile.width = variant["animations"][0]["width"]
     profile.height = variant["animations"][0]["height"]
     profile.cellWidth = (profile.width + 7) & ~7
@@ -141,7 +148,7 @@ def build_variant(variant, output, speeds):
             candidates.append((atlas_width * atlas_height, shift, atlas_width, atlas_height))
     _, profile.columnShift, width, height = min(candidates)
     profile.inverseWidth, profile.inverseHeight = 1 / width, 1 / height
-    profile.speed = speeds[species] * 10 * (1.15 if species == "squirrel" else 1)
+    profile.speed = speed * 10 * (1.15 if species == "squirrel" else 1)
     profile.climbSpeed = 70 if species == "squirrel" else 30
     profile.fallSpeed = 150 if species == "squirrel" else 100
     atlas = Image.new("RGBA", (width, height))
@@ -327,6 +334,19 @@ def main():
     credits += "\nBattery support: R-YaTian/3ds-battery-patches r9; nowrep, LittleFIve233, "
     credits += "Trademarked69, James-Makoto, R-YaTian. Negative syscall fallback adapted by Pet3DS.\n"
     credits += (ROOT / "assets/battery/LICENSE.md").read_text()
+    credits += "\n" + (ROOT / "assets/characters/CREDITS.md").read_text()
+    character_sources = json.loads((ROOT / "assets/characters/sources.json").read_text())
+    for entry in character_sources["pokemon"]:
+        credits += f"\nOriginal SpriteCollab credits: {entry['label']}\n"
+        credits += (ROOT / "assets/characters/source/pmd" / entry["species"] / "credits.txt").read_text()
+    credits += "\nMikuPet code/animation metadata license (artwork separately credited above):\n"
+    credits += (ROOT / "assets/characters/source/miku/LICENSE").read_text()
+    credits += "\nDigimon sprite source README:\n"
+    credits += (ROOT / "assets/characters/source/digimon/README.md").read_text()
+    credits += "\nWaddle Dee source project README:\n"
+    credits += (ROOT / "assets/characters/source/kirby/README.md").read_text()
+    credits += "\nRetro Miku source README:\n"
+    credits += (ROOT / "assets/characters/source/miku-retro/README.md").read_text()
     (output / "PET-CREDITS.txt").write_text(credits)
     print(f"Native engine {code_size}/2560 bytes, {len(records)} native profiles with species state graphs")
 

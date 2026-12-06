@@ -35,6 +35,8 @@ def main():
     validation = json.loads((ROOT / "build/cia/validation.json").read_text())
     if validation["status"] != "passed" or validation["version"] != args.version[1:].split("-")[0]:
         parser.error("CIA validation version does not match the release tag")
+    if validation.get("display_version", validation["version"]) != args.version[1:]:
+        parser.error("Release tag must match the app version in include/app_version.h; update it and rebuild")
     if validation["cia_sha256"] != sha256((ROOT / "Pet3DS.cia").read_bytes()).hexdigest():
         parser.error("CIA has changed since validation; rerun tools/check_cia.py")
     launcher_validation = json.loads((ROOT / "build/3dsx-validation.json").read_text())

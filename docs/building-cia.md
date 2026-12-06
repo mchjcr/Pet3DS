@@ -36,21 +36,50 @@ Supply the original HOME and extension resources as described in the README.
 Then run:
 
 ```sh
-make cia CIA_VERSION=1.0.4
+make cia
 .venv/bin/python tools/check_cia.py
 ```
 
 `make` builds the `.3dsx`; `make cia` builds it and creates `Pet3DS.cia`.
+The version is read from `include/app_version.h`. Development builds currently
+show `1.0.5-dev` in the app and launcher descriptions, with numeric CIA metadata
+`1.0.5`. Before a public release, set the final label in that header and rebuild
+both formats. Packaging rejects a stale executable or a mismatched `--version`.
 For packaging an already current build:
 
 ```sh
-.venv/bin/python tools/build_cia.py --version 1.0.4
+.venv/bin/python tools/build_cia.py
 ```
 
 CIA versions support major and minor values from 0 to 63 and micro values from
 0 to 15. Each release must use a matching version in its CIA metadata. Temporary
-banner, icon, and package files are generated under `build/cia/`. The banner is
-created from the existing app icon and English text, with silent audio.
+banner, icon, and package files are generated under `build/cia/`. The HOME banner
+is loaded from `assets/cia/banner.png`, a 256×128 pixel garden scene using the
+catalogue's cat, fox and dog sprites. It retains silent audio.
+
+The image is a regular editable asset; packaging does not redraw it. To
+regenerate the pixel-art composition from prepared catalogue resources, run:
+
+```sh
+.venv/bin/python tools/build_cia_banner.py
+```
+
+This updates `assets/cia/banner.png` and an enlarged preview at
+`build/cia-banner-preview.png`. The generator uses the existing pet artwork
+without filtering its pixels. The title and backgrounds are drawn at the
+banner's native resolution. A CIA rebuild embeds the updated image; the
+application's screens use their existing resources.
+
+The shared application icon is `icon.png` (48×48). CIA packaging, Homebrew
+Launcher metadata, app thumbnails and UniStore artwork all use this same image.
+The optional authoring command regenerates its fox portrait on a native pixel grid:
+
+```sh
+.venv/bin/python tools/build_app_icon.py
+```
+
+Its enlarged preview is saved to `build/app-icon-preview.png`. After editing
+the icon, run `make cia` to update the CIA and 3DSX metadata together.
 
 The application title ID is `000400000F37D300`, configured through UniqueId
 `0xF37D3` in `assets/cia/Pet3DS.rsf`. Keep it stable for updates. The CIA installs

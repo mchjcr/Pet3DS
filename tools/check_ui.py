@@ -14,11 +14,14 @@ HARNESS = r'''
 #include "ui.h"
 #include "ui_view.h"
 #include "ui_catalogue.h"
+#include "catalogue.h"
+#include "app_version.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
 static FILE *output;
 static unsigned previewPets;
+static bool versionShown;
 static void quoted(const char *text) {
     fputc('"',output);
     for (const unsigned char *p=(const unsigned char *)text; *p; p++) {
@@ -39,6 +42,7 @@ static void rect(void *context,UiRect r,float radius,uint32_t color) {
 }
 static void text(void *context,UiRect r,float scale,uint32_t color,const char *label,UiTextAlign align) {
     (void)context;
+    if(!strcmp(label,"v" PET3DS_VERSION)) versionShown=true;
     fprintf(output,"{\"type\":\"text\",\"x\":%d,\"y\":%d,\"w\":%d,\"h\":%d,\"scale\":%g,\"color\":%u,\"align\":%d,\"text\":",r.x,r.y,r.width,r.height,scale,color,align);
     quoted(label);
     fputs("}\n",output);
@@ -57,8 +61,10 @@ static void snapshot(UiState *ui,const char *name) {
     snprintf(path,sizeof(path),"%s.jsonl",name);
     output=fopen(path,"w");
     assert(output);
+    versionShown=false;
     UiCanvas canvas={NULL,screen,rect,text,thumbnail,pet};
     uiRender(ui,&canvas);
+    assert(versionShown);
     fclose(output);
 }
 static void hitboxes(const UiState *ui) {
@@ -92,7 +98,7 @@ int main(void) {
     uiCommand(&ui,UI_COMMIT,0);
     assert(!ui.dirty && ui.count==2 && ui.pets[0].animation.pixels==unchangedPixels);
     uiCommand(&ui,UI_TAB_CATALOGUE,0);
-    assert(uiItemCount(&ui)==27);
+    assert(uiItemCount(&ui)==UI_SPECIES_COUNT && UI_SPECIES_COUNT==54);
     hitboxes(&ui);
     snapshot(&ui,"catalog");
     uiCommand(&ui,UI_PICK_CARD,1);
@@ -139,11 +145,11 @@ int main(void) {
     hitboxes(&ui);
     uiCommand(&ui,UI_DISMISS,0);
     uiCommand(&ui,UI_BACK,0);
-    uiFocusMove(&ui,26-(int)uiFocus(&ui));
+    uiFocusMove(&ui,(int)UI_SPECIES_COUNT-1-(int)uiFocus(&ui));
     uiCommand(&ui,UI_PAGE_NEXT,0);
-    assert(uiFocus(&ui)==26);
+    assert(uiFocus(&ui)==UI_SPECIES_COUNT-1);
     uiCommand(&ui,UI_PAGE_PREVIOUS,0);
-    assert(uiFocus(&ui)==22);
+    assert(uiFocus(&ui)==UI_SPECIES_COUNT-5);
     uiCommand(&ui,UI_TAB_PETS,0);
     uiCommand(&ui,UI_PICK_CARD,MAX_PETS-1);
     unsigned before=ui.count;
@@ -164,7 +170,7 @@ int main(void) {
     assert(release.action==UI_PAGE_NEXT);
     uiCommand(&ui,release.action,0);
     assert(uiFocus(&ui)==4);
-    for(unsigned i=0;i<27;i++) {
+    for(unsigned i=0;i<UI_SPECIES_COUNT;i++) {
         uiFocusMove(&ui,(int)i-(int)uiFocus(&ui));
         hitboxes(&ui);
     }
@@ -240,6 +246,75 @@ int main(void) {
     FILE *bad=fopen("sdmc:/3ds/Pet3DS/home.cfg","w");
     assert(bad); fputs("PET3DS_HOME 1 999 1 1\n",bad); fclose(bad);
     assert(!homeOptionsLoad(&options) && options.region==HOME_AUTO && !options.battery && options.pets);
+    ui.mode=UI_LIST;
+    uiCommand(&ui,UI_TAB_CATALOGUE,0);
+    unsigned covered=0;
+    for(unsigned i=0;i<UI_SPECIES_COUNT;i++) {
+        for(unsigned n=0;n<UI_SPECIES[i].count;n++) {
+            unsigned variant=UI_VARIANTS[UI_SPECIES[i].first+n];
+            assert(variant<VARIANT_COUNT);
+            assert(!strcmp(VARIANTS[variant].species,UI_SPECIES[i].key));
+            assert(!strcmp(uiSpeciesLabel(variant),UI_SPECIES[i].label));
+            covered++;
+        }
+    }
+    assert(covered==VARIANT_COUNT);
+    for(unsigned i=27;i<UI_SPECIES_COUNT;i++) {
+        if(i==27 || strcmp(UI_SPECIES[i].group,UI_SPECIES[i-1].group)) {
+            uiFocusMove(&ui,(int)i-(int)uiFocus(&ui));
+            char name[64];snprintf(name,sizeof(name),"catalogue-group-%u",i);
+            snapshot(&ui,name);
+        }
+        uiCommand(&ui,UI_PICK_CARD,i);
+        assert(ui.mode==UI_EDITOR && ui.draft.animation.frameCount>0);
+        const char *species=UI_SPECIES[i].key;
+        if(!strcmp(species,"djinn")) {
+            assert(!strcmp(uiAnimationLabel(&ui.draft),"Idle"));
+            snapshot(&ui,"edit-djinn");
+            uiCommand(&ui,UI_COLOR_NEXT,0);
+            char label[64];uiColorLabel(ui.draft.variant,label,sizeof(label));
+            assert(!strcmp(label,"Mars / Forge"));
+            uiCommand(&ui,UI_MODE_FIXED,0);
+            uiCommand(&ui,UI_ANIMATION_NEXT,0);
+            assert(!strcmp(uiAnimationLabel(&ui.draft),"Walk"));
+            uiCommand(&ui,UI_ANIMATION_NEXT,0);
+            assert(!strcmp(uiAnimationLabel(&ui.draft),"Run"));
+        } else if(strcmp(UI_SPECIES[i].group,"Pokemon")) {
+            assert(!strcmp(uiAnimationLabel(&ui.draft),"Idle"));
+            uiCommand(&ui,UI_MODE_FIXED,0);
+            uiCommand(&ui,UI_ANIMATION_NEXT,0);
+            assert(!strcmp(uiAnimationLabel(&ui.draft),"Walk"));
+            if(!strcmp(species,"miku")) {
+                snapshot(&ui,"edit-miku");
+                unsigned initial=ui.draft.variant;
+                assert(UI_SPECIES[i].count==3);
+                for(unsigned style=0;style<UI_SPECIES[i].count;style++) {
+                    uiCommand(&ui,UI_COLOR_NEXT,0);
+                    assert(!strcmp(VARIANTS[ui.draft.variant].species,"miku"));
+                    assert(!strcmp(uiAnimationLabel(&ui.draft),"Walk"));
+                    char name[64];snprintf(name,sizeof(name),"edit-miku-style-%u",style);
+                    snapshot(&ui,name);
+                }
+                assert(ui.draft.variant==initial);
+                uiCommand(&ui,UI_COLOR_PREVIOUS,0);
+                assert(!strcmp(VARIANTS[ui.draft.variant].color,"shimeji"));
+                uiCommand(&ui,UI_COLOR_NEXT,0);
+                assert(ui.draft.variant==initial);
+            }
+            if(!strcmp(species,"kirby")) snapshot(&ui,"edit-kirby");
+            if(!strcmp(species,"agumon")) snapshot(&ui,"edit-agumon");
+            uiCommand(&ui,UI_ANIMATION_NEXT,0);
+            assert(!strcmp(uiAnimationLabel(&ui.draft),"Run"));
+        } else {
+            uiCommand(&ui,UI_MODE_FIXED,0);
+            const char *expected = (!strcmp(species,"espeon") || !strcmp(species,"mimikyu")) ? "Sleep" : "Pose";
+            for(unsigned a=0;a<PET_ACTIONS && strcmp(uiAnimationLabel(&ui.draft),expected);a++)
+                uiCommand(&ui,UI_ANIMATION_NEXT,0);
+            assert(!strcmp(uiAnimationLabel(&ui.draft),expected));
+            if(!strcmp(species,"pikachu")) snapshot(&ui,"edit-pikachu");
+        }
+        uiCommand(&ui,UI_BACK,0);
+    }
     uiFree(&ui);
     puts("UI state, edits, cancel, limits, touch release, drag, paging and hitboxes passed");
     return 0;
@@ -328,7 +403,18 @@ def main():
                         str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), str(ROOT / "source/storage.c"), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], cwd=temp, check=True)
         variants = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
+        order = json.loads((ROOT / "build/ui-catalogue-order.json").read_text())
+        group_names = ["VS Code Pets", "Pokemon", "Digimon", "Golden Sun", "Hatsune Miku", "Kirby", "Mario", "Sonic", "Zelda"]
+        assert list(dict.fromkeys(row["group"] for row in order)) == group_names
+        assert [row["species"] for row in order[:27]] == list(dict.fromkeys(v["type"] for v in variants[:95]))
+        assert sorted(index for row in order for index in row["variants"]) == list(range(len(variants)))
+        source = json.loads((ROOT / "assets/characters/sources.json").read_text())
+        pokemon = [entry["species"] for entry in sorted(source["pokemon"], key=lambda e: int(e["dex"]))]
+        assert [row["species"] for row in order if row["group"] == "Pokemon"] == pokemon
+        assert next(row["variants"] for row in order if row["species"] == "miku") == [104, 125, 126]
         atlas = Image.open(ROOT / "build/ui-thumbnails.png").convert("RGBA")
+        assert (len(variants) % 16 + 1) * 32 <= atlas.width
+        assert (len(variants) // 16 + 1) * 32 <= atlas.height
         for path in sorted(temp.glob("*.jsonl")):
             shutil.copy2(path, output / path.name)
             render([json.loads(line) for line in path.read_text().splitlines()], variants, atlas, output / (path.stem + ".png"))

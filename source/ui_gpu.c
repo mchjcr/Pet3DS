@@ -120,8 +120,8 @@ bool uiGpuInit(UiState *ui) {
     if (!targets[0] || !targets[1] || !textBuffer || !sheet) return false;
     atlas = C2D_SpriteSheetGetImage(sheet, 0);
     Tex3DS_SubTexture source = *atlas.subtex;
-    float unitX = (source.right - source.left) / 512;
-    float unitY = (source.top - source.bottom) / 256;
+    float unitX = (source.right - source.left) / UI_THUMB_ATLAS_WIDTH;
+    float unitY = (source.top - source.bottom) / UI_THUMB_ATLAS_HEIGHT;
     for (unsigned i = 0; i <= UI_ICON_INDEX; i++) {
         unsigned x = i % 16 * 32, y = i / 16 * 32;
         thumbs[i] = (Tex3DS_SubTexture){32, 32, source.left + x * unitX, source.top - y * unitY,

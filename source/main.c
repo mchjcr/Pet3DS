@@ -6,6 +6,7 @@
 #include "ui.h"
 #include "ui_gpu.h"
 #include "storage.h"
+#include "app_version.h"
 
 static void detectHome(UiState *ui) {
     u64 running = 0;
@@ -154,7 +155,7 @@ static void keys(UiState *ui, u32 down) {
 
 static void errorScreen(const char *message) {
     consoleInit(GFX_BOTTOM, NULL);
-    printf("Pet3DS\n\n%s\n\nSTART to exit", message);
+    printf("Pet3DS v" PET3DS_VERSION "\n\n%s\n\nSTART to exit", message);
     while (aptMainLoop()) {
         hidScanInput();
         if (hidKeysDown() & KEY_START) break;

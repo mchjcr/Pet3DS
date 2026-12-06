@@ -35,6 +35,19 @@ int testRename(const char *source, const char *destination) {
 int main(int argc, char **argv) {
     assert(argc >= 2);
     const char *error = NULL;
+    if (!strcmp(argv[1], "roundtrip")) {
+        Pet before[MAX_PETS]={0}, after[MAX_PETS]={0};
+        unsigned count=0, reloaded=0;
+        assert(configLoad(before,&count) && configSave(before,count) && configLoad(after,&reloaded));
+        assert(count==reloaded);
+        for(unsigned i=0;i<count;i++) {
+            assert(before[i].variant==after[i].variant && before[i].action==after[i].action &&
+                   before[i].scale==after[i].scale && before[i].automatic==after[i].automatic &&
+                   before[i].screen==after[i].screen && before[i].tilt==after[i].tilt);
+            animationFree(&before[i].animation);animationFree(&after[i].animation);
+        }
+        return 0;
+    }
     if (!strcmp(argv[1], "limit")) {
         Pet pets[MAX_PETS] = {0};
         unsigned count = 0;
@@ -145,7 +158,8 @@ int main(int argc, char **argv) {
             }
             animationFree(&pet.animation);
         }
-        puts("All variants, 732 animation selections and species movement passed");
+        printf("All %u variants, %u animation selections and species movement passed\n", VARIANT_COUNT,
+               (unsigned)(sizeof(ANIMATIONS)/sizeof(ANIMATIONS[0])));
         return 0;
     }
     if (!strncmp(argv[1], "battery", 7) || !strncmp(argv[1], "regional", 8)) {
@@ -375,7 +389,8 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(active / name, target)
             print(f"Selection package generated in {selected}")
-        report = {"status": "passed", "checks": ["732 animation selections", "95 species profiles",
+        catalogue = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
+        report = {"status": "passed", "checks": [f"{sum(len(v['animations']) for v in catalogue)} animation selections", f"{len(catalogue)} species profiles",
                    "natural climbing", "legacy configuration migration", "three pets on two screens",
                    "stock pane preservation", "backup", "failed activation rollback", "corrupt texture rejection",
                    "reapply", "stock restore", "interrupted operation recovery", "invalid journal rejection"],

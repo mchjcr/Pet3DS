@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 
 from build_cia import ROOT, TITLE_ID, find_tool, hardware_validation
+from app_version import app_version
 
 
 def main():
@@ -22,6 +23,7 @@ def main():
     assert cia_hash == manifest["cia_sha256"], "CIA differs from the build manifest"
     elf = (ROOT / "Pet3DS-UI.elf").read_bytes()
     assert sha256(elf).hexdigest() == manifest["elf_sha256"], "ELF differs from the build manifest"
+    assert manifest["display_version"] == app_version(), "Build version differs from the app version"
 
     with tempfile.TemporaryDirectory(prefix="pet3ds-cia-check-") as directory:
         temp = Path(directory)
@@ -63,6 +65,12 @@ def main():
                   for path in (temp / "romfs").rglob("*") if path.is_file()}
         assert actual == manifest["romfs"], "Packaged RomFS differs from the source resources"
         assert (temp / "exefs/icon.bin").read_bytes() == (ROOT / "build/cia/icon.smdh").read_bytes()
+        icon = (temp / "exefs/icon.bin").read_bytes()
+        launcher_icon = (ROOT / "Pet3DS-UI.smdh").read_bytes()
+        assert icon[0x24C0:0x36C0] == launcher_icon[0x24C0:0x36C0], "CIA and 3DSX use different large icons"
+        for metadata in (icon, launcher_icon):
+            description = metadata[0x288:0x388].decode("utf-16le").split("\0", 1)[0]
+            assert description == "HOME Menu pets - v" + app_version(), "Launcher description has the wrong version"
         assert (temp / "exefs/banner.bin").read_bytes() == (ROOT / "build/cia/banner.bnr").read_bytes()
 
         assert elf[:6] == b"\x7fELF\x01\x01"
@@ -81,6 +89,7 @@ def main():
         assert (temp / "exefs/code.bin").read_bytes() == expected_code, "CIA executable differs from the ELF"
 
     report = {"status": "passed", "title_id": f"{TITLE_ID:016X}", "version": manifest["version"],
+              "display_version": manifest["display_version"],
               "cia_sha256": cia_hash, "resources_verified": len(actual), "services": sorted(services),
               "checks": ["CIA and NCCH content hashes", "RomFS integrity tree", "decompressed code matches ELF",
                          "all RomFS files match build inputs", "SD read/write and AM title-query permissions",

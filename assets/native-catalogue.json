@@ -9609,5 +9609,2644 @@
       ]
     },
     "climbs": false
+  },
+  {
+    "type": "djinn",
+    "color": "venus",
+    "frames": 19,
+    "unique_frames": 8,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "djinn",
+    "color": "mars",
+    "frames": 21,
+    "unique_frames": 10,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "djinn",
+    "color": "jupiter",
+    "frames": 21,
+    "unique_frames": 10,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "djinn",
+    "color": "mercury",
+    "frames": 19,
+    "unique_frames": 9,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "pikachu",
+    "color": "yellow",
+    "frames": 22,
+    "unique_frames": 10,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "eevee",
+    "color": "brown",
+    "frames": 26,
+    "unique_frames": 11,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "gengar",
+    "color": "purple",
+    "frames": 25,
+    "unique_frames": 12,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "bulbasaur",
+    "color": "green",
+    "frames": 25,
+    "unique_frames": 8,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "squirtle",
+    "color": "blue",
+    "frames": 24,
+    "unique_frames": 9,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "miku",
+    "color": "classic",
+    "frames": 26,
+    "unique_frames": 20,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "charmander",
+    "color": "orange",
+    "frames": 20,
+    "unique_frames": 9,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "vulpix",
+    "color": "orange",
+    "frames": 24,
+    "unique_frames": 10,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "riolu",
+    "color": "blue",
+    "frames": 22,
+    "unique_frames": 10,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "lucario",
+    "color": "blue",
+    "frames": 22,
+    "unique_frames": 10,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "umbreon",
+    "color": "black",
+    "frames": 32,
+    "unique_frames": 12,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "espeon",
+    "color": "purple",
+    "frames": 14,
+    "unique_frames": 8,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "mimikyu",
+    "color": "yellow",
+    "frames": 14,
+    "unique_frames": 5,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "psyduck",
+    "color": "yellow",
+    "frames": 17,
+    "unique_frames": 8,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "rowlet",
+    "color": "brown",
+    "frames": 24,
+    "unique_frames": 9,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "kirby",
+    "color": "pink",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "waddle-dee",
+    "color": "orange",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "sonic",
+    "color": "blue",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "tails",
+    "color": "orange",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "knuckles",
+    "color": "red",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "yoshi",
+    "color": "green",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "mario",
+    "color": "red",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "luigi",
+    "color": "green",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "link",
+    "color": "green",
+    "frames": 5,
+    "unique_frames": 2,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "agumon",
+    "color": "orange",
+    "frames": 39,
+    "unique_frames": 23,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "gabumon",
+    "color": "blue",
+    "frames": 39,
+    "unique_frames": 24,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "miku",
+    "color": "retro",
+    "frames": 26,
+    "unique_frames": 18,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "miku",
+    "color": "shimeji",
+    "frames": 9,
+    "unique_frames": 6,
+    "texture_bytes": 16424,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ]
+    },
+    "climbs": false
   }
 ]

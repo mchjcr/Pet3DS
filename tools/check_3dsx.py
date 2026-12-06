@@ -24,6 +24,7 @@ def main():
                         "--romfs=" + str(ROOT / "romfs")], capture_output=True, check=True)
         assert output.read_bytes() == app.read_bytes(), "3DSX differs from the shared executable/resources"
     report = {"status": "passed", "version": manifest["version"],
+              "display_version": manifest["display_version"],
               "3dsx_sha256": sha256(app.read_bytes()).hexdigest(),
               "shared_elf_sha256": manifest["elf_sha256"], "cia_sha256": manifest["cia_sha256"],
               "checks": ["3DSX reproduced byte-for-byte from shared ELF and current resources",

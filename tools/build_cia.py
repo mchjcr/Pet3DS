@@ -10,7 +10,8 @@ import shutil
 import subprocess
 import wave
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
+from app_version import app_version, numeric_version
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE_ID = 0x000400000F37D300
@@ -45,30 +46,34 @@ def version_parts(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", type=version_parts, required=True)
+    parser.add_argument("--version", type=version_parts, default=version_parts(numeric_version()))
     args = parser.parse_args()
     makerom, bannertool = find_tool("makerom"), find_tool("bannertool")
     elf = ROOT / "Pet3DS-UI.elf"
     if not elf.is_file() or not (ROOT / "romfs/home/native.ips").is_file():
         parser.error("Missing build inputs; run make first")
+    label = app_version()
+    if args.version != version_parts(numeric_version()):
+        parser.error("CIA version must match include/app_version.h; update that file and rebuild")
+    if ("Pet3DS v" + label + "\n\n").encode() not in elf.read_bytes():
+        parser.error("Executable version is stale; rebuild the app before packaging")
     output = ROOT / "build/cia"
     output.mkdir(parents=True, exist_ok=True)
 
-    banner = Image.new("RGBA", (256, 128), (16, 32, 46, 255))
-    icon = Image.open(ROOT / "icon.png").convert("RGBA")
-    icon = icon.resize((72, 72), Image.Resampling.NEAREST)
-    banner.alpha_composite(icon, (16, 28))
-    draw = ImageDraw.Draw(banner)
-    draw.text((100, 35), "Pet3DS", font=ImageFont.load_default(size=30), fill=(231, 248, 242))
-    draw.text((102, 75), "HOME Menu pets", font=ImageFont.load_default(size=14), fill=(145, 190, 188))
-    banner.save(output / "banner.png")
+    banner_path = ROOT / "assets/cia/banner.png"
+    if not banner_path.is_file():
+        parser.error("Missing HOME banner; run tools/build_cia_banner.py")
+    with Image.open(banner_path) as banner:
+        if banner.size != (256, 128):
+            parser.error("HOME banner must be 256x128 pixels")
+        banner.convert("RGBA").save(output / "banner.png")
     with wave.open(str(output / "banner.wav"), "wb") as audio:
         audio.setparams((1, 2, 32000, 0, "NONE", "not compressed"))
         audio.writeframes(bytes(32000 * 2))
     subprocess.run([bannertool, "makebanner", "-i", str(output / "banner.png"),
                     "-a", str(output / "banner.wav"), "-o", str(output / "banner.bnr")], check=True)
     subprocess.run([bannertool, "makesmdh", "-i", str(ROOT / "icon.png"),
-                    "-s", "Pet3DS", "-l", "Configure your pets for Nintendo 3DS",
+                    "-s", "Pet3DS", "-l", "HOME Menu pets - v" + label,
                     "-p", "mchjcr", "--flags", "visible", "-o", str(output / "icon.smdh")], check=True)
     major, minor, micro = args.version
     cia = ROOT / "Pet3DS.cia"
@@ -79,6 +84,7 @@ def main():
                     "-DAPP_ROMFS=" + str(ROOT / "romfs"), "-DAPP_VERSION_MAJOR=" + str(major),
                     "-major", str(major), "-minor", str(minor), "-micro", str(micro)], check=True)
     manifest = {"title_id": f"{TITLE_ID:016X}", "version": f"{major}.{minor}.{micro}",
+                "display_version": label,
                 "elf_sha256": sha256(elf.read_bytes()).hexdigest(),
                 "cia_sha256": sha256(temporary.read_bytes()).hexdigest(),
                 "romfs": {str(path.relative_to(ROOT / "romfs")): sha256(path.read_bytes()).hexdigest()

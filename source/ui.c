@@ -8,13 +8,18 @@
 
 static unsigned speciesFor(unsigned variant) {
     for (unsigned i = 0; i < UI_SPECIES_COUNT; i++) {
-        if (variant >= UI_SPECIES[i].first && variant < UI_SPECIES[i].first + UI_SPECIES[i].count) return i;
+        for (unsigned color = 0; color < UI_SPECIES[i].count; color++)
+            if (UI_VARIANTS[UI_SPECIES[i].first + color] == variant) return i;
     }
     return 0;
 }
 
 const char *uiSpeciesLabel(unsigned variant) {
     return UI_SPECIES[speciesFor(variant)].label;
+}
+
+const char *uiSpeciesGroup(unsigned variant) {
+    return UI_SPECIES[speciesFor(variant)].group;
 }
 
 void uiColorLabel(unsigned variant, char *text, unsigned size) {
@@ -33,7 +38,10 @@ void uiColorLabel(unsigned variant, char *text, unsigned size) {
         {"piedpearl", "Pied pearl"}, {"magical", "Magical"}, {"warrior", "Warrior"},
         {"socks_black", "Black socks"}, {"socks_beige", "Beige socks"},
         {"socks_brown", "Brown socks"}, {"paint_black", "Black paint"},
-        {"paint_beige", "Beige paint"}, {"paint_brown", "Brown paint"}
+        {"paint_beige", "Beige paint"}, {"paint_brown", "Brown paint"},
+        {"venus", "Venus / Flint"}, {"mars", "Mars / Forge"},
+        {"jupiter", "Jupiter / Gust"}, {"mercury", "Mercury / Fizz"},
+        {"classic", "Miku'n POP"}, {"retro", "Retro"}, {"shimeji", "Shimeji"}
     };
     const char *key = VARIANTS[variant].color;
     const char *label = key;
@@ -45,6 +53,8 @@ void uiColorLabel(unsigned variant, char *text, unsigned size) {
 }
 
 const char *uiAnimationLabel(const Pet *pet) {
+    const AnimationInfo *animation = &ANIMATIONS[VARIANTS[pet->variant].firstAnimation + pet->action];
+    if (animation->label) return animation->label;
     static const struct { const char *key, *label; } labels[] = {
         {"idle", "Idle"}, {"walk", "Walk"}, {"walk_fast", "Run"}, {"run", "Chase"},
         {"lie", "Lie down"}, {"swipe", "Swipe"}, {"stand", "Stand"}, {"with_ball", "With ball"},
@@ -124,18 +134,20 @@ void uiFocusMove(UiState *ui, int amount) {
         ui->previewScreen = ui->pets[next].screen;
     } else {
         ui->species = next;
-        loadDraft(ui, UI_SPECIES[next].first, NULL);
+        loadDraft(ui, UI_VARIANTS[UI_SPECIES[next].first], NULL);
     }
 }
 
 static bool changeDraft(UiState *ui, UiAction action) {
     Pet previous = ui->draft;
     UiSpecies species = UI_SPECIES[speciesFor(previous.variant)];
+    unsigned color = 0;
+    while (color < species.count && UI_VARIANTS[species.first + color] != previous.variant) color++;
     const char *oldAction = ANIMATIONS[VARIANTS[previous.variant].firstAnimation + previous.action].name;
     unsigned actions = VARIANTS[previous.variant].animationCount;
     switch (action) {
-        case UI_COLOR_PREVIOUS: ui->draft.variant = species.first + (previous.variant - species.first + species.count - 1) % species.count; break;
-        case UI_COLOR_NEXT: ui->draft.variant = species.first + (previous.variant - species.first + 1) % species.count; break;
+        case UI_COLOR_PREVIOUS: ui->draft.variant = UI_VARIANTS[species.first + (color + species.count - 1) % species.count]; break;
+        case UI_COLOR_NEXT: ui->draft.variant = UI_VARIANTS[species.first + (color + 1) % species.count]; break;
         case UI_SCREEN_BOTTOM: ui->draft.screen = 0; break;
         case UI_SCREEN_TOP: ui->draft.screen = 1; break;
         case UI_MODE_AUTO: ui->draft.automatic = 1; break;
@@ -229,7 +241,7 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
         if (ui->mode == UI_EDITOR) {
             animationFree(&ui->draft.animation);
             ui->mode = UI_LIST;
-            if (ui->tab == UI_CATALOGUE) loadDraft(ui, UI_SPECIES[ui->species].first, NULL);
+            if (ui->tab == UI_CATALOGUE) loadDraft(ui, UI_VARIANTS[UI_SPECIES[ui->species].first], NULL);
             else ui->previewScreen = ui->count ? ui->pets[ui->selected].screen : 0;
         } else if (action == UI_BACK && ui->tab == UI_CATALOGUE) {
             ui->tab = UI_PETS;
@@ -262,7 +274,7 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
         case UI_TAB_PETS: ui->tab = UI_PETS; break;
         case UI_TAB_CATALOGUE:
             ui->tab = UI_CATALOGUE;
-            loadDraft(ui, UI_SPECIES[ui->species].first, NULL);
+            loadDraft(ui, UI_VARIANTS[UI_SPECIES[ui->species].first], NULL);
             break;
         case UI_PAGE_PREVIOUS:
             if (uiFocus(ui) / 4) uiFocusMove(ui, -4);
@@ -279,7 +291,7 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
             ui->newPet = ui->tab == UI_CATALOGUE;
             if (ui->newPet) {
                 ui->species = index;
-                if (loadDraft(ui, UI_SPECIES[index].first, NULL)) ui->mode = UI_EDITOR;
+                if (loadDraft(ui, UI_VARIANTS[UI_SPECIES[index].first], NULL)) ui->mode = UI_EDITOR;
             } else {
                 ui->selected = index;
                 if (loadDraft(ui, ui->pets[index].variant, &ui->pets[index])) ui->mode = UI_EDITOR;

@@ -2,32 +2,59 @@
   "repository": "https://github.com/tonybaloney/vscode-pets",
   "commit": "c9ed4f736bda011f361e052e252b947928501d68",
   "types": [
+    "agumon",
+    "bulbasaur",
     "bunny",
     "cat",
+    "charmander",
     "chicken",
     "clippy",
     "cockatiel",
     "crab",
     "deno",
+    "djinn",
     "dog",
+    "eevee",
+    "espeon",
     "finley",
     "fox",
     "frog",
+    "gabumon",
+    "gengar",
     "horse",
+    "kirby",
+    "knuckles",
+    "link",
+    "lucario",
+    "luigi",
+    "mario",
+    "miku",
+    "mimikyu",
     "mod",
     "monkey",
     "morph",
     "panda",
+    "pikachu",
+    "psyduck",
     "raccoon",
     "rat",
+    "riolu",
     "rocky",
+    "rowlet",
     "rubber-duck",
     "skeleton",
     "snail",
     "snake",
+    "sonic",
     "squirrel",
+    "squirtle",
+    "tails",
     "totoro",
     "turtle",
+    "umbreon",
+    "vulpix",
+    "waddle-dee",
+    "yoshi",
     "zappy"
   ],
   "variants": [
@@ -13908,6 +13935,3774 @@
           ]
         }
       ]
+    },
+    {
+      "type": "djinn",
+      "color": "venus",
+      "label": "Djinns",
+      "family": "Golden Sun",
+      "character": "Flint",
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "djinn_venus_idle.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "file": "djinn_venus_walk.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 9
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "djinn_venus_walk_fast.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 9
+        }
+      ]
+    },
+    {
+      "type": "djinn",
+      "color": "mars",
+      "label": "Djinns",
+      "family": "Golden Sun",
+      "character": "Forge",
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "djinn_mars_idle.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "file": "djinn_mars_walk.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 10
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "djinn_mars_walk_fast.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "type": "djinn",
+      "color": "jupiter",
+      "label": "Djinns",
+      "family": "Golden Sun",
+      "character": "Gust",
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "djinn_jupiter_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "file": "djinn_jupiter_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 10
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "djinn_jupiter_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "type": "djinn",
+      "color": "mercury",
+      "label": "Djinns",
+      "family": "Golden Sun",
+      "character": "Fizz",
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "djinn_mercury_idle.p3a",
+          "width": 32,
+          "height": 23,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140,
+            140
+          ],
+          "file": "djinn_mercury_walk.p3a",
+          "width": 32,
+          "height": 23,
+          "frames": 9
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "djinn/overworld-sheet.png",
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "djinn_mercury_walk_fast.p3a",
+          "width": 32,
+          "height": 23,
+          "frames": 9
+        }
+      ]
+    },
+    {
+      "type": "pikachu",
+      "color": "yellow",
+      "label": "Pikachu",
+      "family": "Pokemon",
+      "source_size": [
+        39,
+        27
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/pikachu/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            30,
+            50,
+            50,
+            50,
+            30
+          ],
+          "file": "pikachu_yellow_idle.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 6
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/pikachu/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            170,
+            130,
+            170
+          ],
+          "file": "pikachu_yellow_walk.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/pikachu/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            110,
+            80,
+            110
+          ],
+          "file": "pikachu_yellow_walk_fast.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/pikachu/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "pikachu_yellow_lie.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/pikachu/Pose-Anim.png",
+          "duration_ms": [
+            200,
+            30,
+            130
+          ],
+          "file": "pikachu_yellow_swipe.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 3
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/pikachu/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "pikachu_yellow_stand.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "eevee",
+      "color": "brown",
+      "label": "Eevee",
+      "family": "Pokemon",
+      "source_size": [
+        40,
+        27
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/eevee/Idle-Anim.png",
+          "duration_ms": [
+            270,
+            270
+          ],
+          "file": "eevee_brown_idle.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 2
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/eevee/Walk-Anim.png",
+          "duration_ms": [
+            70,
+            70,
+            70,
+            70,
+            100,
+            30,
+            30
+          ],
+          "file": "eevee_brown_walk.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 7
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/eevee/Walk-Anim.png",
+          "duration_ms": [
+            50,
+            50,
+            50,
+            50,
+            60,
+            20,
+            20
+          ],
+          "file": "eevee_brown_walk_fast.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 7
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/eevee/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "eevee_brown_lie.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/eevee/Pose-Anim.png",
+          "duration_ms": [
+            130,
+            20,
+            50,
+            30,
+            130
+          ],
+          "file": "eevee_brown_swipe.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 5
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/eevee/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "eevee_brown_stand.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "gengar",
+      "color": "purple",
+      "label": "Gengar",
+      "family": "Pokemon",
+      "source_size": [
+        44,
+        33
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/gengar/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            70,
+            50,
+            50,
+            50,
+            50,
+            50,
+            70
+          ],
+          "file": "gengar_purple_idle.p3a",
+          "width": 32,
+          "height": 24,
+          "frames": 8
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/gengar/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            170,
+            130,
+            170
+          ],
+          "file": "gengar_purple_walk.p3a",
+          "width": 32,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/gengar/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            110,
+            80,
+            110
+          ],
+          "file": "gengar_purple_walk_fast.p3a",
+          "width": 32,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/gengar/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "gengar_purple_lie.p3a",
+          "width": 32,
+          "height": 24,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/gengar/Pose-Anim.png",
+          "duration_ms": [
+            200,
+            30,
+            30,
+            130
+          ],
+          "file": "gengar_purple_swipe.p3a",
+          "width": 32,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/gengar/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "gengar_purple_stand.p3a",
+          "width": 32,
+          "height": 24,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "bulbasaur",
+      "color": "green",
+      "label": "Bulbasaur",
+      "family": "Pokemon",
+      "source_size": [
+        30,
+        24
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/bulbasaur/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            100,
+            100
+          ],
+          "file": "bulbasaur_green_idle.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 3
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/bulbasaur/Walk-Anim.png",
+          "duration_ms": [
+            70,
+            70,
+            70,
+            70,
+            70,
+            70
+          ],
+          "file": "bulbasaur_green_walk.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 6
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/bulbasaur/Walk-Anim.png",
+          "duration_ms": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "file": "bulbasaur_green_walk_fast.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 6
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/bulbasaur/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "bulbasaur_green_lie.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/bulbasaur/Pose-Anim.png",
+          "duration_ms": [
+            130,
+            20,
+            50,
+            30,
+            130
+          ],
+          "file": "bulbasaur_green_swipe.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 5
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/bulbasaur/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "bulbasaur_green_stand.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "squirtle",
+      "color": "blue",
+      "label": "Squirtle",
+      "family": "Pokemon",
+      "source_size": [
+        29,
+        21
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/squirtle/Idle-Anim.png",
+          "duration_ms": [
+            500,
+            30,
+            30,
+            70,
+            70,
+            70,
+            30,
+            30
+          ],
+          "file": "squirtle_blue_idle.p3a",
+          "width": 29,
+          "height": 21,
+          "frames": 8
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/squirtle/Walk-Anim.png",
+          "duration_ms": [
+            200,
+            130,
+            200,
+            130
+          ],
+          "file": "squirtle_blue_walk.p3a",
+          "width": 29,
+          "height": 21,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/squirtle/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            80,
+            130,
+            80
+          ],
+          "file": "squirtle_blue_walk_fast.p3a",
+          "width": 29,
+          "height": 21,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/squirtle/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "squirtle_blue_lie.p3a",
+          "width": 29,
+          "height": 21,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/squirtle/Pose-Anim.png",
+          "duration_ms": [
+            200,
+            30,
+            130
+          ],
+          "file": "squirtle_blue_swipe.p3a",
+          "width": 29,
+          "height": 21,
+          "frames": 3
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/squirtle/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "squirtle_blue_stand.p3a",
+          "width": 29,
+          "height": 21,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "miku",
+      "color": "classic",
+      "label": "Hatsune Miku",
+      "family": "Hatsune Miku",
+      "movement_orientation": "right",
+      "source_size": [
+        64,
+        64
+      ],
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "miku/idle.png",
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "miku_classic_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 20
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "miku/walk_right.png",
+          "duration_ms": [
+            100,
+            100,
+            100
+          ],
+          "file": "miku_classic_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "miku/walk_right.png",
+          "duration_ms": [
+            60,
+            60,
+            60
+          ],
+          "file": "miku_classic_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "charmander",
+      "color": "orange",
+      "label": "Charmander",
+      "family": "Pokemon",
+      "source_size": [
+        30,
+        24
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/charmander/Idle-Anim.png",
+          "duration_ms": [
+            200,
+            130,
+            130,
+            130
+          ],
+          "file": "charmander_orange_idle.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/charmander/Walk-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100,
+            130
+          ],
+          "file": "charmander_orange_walk.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/charmander/Walk-Anim.png",
+          "duration_ms": [
+            60,
+            80,
+            60,
+            80
+          ],
+          "file": "charmander_orange_walk_fast.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/charmander/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "charmander_orange_lie.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/charmander/Pose-Anim.png",
+          "duration_ms": [
+            200,
+            30,
+            130
+          ],
+          "file": "charmander_orange_swipe.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 3
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/charmander/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "charmander_orange_stand.p3a",
+          "width": 30,
+          "height": 24,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "vulpix",
+      "color": "orange",
+      "label": "Vulpix",
+      "family": "Pokemon",
+      "source_size": [
+        28,
+        23
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/vulpix/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            200,
+            330,
+            200
+          ],
+          "file": "vulpix_orange_idle.p3a",
+          "width": 28,
+          "height": 23,
+          "frames": 4
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/vulpix/Walk-Anim.png",
+          "duration_ms": [
+            100,
+            70,
+            70,
+            70,
+            100
+          ],
+          "file": "vulpix_orange_walk.p3a",
+          "width": 28,
+          "height": 23,
+          "frames": 5
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/vulpix/Walk-Anim.png",
+          "duration_ms": [
+            60,
+            50,
+            50,
+            50,
+            60
+          ],
+          "file": "vulpix_orange_walk_fast.p3a",
+          "width": 28,
+          "height": 23,
+          "frames": 5
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/vulpix/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "vulpix_orange_lie.p3a",
+          "width": 28,
+          "height": 23,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/vulpix/Pose-Anim.png",
+          "duration_ms": [
+            130,
+            20,
+            50,
+            30,
+            130
+          ],
+          "file": "vulpix_orange_swipe.p3a",
+          "width": 28,
+          "height": 23,
+          "frames": 5
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/vulpix/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "vulpix_orange_stand.p3a",
+          "width": 28,
+          "height": 23,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "riolu",
+      "color": "blue",
+      "label": "Riolu",
+      "family": "Pokemon",
+      "source_size": [
+        26,
+        24
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/riolu/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            270,
+            200,
+            270
+          ],
+          "file": "riolu_blue_idle.p3a",
+          "width": 26,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/riolu/Walk-Anim.png",
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "riolu_blue_walk.p3a",
+          "width": 26,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/riolu/Walk-Anim.png",
+          "duration_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "file": "riolu_blue_walk_fast.p3a",
+          "width": 26,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/riolu/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "riolu_blue_lie.p3a",
+          "width": 26,
+          "height": 24,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/riolu/Pose-Anim.png",
+          "duration_ms": [
+            130,
+            20,
+            50,
+            30,
+            130
+          ],
+          "file": "riolu_blue_swipe.p3a",
+          "width": 26,
+          "height": 24,
+          "frames": 5
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/riolu/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "riolu_blue_stand.p3a",
+          "width": 26,
+          "height": 24,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "lucario",
+      "color": "blue",
+      "label": "Lucario",
+      "family": "Pokemon",
+      "source_size": [
+        34,
+        36
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/lucario/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            30,
+            30,
+            70,
+            30,
+            30
+          ],
+          "file": "lucario_blue_idle.p3a",
+          "width": 30,
+          "height": 32,
+          "frames": 6
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/lucario/Walk-Anim.png",
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "lucario_blue_walk.p3a",
+          "width": 30,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/lucario/Walk-Anim.png",
+          "duration_ms": [
+            60,
+            60,
+            60,
+            60
+          ],
+          "file": "lucario_blue_walk_fast.p3a",
+          "width": 30,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/lucario/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "lucario_blue_lie.p3a",
+          "width": 30,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/lucario/Pose-Anim.png",
+          "duration_ms": [
+            200,
+            30,
+            130
+          ],
+          "file": "lucario_blue_swipe.p3a",
+          "width": 30,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/lucario/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "lucario_blue_stand.p3a",
+          "width": 30,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "umbreon",
+      "color": "black",
+      "label": "Umbreon",
+      "family": "Pokemon",
+      "source_size": [
+        39,
+        34
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/umbreon/Idle-Anim.png",
+          "duration_ms": [
+            1000,
+            170,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            170
+          ],
+          "file": "umbreon_black_idle.p3a",
+          "width": 32,
+          "height": 28,
+          "frames": 14
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/umbreon/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            130,
+            130,
+            130
+          ],
+          "file": "umbreon_black_walk.p3a",
+          "width": 32,
+          "height": 28,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/umbreon/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "file": "umbreon_black_walk_fast.p3a",
+          "width": 32,
+          "height": 28,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/umbreon/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "umbreon_black_lie.p3a",
+          "width": 32,
+          "height": 28,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/umbreon/Pose-Anim.png",
+          "duration_ms": [
+            130,
+            20,
+            50,
+            30,
+            130
+          ],
+          "file": "umbreon_black_swipe.p3a",
+          "width": 32,
+          "height": 28,
+          "frames": 5
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/umbreon/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "umbreon_black_stand.p3a",
+          "width": 32,
+          "height": 28,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "espeon",
+      "color": "purple",
+      "label": "Espeon",
+      "family": "Pokemon",
+      "source_size": [
+        40,
+        28
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/espeon/Idle-Anim.png",
+          "duration_ms": [
+            130,
+            130,
+            130,
+            130
+          ],
+          "file": "espeon_purple_idle.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 4
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/espeon/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            200,
+            130,
+            200
+          ],
+          "file": "espeon_purple_walk.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/espeon/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            130,
+            80,
+            130
+          ],
+          "file": "espeon_purple_walk_fast.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/espeon/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "espeon_purple_lie.p3a",
+          "width": 32,
+          "height": 22,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "mimikyu",
+      "color": "yellow",
+      "label": "Mimikyu",
+      "family": "Pokemon",
+      "source_size": [
+        33,
+        26
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/mimikyu/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            100,
+            100,
+            100
+          ],
+          "file": "mimikyu_yellow_idle.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 4
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/mimikyu/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            170,
+            130,
+            170
+          ],
+          "file": "mimikyu_yellow_walk.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/mimikyu/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            110,
+            80,
+            110
+          ],
+          "file": "mimikyu_yellow_walk_fast.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/mimikyu/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "mimikyu_yellow_lie.p3a",
+          "width": 32,
+          "height": 25,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "psyduck",
+      "color": "yellow",
+      "label": "Psyduck",
+      "family": "Pokemon",
+      "source_size": [
+        35,
+        28
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/psyduck/Idle-Anim.png",
+          "duration_ms": [
+            270,
+            330,
+            270,
+            330
+          ],
+          "file": "psyduck_yellow_idle.p3a",
+          "width": 32,
+          "height": 26,
+          "frames": 4
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/psyduck/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            200,
+            130,
+            200
+          ],
+          "file": "psyduck_yellow_walk.p3a",
+          "width": 32,
+          "height": 26,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/psyduck/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            130,
+            80,
+            130
+          ],
+          "file": "psyduck_yellow_walk_fast.p3a",
+          "width": 32,
+          "height": 26,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/psyduck/Sleep-Anim.png",
+          "duration_ms": [
+            580,
+            580
+          ],
+          "file": "psyduck_yellow_lie.p3a",
+          "width": 32,
+          "height": 26,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/psyduck/Pose-Anim.png",
+          "duration_ms": [
+            200,
+            30,
+            130
+          ],
+          "file": "psyduck_yellow_swipe.p3a",
+          "width": 32,
+          "height": 26,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "rowlet",
+      "color": "brown",
+      "label": "Rowlet",
+      "family": "Pokemon",
+      "source_size": [
+        29,
+        24
+      ],
+      "movement_orientation": "right",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "pmd/rowlet/Idle-Anim.png",
+          "duration_ms": [
+            670,
+            30,
+            70,
+            70,
+            70,
+            30
+          ],
+          "file": "rowlet_brown_idle.p3a",
+          "width": 29,
+          "height": 24,
+          "frames": 6
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "pmd/rowlet/Walk-Anim.png",
+          "duration_ms": [
+            130,
+            170,
+            130,
+            170
+          ],
+          "file": "rowlet_brown_walk.p3a",
+          "width": 29,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "pmd/rowlet/Walk-Anim.png",
+          "duration_ms": [
+            80,
+            110,
+            80,
+            110
+          ],
+          "file": "rowlet_brown_walk_fast.p3a",
+          "width": 29,
+          "height": 24,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "pmd/rowlet/Sleep-Anim.png",
+          "duration_ms": [
+            500,
+            580
+          ],
+          "file": "rowlet_brown_lie.p3a",
+          "width": 29,
+          "height": 24,
+          "frames": 2
+        },
+        {
+          "name": "swipe",
+          "label": "Pose",
+          "source": "pmd/rowlet/Pose-Anim.png",
+          "duration_ms": [
+            130,
+            20,
+            50,
+            30,
+            130
+          ],
+          "file": "rowlet_brown_swipe.p3a",
+          "width": 29,
+          "height": 24,
+          "frames": 5
+        },
+        {
+          "name": "stand",
+          "label": "Nod",
+          "source": "pmd/rowlet/Nod-Anim.png",
+          "duration_ms": [
+            100,
+            130,
+            100
+          ],
+          "file": "rowlet_brown_stand.p3a",
+          "width": 29,
+          "height": 24,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "kirby",
+      "color": "pink",
+      "label": "Kirby",
+      "family": "Kirby",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/Kirby.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "kirby_pink_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/Kirby.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "kirby_pink_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/Kirby.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "kirby_pink_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "waddle-dee",
+      "color": "orange",
+      "label": "Waddle Dee",
+      "family": "Kirby",
+      "movement_orientation": "right",
+      "source_format": "unity-sprite-sheet",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "kirby/enemies.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "waddle-dee_orange_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "kirby/enemies.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "waddle-dee_orange_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "kirby/enemies.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "waddle-dee_orange_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "sonic",
+      "color": "blue",
+      "label": "Sonic",
+      "family": "Sonic",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 5,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/Sonic.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "sonic_blue_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/Sonic.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "sonic_blue_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/Sonic.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "sonic_blue_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "tails",
+      "color": "orange",
+      "label": "Tails",
+      "family": "Sonic",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 4,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/link901_Tails.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "tails_orange_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/link901_Tails.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "tails_orange_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/link901_Tails.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "tails_orange_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "knuckles",
+      "color": "red",
+      "label": "Knuckles",
+      "family": "Sonic",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/link901_Knuckles.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "knuckles_red_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/link901_Knuckles.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "knuckles_red_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/link901_Knuckles.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "knuckles_red_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "yoshi",
+      "color": "green",
+      "label": "Yoshi",
+      "family": "Mario",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/FTG_Yoshi.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "yoshi_green_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/FTG_Yoshi.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "yoshi_green_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/FTG_Yoshi.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "yoshi_green_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "mario",
+      "color": "red",
+      "label": "Mario",
+      "family": "Mario",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/sgraff_Mario.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "mario_red_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/sgraff_Mario.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "mario_red_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/sgraff_Mario.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "mario_red_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "luigi",
+      "color": "green",
+      "label": "Luigi",
+      "family": "Mario",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/sgraff_Luigi.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "luigi_green_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/sgraff_Luigi.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "luigi_green_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/sgraff_Luigi.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "luigi_green_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "color": "green",
+      "label": "Link",
+      "family": "Zelda",
+      "movement_orientation": "right",
+      "source_format": "super-mario-war-skin",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "smw/Link.png",
+          "duration_ms": [
+            140
+          ],
+          "file": "link_green_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "smw/Link.png",
+          "duration_ms": [
+            140,
+            140
+          ],
+          "file": "link_green_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "smw/Link.png",
+          "duration_ms": [
+            90,
+            90
+          ],
+          "file": "link_green_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 2
+        }
+      ]
+    },
+    {
+      "type": "agumon",
+      "color": "orange",
+      "label": "Agumon",
+      "family": "Digimon",
+      "movement_orientation": "right",
+      "source_format": "digimon-baked-frames",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": [
+            "digimon/baked/agumon/idle/f_000.png",
+            "digimon/baked/agumon/idle/f_001.png",
+            "digimon/baked/agumon/idle/f_002.png",
+            "digimon/baked/agumon/idle/f_003.png",
+            "digimon/baked/agumon/idle/f_004.png",
+            "digimon/baked/agumon/idle/f_005.png",
+            "digimon/baked/agumon/idle/f_006.png",
+            "digimon/baked/agumon/idle/f_007.png",
+            "digimon/baked/agumon/idle/f_008.png",
+            "digimon/baked/agumon/idle/f_009.png",
+            "digimon/baked/agumon/idle/f_010.png",
+            "digimon/baked/agumon/idle/f_011.png",
+            "digimon/baked/agumon/idle/f_012.png"
+          ],
+          "duration_ms": [
+            60,
+            60,
+            70,
+            60,
+            60,
+            70,
+            60,
+            60,
+            60,
+            60,
+            70,
+            60,
+            60
+          ],
+          "file": "agumon_orange_idle.p3a",
+          "width": 32,
+          "height": 27,
+          "frames": 13
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": [
+            "digimon/baked/agumon/walking/f_000.png",
+            "digimon/baked/agumon/walking/f_001.png",
+            "digimon/baked/agumon/walking/f_002.png",
+            "digimon/baked/agumon/walking/f_003.png",
+            "digimon/baked/agumon/walking/f_004.png",
+            "digimon/baked/agumon/walking/f_005.png",
+            "digimon/baked/agumon/walking/f_006.png",
+            "digimon/baked/agumon/walking/f_007.png",
+            "digimon/baked/agumon/walking/f_008.png",
+            "digimon/baked/agumon/walking/f_009.png",
+            "digimon/baked/agumon/walking/f_010.png",
+            "digimon/baked/agumon/walking/f_011.png",
+            "digimon/baked/agumon/walking/f_012.png"
+          ],
+          "duration_ms": [
+            60,
+            60,
+            70,
+            60,
+            60,
+            70,
+            60,
+            60,
+            60,
+            60,
+            70,
+            60,
+            60
+          ],
+          "file": "agumon_orange_walk.p3a",
+          "width": 32,
+          "height": 27,
+          "frames": 13
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": [
+            "digimon/baked/agumon/walking/f_000.png",
+            "digimon/baked/agumon/walking/f_001.png",
+            "digimon/baked/agumon/walking/f_002.png",
+            "digimon/baked/agumon/walking/f_003.png",
+            "digimon/baked/agumon/walking/f_004.png",
+            "digimon/baked/agumon/walking/f_005.png",
+            "digimon/baked/agumon/walking/f_006.png",
+            "digimon/baked/agumon/walking/f_007.png",
+            "digimon/baked/agumon/walking/f_008.png",
+            "digimon/baked/agumon/walking/f_009.png",
+            "digimon/baked/agumon/walking/f_010.png",
+            "digimon/baked/agumon/walking/f_011.png",
+            "digimon/baked/agumon/walking/f_012.png"
+          ],
+          "duration_ms": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            50,
+            40,
+            40,
+            40,
+            40
+          ],
+          "file": "agumon_orange_walk_fast.p3a",
+          "width": 32,
+          "height": 27,
+          "frames": 13
+        }
+      ]
+    },
+    {
+      "type": "gabumon",
+      "color": "blue",
+      "label": "Gabumon",
+      "family": "Digimon",
+      "movement_orientation": "right",
+      "source_format": "digimon-baked-frames",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": [
+            "digimon/baked/gabumon/idle/f_000.png",
+            "digimon/baked/gabumon/idle/f_001.png",
+            "digimon/baked/gabumon/idle/f_002.png",
+            "digimon/baked/gabumon/idle/f_003.png",
+            "digimon/baked/gabumon/idle/f_004.png",
+            "digimon/baked/gabumon/idle/f_005.png",
+            "digimon/baked/gabumon/idle/f_006.png",
+            "digimon/baked/gabumon/idle/f_007.png",
+            "digimon/baked/gabumon/idle/f_008.png",
+            "digimon/baked/gabumon/idle/f_009.png",
+            "digimon/baked/gabumon/idle/f_010.png",
+            "digimon/baked/gabumon/idle/f_011.png",
+            "digimon/baked/gabumon/idle/f_012.png"
+          ],
+          "duration_ms": [
+            60,
+            60,
+            70,
+            60,
+            60,
+            70,
+            60,
+            60,
+            60,
+            60,
+            70,
+            60,
+            60
+          ],
+          "file": "gabumon_blue_idle.p3a",
+          "width": 32,
+          "height": 30,
+          "frames": 13
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": [
+            "digimon/baked/gabumon/walking/f_000.png",
+            "digimon/baked/gabumon/walking/f_001.png",
+            "digimon/baked/gabumon/walking/f_002.png",
+            "digimon/baked/gabumon/walking/f_003.png",
+            "digimon/baked/gabumon/walking/f_004.png",
+            "digimon/baked/gabumon/walking/f_005.png",
+            "digimon/baked/gabumon/walking/f_006.png",
+            "digimon/baked/gabumon/walking/f_007.png",
+            "digimon/baked/gabumon/walking/f_008.png",
+            "digimon/baked/gabumon/walking/f_009.png",
+            "digimon/baked/gabumon/walking/f_010.png",
+            "digimon/baked/gabumon/walking/f_011.png",
+            "digimon/baked/gabumon/walking/f_012.png"
+          ],
+          "duration_ms": [
+            60,
+            60,
+            70,
+            60,
+            60,
+            70,
+            60,
+            60,
+            60,
+            60,
+            70,
+            60,
+            60
+          ],
+          "file": "gabumon_blue_walk.p3a",
+          "width": 32,
+          "height": 30,
+          "frames": 13
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": [
+            "digimon/baked/gabumon/walking/f_000.png",
+            "digimon/baked/gabumon/walking/f_001.png",
+            "digimon/baked/gabumon/walking/f_002.png",
+            "digimon/baked/gabumon/walking/f_003.png",
+            "digimon/baked/gabumon/walking/f_004.png",
+            "digimon/baked/gabumon/walking/f_005.png",
+            "digimon/baked/gabumon/walking/f_006.png",
+            "digimon/baked/gabumon/walking/f_007.png",
+            "digimon/baked/gabumon/walking/f_008.png",
+            "digimon/baked/gabumon/walking/f_009.png",
+            "digimon/baked/gabumon/walking/f_010.png",
+            "digimon/baked/gabumon/walking/f_011.png",
+            "digimon/baked/gabumon/walking/f_012.png"
+          ],
+          "duration_ms": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            40,
+            50,
+            40,
+            40,
+            40,
+            40
+          ],
+          "file": "gabumon_blue_walk_fast.p3a",
+          "width": 32,
+          "height": 30,
+          "frames": 13
+        }
+      ]
+    },
+    {
+      "type": "miku",
+      "color": "retro",
+      "label": "Hatsune Miku",
+      "family": "Hatsune Miku",
+      "movement_orientation": "right",
+      "source_format": "miku-retro-sheet",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "miku-retro/idle_right.png",
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "miku_retro_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 10
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "miku-retro/run_right.png",
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "miku_retro_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 8
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "miku-retro/run_right.png",
+          "duration_ms": [
+            60,
+            70,
+            70,
+            60,
+            60,
+            70,
+            70,
+            60
+          ],
+          "file": "miku_retro_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "type": "miku",
+      "color": "shimeji",
+      "label": "Hatsune Miku",
+      "family": "Hatsune Miku",
+      "movement_orientation": "right",
+      "source_format": "miku-shimeji",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 3,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": [
+            "miku-shimeji/shime1.png"
+          ],
+          "duration_ms": [
+            900
+          ],
+          "file": "miku_shimeji_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": [
+            "miku-shimeji/shime1.png",
+            "miku-shimeji/shime2.png",
+            "miku-shimeji/shime1.png",
+            "miku-shimeji/shime3.png"
+          ],
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "miku_shimeji_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": [
+            "miku-shimeji/shime50.png",
+            "miku-shimeji/shime51.png",
+            "miku-shimeji/shime49.png",
+            "miku-shimeji/shime51.png"
+          ],
+          "duration_ms": [
+            70,
+            80,
+            80,
+            90
+          ],
+          "file": "miku_shimeji_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        }
+      ]
     }
-  ]
+  ],
+  "additional_sources": "assets/characters/sources.json"
 }

@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Expanded the development catalogue to 54 species, 127 variants and 865 animation choices, preserving all previous variant indices and saved selection keys.
+- Added fourteen Pokemon, four Golden Sun Djinn elements, Kirby, Waddle Dee, Sonic, Tails, Knuckles, Yoshi, Mario, Luigi, Link, Agumon and Gabumon.
+- Added three Hatsune Miku styles: Miku'n POP, Retro and Shimeji, with directional movement and their source sequences.
+- Use directional overworld poses for Djinns, with quiet idle and adapted walking/running cycles; retain saved action IDs and support tilt-driven movement.
+- Corrected Pokemon sprite orientation so walking and running face their movement in both app previews and HOME.
+- Group the visible catalogue by original pets, Pokemon, Digimon and remaining themes; a display-to-variant mapping preserves saved indices and supports non-adjacent style entries.
+- Show category labels on catalogue cards and generate thumbnail atlas dimensions for the renderer.
+- Added pinned source downloads, character-specific animation labels, palette restoration, source credits and adaptation profiles for the existing HOME engine.
+- Validate side-facing artwork for moving additions, mixed selections, both screens, tilt, config roundtrips and ARM rendering on USA/EUR/JPN.
+- Redesigned the CIA's HOME banner with a pastel pixel-art garden, catalogue cat/fox/dog sprites, and a larger Pet3DS title.
+- Made the banner an editable `assets/cia/banner.png` asset, with a reproducible authoring script and enlarged preview.
+- Added a matching fox portrait icon shared by CIA, 3DSX, app thumbnails and future UniStore builds.
+- Show the app version in the top-screen header, error screen and launcher descriptions; use `include/app_version.h` as the shared version source.
+- Mark local development builds with `-dev` and reject CIA packaging when its requested version or executable differs from the shared version.
+
 ## v1.0.4 — December 5, 2026
 
 - Check existing SD directories before attempting mkdir, accepting confirmed directories when the 3DS filesystem returns a native error value.

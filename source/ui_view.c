@@ -1,6 +1,7 @@
 #include "ui_view.h"
 #include "ui_catalogue.h"
 #include "catalogue.h"
+#include "app_version.h"
 
 #include <stdio.h>
 
@@ -116,7 +117,7 @@ static void button(const UiState *ui, const UiCanvas *c, UiHit hit) {
 static void card(const UiState *ui, const UiCanvas *c, UiHit hit) {
     unsigned variant;
     if (ui->tab == UI_PETS) variant = ui->pets[hit.index].variant;
-    else variant = UI_SPECIES[hit.index].first;
+    else variant = UI_VARIANTS[UI_SPECIES[hit.index].first];
     bool active = hit.index == uiFocus(ui);
     bool down = pressed(ui, hit);
     c->rect(c->context, (UiRect){hit.rect.x, hit.rect.y + 2, hit.rect.width, hit.rect.height}, 9, BORDER);
@@ -134,7 +135,11 @@ static void card(const UiState *ui, const UiCanvas *c, UiHit hit) {
     } else {
         unsigned colors = UI_SPECIES[hit.index].count;
         snprintf(label, sizeof(label), colors > 1 ? "%u colors" : "%u color", colors);
-        text(c, (UiRect){hit.rect.x + 52, hit.rect.y + 28, 86, 16}, 0.39f, MUTED, label, UI_TEXT_LEFT);
+        text(c, (UiRect){hit.rect.x + 52, hit.rect.y + 24, 86, 13}, 0.34f, MUTED, uiSpeciesGroup(variant), UI_TEXT_LEFT);
+        if (colors > 1) {
+            snprintf(label, sizeof(label), "%u styles", colors);
+            text(c, (UiRect){hit.rect.x + 52, hit.rect.y + 38, 86, 12}, 0.32f, DEEP_ACCENT, label, UI_TEXT_LEFT);
+        }
     }
 }
 
@@ -164,8 +169,10 @@ static void preview(const UiState *ui, const UiCanvas *c) {
     c->screen(c->context, 0);
     c->rect(c->context, (UiRect){0, 0, 400, 240}, 0, DARK);
     c->thumbnail(c->context, UI_ICON_INDEX, (UiRect){12, 4, 24, 24});
-    text(c, (UiRect){44, 5, 130, 24}, 0.63f, RGB(231, 248, 242), "Pet3DS", UI_TEXT_LEFT);
-    text(c, (UiRect){200, 8, 186, 17}, 0.43f, RGB(145, 190, 188), screen ? "Top screen" : "Bottom screen", UI_TEXT_CENTER);
+    text(c, (UiRect){44, 5, 110, 24}, 0.63f, RGB(231, 248, 242), "Pet3DS", UI_TEXT_LEFT);
+    c->rect(c->context, (UiRect){158, 8, 94, 17}, 5, RGB(27, 63, 71));
+    text(c, (UiRect){160, 8, 90, 17}, 0.34f, RGB(169, 220, 201), "v" PET3DS_VERSION, UI_TEXT_CENTER);
+    text(c, (UiRect){262, 8, 126, 17}, 0.38f, RGB(145, 190, 188), screen ? "Top screen" : "Bottom screen", UI_TEXT_CENTER);
     c->rect(c->context, (UiRect){origin, 32, (int)(width * scale), 192}, 9, RGB(25, 50, 65));
     c->rect(c->context, (UiRect){origin, 223, (int)(width * scale), 1}, 0, RGB(77, 122, 120));
     if (draft && ui->draft.animation.frameCount) {

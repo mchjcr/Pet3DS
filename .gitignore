@@ -2,6 +2,7 @@
 assets/local-media/
 assets/local-import.json
 assets/home-original/
+assets/characters/source/
 build/
 romfs/
 *.3dsx

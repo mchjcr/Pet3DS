@@ -33,3 +33,30 @@ Regional IDs and customization references were checked against
 [AromaKitsune's battery links](https://aromakitsune.github.io/3DS-Custom-Home-Menu-UI),
 and [Axities' guide](https://axities.github.io/). Original HOME resources are
 fetched through the public CDN documented in [3DNUS](https://github.com/wyatt8740/3DNUS).
+
+The local additional-character catalogue uses Pokemon sprites from pinned
+[PMDCollab/SpriteCollab](https://github.com/PMDCollab/SpriteCollab), credited to
+CHUNSOFT, Emboarger for the selected Gengar additions and Emmuffin for Lucario's
+Pose/Nod, plus community contributions credited to baronessfaron, JFain, G〜
+and Reimu_needs_$$$ in the original character records, and Golden Sun Djinn
+artwork from the sheet mirrored by [TheAXPerience's GoldenSunDjinnGuide](https://github.com/TheAXPerience/GoldenSunDjinnGuide)
+and earlier [Golden Sun Universe](https://goldensunwiki.net/) sources, credited to
+Camelot/Nintendo. Their original rights remain separate from Pet3DS code.
+Hatsune Miku uses Miku'n POP artwork credited to BYP Studio and Chaim Videogames,
+via Charles Flowers's MikuPet; the character belongs to Crypton Future Media.
+MikuPet's code/metadata license does not relicense the third-party artwork.
+Additional Retro and Shimeji Miku styles come from magonxesp/Miku and
+AlexanderGracetantiono/Shimeji-Miku-V2. These are distribution sources;
+separate artwork authorship/license statements were not identified there.
+Original character/artwork rights remain separate from Pet3DS code.
+Kirby, Sonic, Mario and Zelda additions use skins mirrored by Super Mario War
+data, with filename credits to link901, FTG and sgraff where identified; Waddle
+Dee uses cstack/kirby-clone's named walking sequence. Original character/game
+art remains credited to HAL Laboratory/Nintendo and SEGA/Sonic Team.
+Agumon/Gabumon use dannyphang/digimon-up-sprites, whose source credits the
+artwork to Bandai Namco. Original Digimon rights are retained. These source
+projects' code licenses do not relicense their game-derived artwork.
+See [additional character notices](assets/characters/CREDITS.md) for source
+terms, attribution and adaptations. Full selected SpriteCollab credit records
+are included in generated `PET-CREDITS.txt`; original source files are excluded
+from Git and verified by the pinned hashes in `assets/characters/sources.json`.

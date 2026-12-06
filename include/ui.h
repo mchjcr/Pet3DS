@@ -6,8 +6,9 @@
 typedef struct {
     const char *key;
     const char *label;
-    unsigned first;
+    unsigned first;  /* Offset into UI_VARIANTS, independent of stored variant indices. */
     unsigned count;
+    const char *group;
 } UiSpecies;
 
 typedef enum { UI_PETS, UI_CATALOGUE } UiTab;
@@ -58,6 +59,7 @@ void uiFree(UiState *ui);
 void uiStatus(UiState *ui, const char *message);
 void uiMessage(UiState *ui, const char *title, const char *message);
 const char *uiSpeciesLabel(unsigned variant);
+const char *uiSpeciesGroup(unsigned variant);
 void uiColorLabel(unsigned variant, char *text, unsigned size);
 const char *uiAnimationLabel(const Pet *pet);
 unsigned uiItemCount(const UiState *ui);

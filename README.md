@@ -19,6 +19,14 @@ use automatic behavior or a fixed animation. Cats, squirrels, and Totoro can
 climb the left edge. Moving pets can respond to console tilt, and pets with a
 swipe animation occasionally perform it during their natural sequence.
 
+The local development catalogue also includes four Golden Sun Djinn elements
+with directional walking, fourteen Pokemon, Hatsune Miku and characters from
+Kirby, Sonic, Mario, Zelda and Digimon. Miku has three selectable styles, and
+the catalogue groups original pets, Pokemon, Digimon and the remaining themes.
+See
+[additional characters](docs/characters.md) for animations, source credits and
+development status. These additions are not yet in the published v1.0.4 release.
+
 ## Compatibility and requirements
 
 - USA, EUR or JPN Nintendo 3DS with Luma3DS; target models are listed below.
@@ -109,6 +117,9 @@ In **Catalog**, choose a species, configure its color, screen, behavior, and
 size, then tap **Add**. In **My pets**, tap a card to edit it. **Done** confirms
 changes; **Cancel** or B returns without keeping editor changes. **Delete**
 removes the selected pet. Arrows and horizontal swipes change pages.
+
+The app version is shown beside **Pet3DS** in the top-screen header and in
+the launcher description. Local development builds include a `-dev` suffix.
 
 Open **HOME** for **Battery percentage**, **Pets in HOME**, and **Region**.
 Battery percentage replaces the date in the top-screen HUD, using
@@ -246,7 +257,7 @@ To also generate `Pet3DS.cia`, install the CIA tools and build:
 
 ```sh
 .venv/bin/python tools/setup_cia_tools.py
-make cia CIA_VERSION=1.0.4
+make cia
 .venv/bin/python tools/check_cia.py
 ```
 

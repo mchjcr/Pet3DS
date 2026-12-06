@@ -1,0 +1,1888 @@
+{
+  "pmd_repository": "https://github.com/PMDCollab/SpriteCollab",
+  "pmd_commit": "0d043511a4595bfe97ff708da65ebec34eb1eccc",
+  "pokemon": [
+    {
+      "species": "pikachu",
+      "label": "Pikachu",
+      "dex": "0025",
+      "color": "yellow",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "eevee",
+      "label": "Eevee",
+      "dex": "0133",
+      "color": "brown",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "gengar",
+      "label": "Gengar",
+      "dex": "0094",
+      "color": "purple",
+      "speed": 2,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "bulbasaur",
+      "label": "Bulbasaur",
+      "dex": "0001",
+      "color": "green",
+      "speed": 2,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "squirtle",
+      "label": "Squirtle",
+      "dex": "0007",
+      "color": "blue",
+      "speed": 2,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "charmander",
+      "label": "Charmander",
+      "dex": "0004",
+      "color": "orange",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "vulpix",
+      "label": "Vulpix",
+      "dex": "0037",
+      "color": "orange",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "riolu",
+      "label": "Riolu",
+      "dex": "0447",
+      "color": "blue",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "lucario",
+      "label": "Lucario",
+      "dex": "0448",
+      "color": "blue",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "umbreon",
+      "label": "Umbreon",
+      "dex": "0197",
+      "color": "black",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    },
+    {
+      "species": "espeon",
+      "label": "Espeon",
+      "dex": "0196",
+      "color": "purple",
+      "speed": 3,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep"
+      }
+    },
+    {
+      "species": "mimikyu",
+      "label": "Mimikyu",
+      "dex": "0778",
+      "color": "yellow",
+      "speed": 2,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep"
+      }
+    },
+    {
+      "species": "psyduck",
+      "label": "Psyduck",
+      "dex": "0054",
+      "color": "yellow",
+      "speed": 2,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose"
+      }
+    },
+    {
+      "species": "rowlet",
+      "label": "Rowlet",
+      "dex": "0722",
+      "color": "brown",
+      "speed": 2,
+      "animations": {
+        "Idle": "Idle",
+        "Walk": "Walk",
+        "Sleep": "Sleep",
+        "Pose": "Pose",
+        "Nod": "Nod"
+      }
+    }
+  ],
+  "djinns": [
+    {
+      "color": "venus",
+      "name": "Flint",
+      "page": "https://goldensunwiki.net/wiki/Flint",
+      "file": "djinn/venus.gif",
+      "overworld": {
+        "file": "djinn/overworld-sheet.png",
+        "rows": [
+          [
+            519,
+            542
+          ],
+          [
+            570,
+            593
+          ],
+          [
+            620,
+            645
+          ]
+        ],
+        "indices": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25
+        ],
+        "column_origin": 367,
+        "column_step": 36,
+        "cell_width": 32,
+        "duration_ms": 140
+      }
+    },
+    {
+      "color": "mars",
+      "name": "Forge",
+      "page": "https://goldensunwiki.net/wiki/Forge",
+      "file": "djinn/mars.gif",
+      "overworld": {
+        "file": "djinn/overworld-sheet.png",
+        "rows": [
+          [
+            169,
+            193
+          ],
+          [
+            221,
+            246
+          ],
+          [
+            277,
+            298
+          ]
+        ],
+        "indices": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28
+        ],
+        "column_origin": 367,
+        "column_step": 36,
+        "cell_width": 32,
+        "duration_ms": 140
+      }
+    },
+    {
+      "color": "jupiter",
+      "name": "Gust",
+      "page": "https://goldensunwiki.net/wiki/Gust",
+      "file": "djinn/jupiter.gif",
+      "overworld": {
+        "file": "djinn/overworld-sheet.png",
+        "rows": [
+          [
+            339,
+            371
+          ],
+          [
+            405,
+            423
+          ],
+          [
+            446,
+            474
+          ]
+        ],
+        "indices": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28
+        ],
+        "column_origin": 367,
+        "column_step": 36,
+        "cell_width": 32,
+        "duration_ms": 140
+      }
+    },
+    {
+      "color": "mercury",
+      "name": "Fizz",
+      "page": "https://goldensunwiki.net/wiki/Fizz",
+      "file": "djinn/mercury.gif",
+      "overworld": {
+        "file": "djinn/overworld-sheet.png",
+        "rows": [
+          [
+            15,
+            35
+          ],
+          [
+            65,
+            88
+          ],
+          [
+            116,
+            139
+          ]
+        ],
+        "indices": [
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25
+        ],
+        "column_origin": 367,
+        "column_step": 36,
+        "cell_width": 32,
+        "duration_ms": 140
+      }
+    }
+  ],
+  "files": {
+    "pmd/pikachu/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/AnimData.xml",
+      "sha256": "0666eaa460b7e702dc6c6ecf4cf5095ca652052d4bd92ae4e859da2cd42b2418"
+    },
+    "pmd/eevee/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/AnimData.xml",
+      "sha256": "f33b22fb64b51cd4f5868df7433ceb4fbb0c58606364ba3faa7f326960452b28"
+    },
+    "pmd/gengar/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/AnimData.xml",
+      "sha256": "cffb806df2432f57a596eb2d945e7eac7ca4b66dd7e51c7bd06cfdd6de221df0"
+    },
+    "pmd/bulbasaur/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/AnimData.xml",
+      "sha256": "c7722f5da724f40f35fccabb1135fbd1b70e770b2a38db3d9fbe7643af626162"
+    },
+    "pmd/squirtle/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/AnimData.xml",
+      "sha256": "cd5137917a3d4fcf7131ad9b395edae4c0cc69a926c1ecfcd0e3b3cbb173bfc7"
+    },
+    "pmd/pikachu/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Idle-Anim.png",
+      "sha256": "f1021ac60879698076fdb80705f893d0646d2b9ddf2bdb8c81803fbb7e87ad86"
+    },
+    "pmd/pikachu/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Idle-Offsets.png",
+      "sha256": "c2369b0b4f0e2b1882f58cc4ef65345780890228bfd7631be8156267d8474c53"
+    },
+    "pmd/pikachu/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Nod-Anim.png",
+      "sha256": "2d16f665db641de7d3f9d71de9f00b8a2d16560659fecff25e71d88a1e4ca043"
+    },
+    "pmd/pikachu/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Nod-Offsets.png",
+      "sha256": "8da6af5b5eae9695c4ad7b3307c5ef64258d00d5d1a9398adefb3ba81599cb18"
+    },
+    "pmd/pikachu/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Pose-Anim.png",
+      "sha256": "efe90889a2c41b01acd4e3e302fd1d3e2ca4f244bf880accba116b65f25399d1"
+    },
+    "pmd/pikachu/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Pose-Offsets.png",
+      "sha256": "8c0d628f88be4757ce6da446832d74dea0bb08abab5a62fb94702038c648e57e"
+    },
+    "pmd/pikachu/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Sleep-Anim.png",
+      "sha256": "433aabc3effe6e5e22f5ce241396e989acd09bc97be32f427c0c2c33b685588c"
+    },
+    "pmd/pikachu/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Sleep-Offsets.png",
+      "sha256": "721e14f9f6bca37a77ee74519170e649192aac38913d50372c82df11382ac20c"
+    },
+    "pmd/pikachu/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Walk-Anim.png",
+      "sha256": "5cfc2c775708c28c11f98e027e883261ab3ae4276e51621eec11c979598651f9"
+    },
+    "pmd/pikachu/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/Walk-Offsets.png",
+      "sha256": "386f0d396c736312a871bb04604bf63f8b70b0decee8c146cc363ba1f09df836"
+    },
+    "pmd/pikachu/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0025/credits.txt",
+      "sha256": "e5868696fdb34c89de896f1b6b0c4e7c874281ce8de8e1853186e44b337860e9"
+    },
+    "pmd/eevee/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Idle-Anim.png",
+      "sha256": "1dec7d7524844f35a8f7c8c0574d9741edad6cb319a980a5097a825a58bbe4de"
+    },
+    "pmd/eevee/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Idle-Offsets.png",
+      "sha256": "32893143fd1eae79830feb224ea42e2036e30d08418ef8160430186097a633be"
+    },
+    "pmd/eevee/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Nod-Anim.png",
+      "sha256": "e2dd79f3f39eb4c47741f0720ea3ecca2156d8752be97a806bef775879c7ff3b"
+    },
+    "pmd/eevee/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Nod-Offsets.png",
+      "sha256": "a73cec9dbb02d4110b08f2db1ca9ad8ee75683681dfea2567d25c4b88058dbaf"
+    },
+    "pmd/eevee/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Pose-Anim.png",
+      "sha256": "278919effefac3898dcff93e3cc55f8df4a650a65c69c7b32d64b178b572747a"
+    },
+    "pmd/eevee/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Pose-Offsets.png",
+      "sha256": "e982b0da45a96ab68113ea6db70fc7902ba796b3ed3181d4cee4cb963c68f6f4"
+    },
+    "pmd/eevee/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Sleep-Anim.png",
+      "sha256": "812c0b91103e414625e210dac8a6b272f74438c775899290633e46c74f4e72d2"
+    },
+    "pmd/eevee/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Sleep-Offsets.png",
+      "sha256": "7b30e3a93f08c55ccb6c97a206d15edb0f79617b002a6c9a6d566a39c12c7285"
+    },
+    "pmd/eevee/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Walk-Anim.png",
+      "sha256": "037329dca93572a20115e679f10a85d4981b7cb961b6c8f0fd9c78745ba98cc0"
+    },
+    "pmd/eevee/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/Walk-Offsets.png",
+      "sha256": "11ffc19f9f4965e57f44b684857660a12dd8a0a123861421450780e9ddcbe4b0"
+    },
+    "pmd/eevee/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0133/credits.txt",
+      "sha256": "b60cb07a46c6f701f6098300f2860e09e5619dd71eef529fd4643f22536942ca"
+    },
+    "pmd/gengar/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Idle-Anim.png",
+      "sha256": "b361da86327436f28508f8b0bb1c5cc59807cc75d1e586ab19f218f7db175169"
+    },
+    "pmd/gengar/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Idle-Offsets.png",
+      "sha256": "03ceb51d32034231a35ed508a9689a52932acb559663e4b9a1beff333b4dab2e"
+    },
+    "pmd/gengar/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Nod-Anim.png",
+      "sha256": "bbe899ad225734f50c9c2fc2609a45f6e98a82a1c27794fd9017a1c84c94c387"
+    },
+    "pmd/gengar/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Nod-Offsets.png",
+      "sha256": "373857dfe7eba14460e856e30644752e591a5dda35c8b61be6dde4a692785715"
+    },
+    "pmd/gengar/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Pose-Anim.png",
+      "sha256": "f1bc1618e008f499765cf039bd75e0fbc45b4f1c1958cbbd57688ce039cfa5f1"
+    },
+    "pmd/gengar/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Pose-Offsets.png",
+      "sha256": "fd9bf53900a4f500767aa7c47c5f7694fb504ac52f8539a0b58c481cef2e3000"
+    },
+    "pmd/gengar/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Sleep-Anim.png",
+      "sha256": "c74113d42eb4f8122bf535e2fa496e2a0a56cf1531f26e88b6a94e049a98cf19"
+    },
+    "pmd/gengar/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Sleep-Offsets.png",
+      "sha256": "99500c0f32d700e7afeb540c0ad794eaadacb8d3ec02842dff2521d3acd95a11"
+    },
+    "pmd/gengar/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Walk-Anim.png",
+      "sha256": "be39dae12dae3715a3328628c4c6bc542fc9805d483e877d420d8dac31279a0d"
+    },
+    "pmd/gengar/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/Walk-Offsets.png",
+      "sha256": "f01fef6e4eca535262b4bf470a312905deb30249b1dbb36b609edb50b49e2ad6"
+    },
+    "pmd/gengar/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0094/credits.txt",
+      "sha256": "b585d7d7c723801ec276f228f44610d390c42d04f873985d6ffe83303d89ef47"
+    },
+    "pmd/bulbasaur/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Idle-Anim.png",
+      "sha256": "bae238b6ae50dc97781a03b2210dc3ee1954c9f6207826e49091227bb9c783d1"
+    },
+    "pmd/bulbasaur/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Idle-Offsets.png",
+      "sha256": "70509c40eb59f9e37477716f941d45a286ca27389b1cfd6785a3632a071b8d3f"
+    },
+    "pmd/bulbasaur/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Nod-Anim.png",
+      "sha256": "7d989c061490315f7f7efaa271f9671eedbe2df4c53703938602d0865e3844e2"
+    },
+    "pmd/bulbasaur/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Nod-Offsets.png",
+      "sha256": "3f1ec14f6fe1bdc3fbecdec32ecab11c1b99fec72ebe6ccd3a19187a91c60ee8"
+    },
+    "pmd/bulbasaur/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Pose-Anim.png",
+      "sha256": "9f0712690a113d7af246c00de5681e8935589479b9176087d5c1eaba7af600a7"
+    },
+    "pmd/bulbasaur/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Pose-Offsets.png",
+      "sha256": "3a38662d4d7be7978ee20b4a682ae8c8db04159dc119ab2f0d6e58e9e2bc11e3"
+    },
+    "pmd/bulbasaur/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Sleep-Anim.png",
+      "sha256": "b057c26228f38e48ea39f0c305fd5fc24439ce8e9e1c93c39d133fb802a6ede1"
+    },
+    "pmd/bulbasaur/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Sleep-Offsets.png",
+      "sha256": "05706bc21005a68bb5272a647f86e49f53ab65e296623b312cc5bf2bd667d174"
+    },
+    "pmd/bulbasaur/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Walk-Anim.png",
+      "sha256": "84e8e7a58f68204a47f990becc7e8c324e486e5127557261e8ccbe55e9e979b2"
+    },
+    "pmd/bulbasaur/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/Walk-Offsets.png",
+      "sha256": "df5b701bac6401c90ec71798aee7bba4f4658494d73461355dbbddfb08520045"
+    },
+    "pmd/bulbasaur/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0001/credits.txt",
+      "sha256": "2f679733e9ac56ed51dd2cb1efd9376abc3b69f1993cc1d5f1fadec402faec47"
+    },
+    "pmd/squirtle/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Idle-Anim.png",
+      "sha256": "d796b3b94475e4e2a5089bf10f392559989d4104d29c2fe387cfe003bcba5447"
+    },
+    "pmd/squirtle/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Idle-Offsets.png",
+      "sha256": "cb097f6680f708a232e44131828e29075913a35fd1e35d5f8006386721f134ce"
+    },
+    "pmd/squirtle/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Nod-Anim.png",
+      "sha256": "057d418ef37856bf70125cd7b38e484c1ddef5201f06fd5a596348e4ac86a8f7"
+    },
+    "pmd/squirtle/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Nod-Offsets.png",
+      "sha256": "2e145e1231fb673f7a03002a96f648827d4469635ba8847de65af771b0c982dd"
+    },
+    "pmd/squirtle/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Pose-Anim.png",
+      "sha256": "20b929bc921677c8dc76109ce162bf609a84f08a9c44b4e880769e1500dfe5f1"
+    },
+    "pmd/squirtle/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Pose-Offsets.png",
+      "sha256": "447cc791602bfc8a3dbb9d5909ad05a76f9748a91c0c2a242189a3132c67ba16"
+    },
+    "pmd/squirtle/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Sleep-Anim.png",
+      "sha256": "09c4ed60b9d329207ecb4e1afc2631163742ee632de4a2f8ac551b3a98c6ac63"
+    },
+    "pmd/squirtle/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Sleep-Offsets.png",
+      "sha256": "69db74b5c7c8241684423b43ab24b538dcad5d8c70578b6972dda1402bf6b8a0"
+    },
+    "pmd/squirtle/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Walk-Anim.png",
+      "sha256": "0e71a8bf34299cf73e59eccebc0b9fc16dfb9bd9554d8009b2323c8e3c00504f"
+    },
+    "pmd/squirtle/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/Walk-Offsets.png",
+      "sha256": "fbe187e0e8a00d041c380ec57f9c0ebdb6a5ad6af00f91343d8291190bb18231"
+    },
+    "pmd/squirtle/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0007/credits.txt",
+      "sha256": "b21862e27005032445b4c380713439f4908e72fbd2c6f881c9585931b03af0fb"
+    },
+    "pmd/README.md": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/README.md",
+      "sha256": "a3da413054b0cf19427bf87a1ab1401f153fce9aaa9e27e865b91ef589d37b92"
+    },
+    "pmd/credit_names.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/credit_names.txt",
+      "sha256": "3fb38a81fb5db6bdde699598f9092e86c37c315889dff4adf74b2a97a56a0dc6"
+    },
+    "djinn/venus.gif": {
+      "url": "https://goldensunwiki.net/w/images/7/7f/Venus_djinn.gif",
+      "sha256": "2cd80c2e42e726c6abd3d374fc9f678093b4d65b5326597bcd15a93987330ca7"
+    },
+    "djinn/mars.gif": {
+      "url": "https://goldensunwiki.net/w/images/f/f5/Mars_djinn.gif",
+      "sha256": "37505a87c465d66329657cb202c90d0808a53d8242e587d8d3fb1f8bc8d63d5d"
+    },
+    "djinn/jupiter.gif": {
+      "url": "https://goldensunwiki.net/w/images/6/67/Jupiter_djinn.gif",
+      "sha256": "1b926871a95ee985b50bbc681b52dc9ba3323f0e3b3988b0b33be76de04b312e"
+    },
+    "djinn/mercury.gif": {
+      "url": "https://goldensunwiki.net/w/images/3/36/Mercury_djinn.gif",
+      "sha256": "dc20754b80c5b038f8529a4c8bb5466fd643d36cfe16c6b5b7d1aab8806ae61d"
+    },
+    "miku/idle.png": {
+      "url": "https://raw.githubusercontent.com/CharlesWiiFlowers/MikuPet/2976ad7085c38baf671fa4667046833b3872fa08/assets/characters/miku/idle.png",
+      "sha256": "3b0ec129ff4576f03101378272665ce520d1c5269c5fdba301e28c186e52471a"
+    },
+    "miku/idle.json": {
+      "url": "https://raw.githubusercontent.com/CharlesWiiFlowers/MikuPet/2976ad7085c38baf671fa4667046833b3872fa08/assets/characters/miku/idle.json",
+      "sha256": "2d61de2438df2d60386cf8b9c7efa49592d6eb0573e560be2e611a352cc62af2"
+    },
+    "miku/walk_right.png": {
+      "url": "https://raw.githubusercontent.com/CharlesWiiFlowers/MikuPet/2976ad7085c38baf671fa4667046833b3872fa08/assets/characters/miku/walk_right.png",
+      "sha256": "a904fa510f0747899dee7b02ec2991ce0390db0710f029ff0d6428fe4f09035b"
+    },
+    "miku/walk.json": {
+      "url": "https://raw.githubusercontent.com/CharlesWiiFlowers/MikuPet/2976ad7085c38baf671fa4667046833b3872fa08/assets/characters/miku/walk.json",
+      "sha256": "39128a1f245cca517bb494f4dc88fa5809093b309eaa97f19c1cfdad0ac0ffa2"
+    },
+    "miku/LICENSE": {
+      "url": "https://raw.githubusercontent.com/CharlesWiiFlowers/MikuPet/2976ad7085c38baf671fa4667046833b3872fa08/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "pmd/charmander/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/AnimData.xml",
+      "sha256": "d14356987aafc0bc86c2bdd46fd026a479499032056dad58a0c8f13fbf0686ff"
+    },
+    "pmd/charmander/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/credits.txt",
+      "sha256": "cc37827c20b6eff5f8fb6218cda14d008257980c4db66d9ef49527484bb7e2cf"
+    },
+    "pmd/charmander/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Idle-Anim.png",
+      "sha256": "304a2a2d7f07e6a81bec42270b585b57d4ce0af78b20a6905a1bc704e2415350"
+    },
+    "pmd/charmander/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Idle-Offsets.png",
+      "sha256": "9e22ac2a6bf1010be3fd10d2bbdd8f830a81492e0d70232250015211be044340"
+    },
+    "pmd/charmander/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Nod-Anim.png",
+      "sha256": "c5475fc149da5fca59584792d7c34510ded5ddc9bb17cc19af3e5a2a50dabdd2"
+    },
+    "pmd/charmander/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Nod-Offsets.png",
+      "sha256": "ebdd9c34c487ce404a6e32e6dda648c2e0d19e17ce6caae6a9645c995099a033"
+    },
+    "pmd/charmander/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Pose-Anim.png",
+      "sha256": "e489f1bc49518f59e636074a079761c6e945d37bbfd807a407f985b40af4589a"
+    },
+    "pmd/charmander/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Pose-Offsets.png",
+      "sha256": "d0e034dada2a8b8b0f3801369ef30fd0e320bf193d9d7a5579e84e6ce544ae26"
+    },
+    "pmd/charmander/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Sleep-Anim.png",
+      "sha256": "25ba13d95e36417c605a59ad1e5d8217b18f375baf61f6506d4beed3c7da9ffb"
+    },
+    "pmd/charmander/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Sleep-Offsets.png",
+      "sha256": "13c4f45c9d48095a86506f4151eff1606c8f1107703b825919d488bc958d6ece"
+    },
+    "pmd/charmander/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Walk-Anim.png",
+      "sha256": "3e120c93b743fe30d10766114d54e230e851a43e4ffc174bcb7eb424a452a05a"
+    },
+    "pmd/charmander/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0004/Walk-Offsets.png",
+      "sha256": "ecd149974509ba0afaeb4297dce244f9db80f9f2b237e3b04957354d4edd72ae"
+    },
+    "pmd/vulpix/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/AnimData.xml",
+      "sha256": "d6b486c0c54950b1da64ac3649f5960003adc2da705f7f4f22384d92ac962890"
+    },
+    "pmd/vulpix/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/credits.txt",
+      "sha256": "1ce879fcef8a4e0fd1c6ac4921a321505fc613837dfad81a31f1a7f38f3eacc5"
+    },
+    "pmd/vulpix/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Idle-Anim.png",
+      "sha256": "365953294d7e2fc734e7ae2889cde72ef085ce3e6e5896f6b964bf36022a386a"
+    },
+    "pmd/vulpix/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Idle-Offsets.png",
+      "sha256": "fb2986852dcf684babf72f3e3e1f70e36f8ca995cfee4e1d96707150ff8b3ba6"
+    },
+    "pmd/vulpix/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Nod-Anim.png",
+      "sha256": "0a5e2af521e4fa1041c394ad54201f6a7229f0003bc356d713f6bba1a694caee"
+    },
+    "pmd/vulpix/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Nod-Offsets.png",
+      "sha256": "61ddb4f0b271a3c9c027fa9073d5b7e1cd13ad121906a160ca0e2d3f41f44a49"
+    },
+    "pmd/vulpix/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Pose-Anim.png",
+      "sha256": "a8d6ef24a92f564676bb2ae12b67a16098e86a8e87d4175bade3f30d74dcc75e"
+    },
+    "pmd/vulpix/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Pose-Offsets.png",
+      "sha256": "05e1d71cc2502b6271e27bd7abef3fd6542471f5fa7c6ceb670085fc9bbeef0a"
+    },
+    "pmd/vulpix/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Sleep-Anim.png",
+      "sha256": "4bfd2670da692f245208d2519623b7d6e9c19fa91c6c4a699d2b84709fb273d2"
+    },
+    "pmd/vulpix/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Sleep-Offsets.png",
+      "sha256": "3ebab7cd448d687c59d8cee628a42076c452c234a138fb835feeeccc03e48570"
+    },
+    "pmd/vulpix/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Walk-Anim.png",
+      "sha256": "e2d911614423ffa3675f60d653d947394d5a587cf53a688cd13ab3322c157925"
+    },
+    "pmd/vulpix/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0037/Walk-Offsets.png",
+      "sha256": "5e6e7cfb23c3c1da7b7cc2cbb4b99cf6a02086abcb2739d2056585cafe451a33"
+    },
+    "pmd/riolu/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/AnimData.xml",
+      "sha256": "d3aff04667f64b5c9f410122b068103a0723a3f840211951b0462dbfa069c948"
+    },
+    "pmd/riolu/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/credits.txt",
+      "sha256": "d3fcf51948d6a9daaa9254b8d1cbf99f702f8013a2ead9101a3101509b1bffb7"
+    },
+    "pmd/riolu/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Idle-Anim.png",
+      "sha256": "34f45f1881d734d012c778c9ef689b591a9ef678646845e134908b7b5d8c8f98"
+    },
+    "pmd/riolu/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Idle-Offsets.png",
+      "sha256": "b988a263928bf9126d428472bd740b6769b12965f8b66f893d2ff9bd427a48a6"
+    },
+    "pmd/riolu/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Nod-Anim.png",
+      "sha256": "2a61d8fa373f2e4329a35524cf54104f228b8633914ab8cf4f378f22b2acd898"
+    },
+    "pmd/riolu/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Nod-Offsets.png",
+      "sha256": "f4fe737fcddd62dbb3f36f4c533f1e9a01ecfe9db80dc888a153f4be709ac5ff"
+    },
+    "pmd/riolu/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Pose-Anim.png",
+      "sha256": "8504780070b3409bce5e8961265b2b88becb4ddc8132319e3199d352739c8961"
+    },
+    "pmd/riolu/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Pose-Offsets.png",
+      "sha256": "86f7a765367e8dcd16e35d41b22b3583cdf563e6a3ca90dfc9f366f3b21a36b0"
+    },
+    "pmd/riolu/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Sleep-Anim.png",
+      "sha256": "69957683ee045d065cc9c92adc139dfb12d1563a3f89ed857dcb623b5cff2ba5"
+    },
+    "pmd/riolu/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Sleep-Offsets.png",
+      "sha256": "92281fac0535d82246c07f39ff0a96e1aee96ee13dfc13212b0afc48d97f426e"
+    },
+    "pmd/riolu/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Walk-Anim.png",
+      "sha256": "6816ceb6127395063a69ad22a661a0374d72698edb26ce9ffee8b552211e64e0"
+    },
+    "pmd/riolu/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0447/Walk-Offsets.png",
+      "sha256": "582f61be96a3a2a7fae77f7a90cba7de15ebdb436e15768772b4bf6d182c4048"
+    },
+    "pmd/lucario/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/AnimData.xml",
+      "sha256": "b3d34c30ee6e766d83ac932acce9f9977487e66f519fadc1e9e95d4e6140b420"
+    },
+    "pmd/lucario/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/credits.txt",
+      "sha256": "505858e577152b35c5bf637fe1a63c2573cf2bcf9e0d27af662f1fb960c34c39"
+    },
+    "pmd/lucario/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Idle-Anim.png",
+      "sha256": "f0690ed348514471d79ef01b65344ba25568f0d836bd08c7d7f8d37606d9fdc2"
+    },
+    "pmd/lucario/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Idle-Offsets.png",
+      "sha256": "9598fa3193ae87d11609ff020ef86cb5b5eab5fbf57e7068a204b3e1cd38e074"
+    },
+    "pmd/lucario/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Nod-Anim.png",
+      "sha256": "7b8ac27080ee05403d1c7bc0cfd8f3c6bd4e00b61b634fd568d84bd2b5177611"
+    },
+    "pmd/lucario/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Nod-Offsets.png",
+      "sha256": "4c290a216dca231f2d51dd112bea63e165cecf531a3a3f01dab3f36af2a16cf0"
+    },
+    "pmd/lucario/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Pose-Anim.png",
+      "sha256": "3af6eec8ff93a034f4dab2105a3ba56240765946c6753df10a8d73e90f9d9211"
+    },
+    "pmd/lucario/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Pose-Offsets.png",
+      "sha256": "23e832e2e206f2d8b86e9a519904585cf412dc5f0859aa16d5e89d04a7e0a59a"
+    },
+    "pmd/lucario/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Sleep-Anim.png",
+      "sha256": "057b0fcc9026a4d8f1cdf5c01e32b562798c83449902c294fbffa9b608aa167d"
+    },
+    "pmd/lucario/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Sleep-Offsets.png",
+      "sha256": "6f34658a245a2b0813e029edf383f6dd1dcec8c59b507066ce96a0ffe74a97b6"
+    },
+    "pmd/lucario/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Walk-Anim.png",
+      "sha256": "62544fbc4a0d033a146413bd95f91b78d8c1b947559a4cebb9e8561810d8428a"
+    },
+    "pmd/lucario/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0448/Walk-Offsets.png",
+      "sha256": "86826b673bd99866687a7efb484e3da84d9c336dd37b19c9112ede8d1fd9ca61"
+    },
+    "pmd/umbreon/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/AnimData.xml",
+      "sha256": "fb9e044bb3f5292e4d5b2b2d813f02660e6c5ce0f8896ad7f811ffb5be7516da"
+    },
+    "pmd/umbreon/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/credits.txt",
+      "sha256": "aa0eef43b57c468b536fb43c70c3c14c8ed469c542e1ed6c5f5c78f71a3574c9"
+    },
+    "pmd/umbreon/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Idle-Anim.png",
+      "sha256": "89dfc5652ece0eddb053c937403d245c7162d6605858497389b247a2785d09fb"
+    },
+    "pmd/umbreon/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Idle-Offsets.png",
+      "sha256": "35b7183f452d98f4b0c546caa687c6c2061216c0e8d5b906fbf87b62f2e82e19"
+    },
+    "pmd/umbreon/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Nod-Anim.png",
+      "sha256": "25a2455fbe6246982faeb3771a1cad4cea23ee2c1f4823854d7ae7902adb5162"
+    },
+    "pmd/umbreon/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Nod-Offsets.png",
+      "sha256": "94e3406f23044821720860083e1487efb0485170b03f5410030c5d1e3f699ba0"
+    },
+    "pmd/umbreon/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Pose-Anim.png",
+      "sha256": "edcb6e98ff768110c6bd0e3b89f94f7f912f82debb4bfc759817eb94cf4f5cca"
+    },
+    "pmd/umbreon/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Pose-Offsets.png",
+      "sha256": "1eb4890d7ac2e708578bd64f3c5e2ce53f92d6d9275d2380becc1cf13bd4e889"
+    },
+    "pmd/umbreon/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Sleep-Anim.png",
+      "sha256": "892c308957622779e6c0ad7fc7c986fa04ab6ab5d3ce30029cfba21045246dfe"
+    },
+    "pmd/umbreon/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Sleep-Offsets.png",
+      "sha256": "4a77986551fb7790760c725d4dfb06a989d3169a47ad69589deda3b5197b4459"
+    },
+    "pmd/umbreon/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Walk-Anim.png",
+      "sha256": "1364ba14e7e943f5ff5c167c8a1b0bff54cab7f91352a0cc940d23f68d5b64b3"
+    },
+    "pmd/umbreon/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0197/Walk-Offsets.png",
+      "sha256": "0c787980bea02ca9511e64a85c69c67c7f6247b3e2e0f4faa27c23c78f80c19b"
+    },
+    "pmd/espeon/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/AnimData.xml",
+      "sha256": "7c73eaa554d938ae96c47d9313521c8667a9065d0503d4e77d8362e21748f26d"
+    },
+    "pmd/espeon/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/credits.txt",
+      "sha256": "e598e506af985ac315687bcc5d20f47a05baf1cb87b5385399b1561df941344d"
+    },
+    "pmd/espeon/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/Idle-Anim.png",
+      "sha256": "d0c2fb41f3c1b0906716d1416887256bb6f2a6612eb3f27e85a052e2ae5e63c1"
+    },
+    "pmd/espeon/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/Idle-Offsets.png",
+      "sha256": "e26b6c2587f4d8f6521723cedb72485f5085de81b6046391c0ed6fd30aa03d79"
+    },
+    "pmd/espeon/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/Sleep-Anim.png",
+      "sha256": "e6b74988a1ab100f83f065db621a13b62dceee5838eeb81fbf87e8eeac4fe216"
+    },
+    "pmd/espeon/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/Sleep-Offsets.png",
+      "sha256": "786fbe4071474c7354866e725955debfbcbba34630d5fe497443b78fe4d46c19"
+    },
+    "pmd/espeon/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/Walk-Anim.png",
+      "sha256": "a092b26721bc59b495cc3f2c84cd7e7c36890644a2afd460c51706a53d9025ca"
+    },
+    "pmd/espeon/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0196/Walk-Offsets.png",
+      "sha256": "716922288e74789633ee1b40575928375595f1d5c169aad517271d28a964c96a"
+    },
+    "pmd/mimikyu/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/AnimData.xml",
+      "sha256": "09647079204a519c071f5d21a2b40859f9a0464cd24e77a152b474cb701a42db"
+    },
+    "pmd/mimikyu/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/credits.txt",
+      "sha256": "d22c8b0ff910ea2eb9235fe259ffbc2d1fd5de86bf17356792c566cc5bc38122"
+    },
+    "pmd/mimikyu/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/Idle-Anim.png",
+      "sha256": "9f1316e0558a460ef9d8af1b51adb7034c40e9f7ac86deefc5ffd79eae4dd57b"
+    },
+    "pmd/mimikyu/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/Idle-Offsets.png",
+      "sha256": "5f46383e9d1700bc246151155ee725e04d2fb86d8c02ec3f8e51ddf956392400"
+    },
+    "pmd/mimikyu/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/Sleep-Anim.png",
+      "sha256": "d400e9a4e37ae81090036422c7c1e958ed47f3fa6dacb5bdd956181bfd159d7d"
+    },
+    "pmd/mimikyu/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/Sleep-Offsets.png",
+      "sha256": "88f13a87cb93fbb63c535dad5a7a70c618c746616acd4efd680c745123d604f1"
+    },
+    "pmd/mimikyu/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/Walk-Anim.png",
+      "sha256": "e2dbd566271cb80d3d14483f459b0401d2421d92497d814b5b8e7441e1d37cee"
+    },
+    "pmd/mimikyu/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0778/Walk-Offsets.png",
+      "sha256": "193b815ee56df82e0298b9acf13fb47895ddf164dbf812c5ec62826b35acca48"
+    },
+    "pmd/psyduck/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/AnimData.xml",
+      "sha256": "c2f7f4ea5271d04ad647bb6972e6ebd8742c27c123a44e8580e7cb5f48386623"
+    },
+    "pmd/psyduck/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/credits.txt",
+      "sha256": "1867720cd98b0685c28743bc8bc8bce82b09326cd8a1bd083c1e1a11196434bb"
+    },
+    "pmd/psyduck/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Idle-Anim.png",
+      "sha256": "890be68026823e8c9807c5978d7420665bac67db0f7f5126a30bbf4c1ce9611e"
+    },
+    "pmd/psyduck/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Idle-Offsets.png",
+      "sha256": "78b2cb36a381cf474e8fb55e1834f64126382a6c9f372c42426baf9c2e1952f3"
+    },
+    "pmd/psyduck/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Pose-Anim.png",
+      "sha256": "e8abad87b0da93c02c0cd1470cb9900e24140c482c83702449be0dbd3a7fb5d7"
+    },
+    "pmd/psyduck/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Pose-Offsets.png",
+      "sha256": "ab6eca5c8659c268d20cc7bbf905ca22847d738ecff7c38aca8a7c5f99c1b0aa"
+    },
+    "pmd/psyduck/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Sleep-Anim.png",
+      "sha256": "30ab57ce0ccf96bc47ccb96c44c6d3c9ccfb45f34fbbf93f513fc037b869fa35"
+    },
+    "pmd/psyduck/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Sleep-Offsets.png",
+      "sha256": "e96b09842d0202cff68e4f06194f67f86cfc67b41da3b094292f964b4dcbfdcc"
+    },
+    "pmd/psyduck/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Walk-Anim.png",
+      "sha256": "890be68026823e8c9807c5978d7420665bac67db0f7f5126a30bbf4c1ce9611e"
+    },
+    "pmd/psyduck/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0054/Walk-Offsets.png",
+      "sha256": "78b2cb36a381cf474e8fb55e1834f64126382a6c9f372c42426baf9c2e1952f3"
+    },
+    "pmd/rowlet/AnimData.xml": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/AnimData.xml",
+      "sha256": "59305960f6b291bc3c3c1a94a033a3d6ff6123bfc15f7afd6884b3c17f610768"
+    },
+    "pmd/rowlet/credits.txt": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/credits.txt",
+      "sha256": "3f7b1eebb4949390f179d3903ddf5b4905d1c34b7b225819feaca26de3786848"
+    },
+    "pmd/rowlet/Idle-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Idle-Anim.png",
+      "sha256": "8f1a840ba98a3e202a3fd5ce85914c0861535c83ecdc4b36a2859e20581c9875"
+    },
+    "pmd/rowlet/Idle-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Idle-Offsets.png",
+      "sha256": "3a4a723bd338c13b0360af49f798493c12b83f788fb6816b2444988405341271"
+    },
+    "pmd/rowlet/Nod-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Nod-Anim.png",
+      "sha256": "95f7c009c1c4777a0d44054f52815d8787e1378b8731d840e3edecd22c3ada48"
+    },
+    "pmd/rowlet/Nod-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Nod-Offsets.png",
+      "sha256": "ce95015bf53d2001f2a51d0fb9c1c95efd28885c75da303736b0e9941a3cd4ef"
+    },
+    "pmd/rowlet/Pose-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Pose-Anim.png",
+      "sha256": "783d33f8221205d354e9dc5489d294c3f5983ec4096ca26b5d31c90c2e32bd8e"
+    },
+    "pmd/rowlet/Pose-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Pose-Offsets.png",
+      "sha256": "d9c369ce075e0aaa057ef87e8bd5578a06f7f503d71a522420007acfdcf069cb"
+    },
+    "pmd/rowlet/Sleep-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Sleep-Anim.png",
+      "sha256": "c092cd494848e3ba091b84ebad454c97307f8f791484b8a01bc949b3c9bb3ea1"
+    },
+    "pmd/rowlet/Sleep-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Sleep-Offsets.png",
+      "sha256": "f1577317349d0967e14c5f19b8560ff9fc22d597f0fba8397a6d97e64c28e845"
+    },
+    "pmd/rowlet/Walk-Anim.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Walk-Anim.png",
+      "sha256": "0c45e4b871df1c537c55dc2a01ab6c2b02fe7ca642de90fdd73d8c5d7d541f29"
+    },
+    "pmd/rowlet/Walk-Offsets.png": {
+      "url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/0d043511a4595bfe97ff708da65ebec34eb1eccc/sprite/0722/Walk-Offsets.png",
+      "sha256": "279a3cbe87ad28344750a07cc70d6507e7aaed3b989611b1156c8aa339c412cc"
+    },
+    "djinn/overworld-sheet.png": {
+      "url": "https://raw.githubusercontent.com/TheAXPerience/GoldenSunDjinnGuide/f61b0688b253fa187f0b25be62bce10fc3655002/goldensunguide/public/assets/Game%20Boy%20Advance%20-%20Golden%20Sun%202%20The%20Lost%20Age%20-%20Djinns.png",
+      "sha256": "e39d859685d21228d651413cc0a15e28c3cc0dfeeef4d7b6b686b2209b3381e7"
+    },
+    "smw/Kirby.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/Kirby.png",
+      "sha256": "333a9dea179e1c7c3ff253c54938536421ddb14506c0003f6e96519a7f5ae8c2"
+    },
+    "smw/Sonic.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/Sonic.png",
+      "sha256": "c60c3840977aaa06e26665758a4060bc5762c4b211d4cd74e1272c1be946e0b9"
+    },
+    "smw/link901_Tails.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/link901_Tails.png",
+      "sha256": "6c06c364cf84d5d3b3b8158f375ce94004eb2f7c2fb2e9391d8996c2bf08fedc"
+    },
+    "smw/link901_Knuckles.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/link901_Knuckles.png",
+      "sha256": "2de9308d12b3e3ac8aeb4503eddd398c4496d2f00f178bb2c4b74303d9832acc"
+    },
+    "smw/FTG_Yoshi.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/FTG_Yoshi.png",
+      "sha256": "6e184968de712eb0905058e2f5a972cf8a6d3844bd452abb07ac6e340d2ce16c"
+    },
+    "smw/sgraff_Mario.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/sgraff_Mario.png",
+      "sha256": "b709e11886849bb8e2841f10dd710c6af9f1988ed1e1357a63092b74370f2a6d"
+    },
+    "smw/sgraff_Luigi.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/sgraff_Luigi.png",
+      "sha256": "2f46652d723668ffd8f327e5af88bd6142441554d8467cb8b352d69e46abe53d"
+    },
+    "smw/Link.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/skins/Link.png",
+      "sha256": "dc7edea2ad1fffeffe9320ea117b9978501bc017293982dee8c1a6f4497da703"
+    },
+    "smw/palette.png": {
+      "url": "https://raw.githubusercontent.com/mmatyas/supermariowar-data/1139d89ef7e38368536317afd7db54cea2488d5b/gfx/packs/Classic/palette.png",
+      "sha256": "c37c1c6c9d9a182eb7ce6654657197a6960635ba1b6e7f4592e641e680be943c"
+    },
+    "kirby/enemies.png": {
+      "url": "https://raw.githubusercontent.com/cstack/kirby-clone/14b88fecbde5fbb41521e555336bb00100da92bf/Assets/Sprites/enemies.png",
+      "sha256": "2e46e7ea284ce84dd29e0e74d27c6eb41e0c7b482aed343edb9f36ec9eb0d444"
+    },
+    "kirby/enemies.png.meta": {
+      "url": "https://raw.githubusercontent.com/cstack/kirby-clone/14b88fecbde5fbb41521e555336bb00100da92bf/Assets/Sprites/enemies.png.meta",
+      "sha256": "c81b7d7564c3f35c9df0027c6d9741d7fcdf3a8c0b85260372561df4783db314"
+    },
+    "kirby/waddle-walk.anim": {
+      "url": "https://raw.githubusercontent.com/cstack/kirby-clone/14b88fecbde5fbb41521e555336bb00100da92bf/Assets/Animation/Animations/Enemies/WaddleDee/WaddleDeeWalk.anim",
+      "sha256": "0d24b0d0e1474f15d8fd978af66742bf4be8b6927ac8ab400c5c48d6f6ce4988"
+    },
+    "kirby/README.md": {
+      "url": "https://raw.githubusercontent.com/cstack/kirby-clone/14b88fecbde5fbb41521e555336bb00100da92bf/README.md",
+      "sha256": "a85d9e4106bdec8d97170064e51f56582a7ebd5713b07375a3c7140a986805aa"
+    },
+    "digimon/baked/agumon/idle/f_000.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_000.png",
+      "sha256": "e20803fc6a3d772b72b96c8b67aaeff4594d7c0eea29f0427a5886031d77cdf3"
+    },
+    "digimon/baked/agumon/idle/f_001.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_001.png",
+      "sha256": "e20803fc6a3d772b72b96c8b67aaeff4594d7c0eea29f0427a5886031d77cdf3"
+    },
+    "digimon/baked/agumon/idle/f_002.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_002.png",
+      "sha256": "e20803fc6a3d772b72b96c8b67aaeff4594d7c0eea29f0427a5886031d77cdf3"
+    },
+    "digimon/baked/agumon/idle/f_003.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_003.png",
+      "sha256": "30af8643b867cf4f1dc8d3c5808ba509f86b7d4d8160802866ed23caceaf9d4f"
+    },
+    "digimon/baked/agumon/idle/f_004.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_004.png",
+      "sha256": "e75bdf7f22faa1fde65f73d81bc0531bf6769e3aa0e45778b76d6d80592ef7ef"
+    },
+    "digimon/baked/agumon/idle/f_005.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_005.png",
+      "sha256": "8559fb2476de4154043027945767db7cb903ffeed97a6520a08298d8fbad184a"
+    },
+    "digimon/baked/agumon/idle/f_006.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_006.png",
+      "sha256": "c52c247894d509e1c07975b49d6cdaa09ea7d0b747d63c2563a3e94029695edf"
+    },
+    "digimon/baked/agumon/idle/f_007.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_007.png",
+      "sha256": "7aad7f3bc1f0ea254d3ae2fb358607ad44c8346f9f1f60d953af675865150def"
+    },
+    "digimon/baked/agumon/idle/f_008.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_008.png",
+      "sha256": "1bdc6c58de485750e82a84ba27bdaaf2816e2a31d4819756d672020f0770fc2d"
+    },
+    "digimon/baked/agumon/idle/f_009.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_009.png",
+      "sha256": "946b39419f9415f9eb7e2edc745d1f803d260e3e8c124aad014ac2871389e188"
+    },
+    "digimon/baked/agumon/idle/f_010.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_010.png",
+      "sha256": "525581365fb4bd7ebe2f780588b368695ab9d8e094ebec752ae1384a7bb391dc"
+    },
+    "digimon/baked/agumon/idle/f_011.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_011.png",
+      "sha256": "64cc67b09783bb80964f919014e5e3a3ca9f9e577538d99c4fa09fdebd8d87df"
+    },
+    "digimon/baked/agumon/idle/f_012.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/idle/f_012.png",
+      "sha256": "64cc67b09783bb80964f919014e5e3a3ca9f9e577538d99c4fa09fdebd8d87df"
+    },
+    "digimon/baked/agumon/walking/f_000.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_000.png",
+      "sha256": "226799cdf011c1ba239ea1fd338877d0011b2c54074a253763bd82d3f87e04f5"
+    },
+    "digimon/baked/agumon/walking/f_001.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_001.png",
+      "sha256": "3febfa84b31c3bf18a50dec2d06b4e0320cdc4df85efdccd1590008767e65c6f"
+    },
+    "digimon/baked/agumon/walking/f_002.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_002.png",
+      "sha256": "0320ce56a645f6bc86734e6d53aadd9c8c3d2a2869346ba82f85b40e186875a7"
+    },
+    "digimon/baked/agumon/walking/f_003.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_003.png",
+      "sha256": "5fb1bb7d82f7e62f416266b9bedab995d2f3f9d64f4ef2894a6d9136aa70b380"
+    },
+    "digimon/baked/agumon/walking/f_004.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_004.png",
+      "sha256": "5cb062aaae47a307fb71ad57b5fd583a2b3a408067979e3cd5bdaf6d7bda0550"
+    },
+    "digimon/baked/agumon/walking/f_005.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_005.png",
+      "sha256": "c209336794754d0758fbcede8339ce4e93b2f062228aca94e980486cddf475a1"
+    },
+    "digimon/baked/agumon/walking/f_006.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_006.png",
+      "sha256": "50d42f617e77a8f1f40a5f047030ccf5150a0fe5f8b336b63e599df2d8948ce6"
+    },
+    "digimon/baked/agumon/walking/f_007.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_007.png",
+      "sha256": "b0c4eb6b7bf1f858b2e70b77c4dc87c20cc1c1db262145cd7d34eba885e567cd"
+    },
+    "digimon/baked/agumon/walking/f_008.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_008.png",
+      "sha256": "febdf25f7c76c71d78240cca1cbe9b70899e5d534cec13ee2c11387fe7ab85d9"
+    },
+    "digimon/baked/agumon/walking/f_009.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_009.png",
+      "sha256": "305445ccefaf1d952b6fff53c7eac097dc79f43d337c32ebedfa2295329763dd"
+    },
+    "digimon/baked/agumon/walking/f_010.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_010.png",
+      "sha256": "81468e253a5c943d3e33b48c6fb0ea67e32a86e16cf0c009dbadb4def1ac51c3"
+    },
+    "digimon/baked/agumon/walking/f_011.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_011.png",
+      "sha256": "7c8f5d3d0d93d5507c41d5b9c944d873370b4810ba73e1d715b23e266814a320"
+    },
+    "digimon/baked/agumon/walking/f_012.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/agumon/walking/f_012.png",
+      "sha256": "9020354316a87894e6b9f6bb17a83ae71d9b87c60dc16cae4bc9c37dd0eb94e2"
+    },
+    "digimon/baked/gabumon/idle/f_000.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_000.png",
+      "sha256": "db1b616242546cbf529a58424df8f915efcff7ba67e704b22f8a535e3ef41486"
+    },
+    "digimon/baked/gabumon/idle/f_001.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_001.png",
+      "sha256": "db1b616242546cbf529a58424df8f915efcff7ba67e704b22f8a535e3ef41486"
+    },
+    "digimon/baked/gabumon/idle/f_002.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_002.png",
+      "sha256": "d91c98c226b0fbe4b19d16d58d23bec4965ef7de6238f501c3f496520dd2175d"
+    },
+    "digimon/baked/gabumon/idle/f_003.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_003.png",
+      "sha256": "34f4153f29aaacded0326afaf16e05c4138993b74092df071c40f20b9d07f0e2"
+    },
+    "digimon/baked/gabumon/idle/f_004.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_004.png",
+      "sha256": "ac53c4a6c3b0e963fbadcac16f68bb84455322e6d2d16417e5a83662b931f29d"
+    },
+    "digimon/baked/gabumon/idle/f_005.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_005.png",
+      "sha256": "0ee731945a6e1a45d107747008cc27449e4e07bd1b672776a9a956552446cdc9"
+    },
+    "digimon/baked/gabumon/idle/f_006.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_006.png",
+      "sha256": "98bd77fe20ddd8400cc9d0e2947ebf7e10677c84b9417ad5d7d9e0288186c5f8"
+    },
+    "digimon/baked/gabumon/idle/f_007.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_007.png",
+      "sha256": "76ffa08bd549c82cf4121304a4bf8f4914c02d28690e9ef78307d8cf3066975e"
+    },
+    "digimon/baked/gabumon/idle/f_008.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_008.png",
+      "sha256": "e46b8499b0c88537021d798f3fc9e31ac9b87e65fa35c591a13cabdc231bec36"
+    },
+    "digimon/baked/gabumon/idle/f_009.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_009.png",
+      "sha256": "a78f1f5c1fd7dfae7ed3a0bbaf114ab3ab74d4fd478f6ead2f46ecea7d32b869"
+    },
+    "digimon/baked/gabumon/idle/f_010.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_010.png",
+      "sha256": "c962c600c0a08c4762002b21c577cf48d58b8609c7611ec7df272b140dea3b3a"
+    },
+    "digimon/baked/gabumon/idle/f_011.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_011.png",
+      "sha256": "9952806f568afe9b76b1d40bb2382f3656b9b5db3e0dcce874c3bf2808b960f4"
+    },
+    "digimon/baked/gabumon/idle/f_012.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/idle/f_012.png",
+      "sha256": "b9ffd92b9a14dcd7bc237aa9e5aede900e7c306f889c78e23e0158135816ba68"
+    },
+    "digimon/baked/gabumon/walking/f_000.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_000.png",
+      "sha256": "1bba39c5cd2378d537c586be001d43467dcc47e656418a1dfb1aa8f7b929df45"
+    },
+    "digimon/baked/gabumon/walking/f_001.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_001.png",
+      "sha256": "ad0084d646c73bae8bf2881146e6c7a56a6c8a510cf37b4143f9005c892ed93f"
+    },
+    "digimon/baked/gabumon/walking/f_002.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_002.png",
+      "sha256": "c6c192ae0476e209e32bec98f3d3a906aaa7ab929fe305bbbf291211672b813c"
+    },
+    "digimon/baked/gabumon/walking/f_003.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_003.png",
+      "sha256": "7b6cdfb61f23239425bc6cae6f60fc6fa10a88d2087945a05dd9ea4fa6a87ea1"
+    },
+    "digimon/baked/gabumon/walking/f_004.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_004.png",
+      "sha256": "30d9e28210c8836a205d6a71b5745fb5808c2db2873df9d1c670c35d6beaab13"
+    },
+    "digimon/baked/gabumon/walking/f_005.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_005.png",
+      "sha256": "86e0fee3f50b2b78b8c1addceb76cf32057a5eab64f36394e5085d1e0fedac36"
+    },
+    "digimon/baked/gabumon/walking/f_006.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_006.png",
+      "sha256": "86e0fee3f50b2b78b8c1addceb76cf32057a5eab64f36394e5085d1e0fedac36"
+    },
+    "digimon/baked/gabumon/walking/f_007.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_007.png",
+      "sha256": "241b6e160512bcd70f8e5cc726e16ae9460701e3889a7db2f51ce7794dffbc6a"
+    },
+    "digimon/baked/gabumon/walking/f_008.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_008.png",
+      "sha256": "5d9d67f9a466a3a416621dbedf8ed1a85dda04fe08040173824de1c022a57f50"
+    },
+    "digimon/baked/gabumon/walking/f_009.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_009.png",
+      "sha256": "71e692cdca4a4ade8dc542cce7bcef7d23befef9ca448c77f4ca348f30aff773"
+    },
+    "digimon/baked/gabumon/walking/f_010.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_010.png",
+      "sha256": "0f0ffb1ac3de2665dfcd9a918ee90cb67497ea11960391d4f18a8996793456ec"
+    },
+    "digimon/baked/gabumon/walking/f_011.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_011.png",
+      "sha256": "31a2ceb21bcc58e9a16a069c01e6e355afee9adf43936bed0efb2faff5a332e2"
+    },
+    "digimon/baked/gabumon/walking/f_012.png": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/baked/gabumon/walking/f_012.png",
+      "sha256": "d1248157ff736906bcbd5e2f308d970b25687e0f610c4ec5aa37e44005153ce3"
+    },
+    "digimon/README.md": {
+      "url": "https://raw.githubusercontent.com/dannyphang/digimon-up-sprites/4eaee71cc949953e45ce5a77564469ba93e36907/README.md",
+      "sha256": "880a7fb5d6962bdbec44c48a8160ab67921d18848277b6504af91771cf98f84b"
+    },
+    "miku-retro/idle_right.png": {
+      "url": "https://raw.githubusercontent.com/magonxesp/Miku/827ddd4e989b1d7b542b8716824b73e07016f2ef/miku/assets/miku/idle_right.png",
+      "sha256": "25ef7bcc591550753705f7aa92a6c718c22d6698fef1e5ce0e7b3948b8413687"
+    },
+    "miku-retro/run_right.png": {
+      "url": "https://raw.githubusercontent.com/magonxesp/Miku/827ddd4e989b1d7b542b8716824b73e07016f2ef/miku/assets/miku/run_right.png",
+      "sha256": "4dc0381f8b3aca3ef3cf12c9fb1f02ae850c83ce773413e50425cda9d57cf16f"
+    },
+    "miku-retro/README.md": {
+      "url": "https://raw.githubusercontent.com/magonxesp/Miku/827ddd4e989b1d7b542b8716824b73e07016f2ef/README.md",
+      "sha256": "5b9eb6c52e9b024ab269e3b21a356567419885e5163291c7a68cd7f65bcbafeb"
+    },
+    "miku-retro/sprite.py": {
+      "url": "https://raw.githubusercontent.com/magonxesp/Miku/827ddd4e989b1d7b542b8716824b73e07016f2ef/miku/sprite.py",
+      "sha256": "9590725170ef7faa817f3967dc9e3eb9d83210b783e0b40eca8bba85ccad041b"
+    },
+    "miku-retro/main.py": {
+      "url": "https://raw.githubusercontent.com/magonxesp/Miku/827ddd4e989b1d7b542b8716824b73e07016f2ef/miku/__main__.py",
+      "sha256": "c5846d2c70f378f9c8b38eb73013293e07d1b08863328ba4460f749b9c076310"
+    },
+    "miku-shimeji/shime1.png": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/img/Shimeji/shime1.png",
+      "sha256": "f67c425cf2f90c3bad8ae7c57274e63bd98316e40f7964de7c8d986ce009c9a5"
+    },
+    "miku-shimeji/shime2.png": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/img/Shimeji/shime2.png",
+      "sha256": "ac4dc3b51450390ca8c676c0e8dbd6a811b7f2f050daf81dc5b675e3764cd809"
+    },
+    "miku-shimeji/shime3.png": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/img/Shimeji/shime3.png",
+      "sha256": "4d2b698d3663a7f1bc932f8a10407dbc750d60b25509f811ee6b47b11f683671"
+    },
+    "miku-shimeji/shime49.png": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/img/Shimeji/shime49.png",
+      "sha256": "45a7cd815c001f8bb360350ee045894d7ee313edd85cb3b9ef0fb069aa5128ac"
+    },
+    "miku-shimeji/shime50.png": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/img/Shimeji/shime50.png",
+      "sha256": "ee0215e3ee037e898f01c37d6a98a3ca228a20a4cad51838224b3bfd1c30a492"
+    },
+    "miku-shimeji/shime51.png": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/img/Shimeji/shime51.png",
+      "sha256": "99017cc1199f1a3a0b3a1d6dc01dd14a1fbed5aeccd7681313d471d8fa01bb15"
+    },
+    "miku-shimeji/actions.xml": {
+      "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/conf/actions.xml",
+      "sha256": "0bc57398fa28b16671cca482d000cb36227981e305930da83a51c96e8b5f9311"
+    }
+  },
+  "miku": {
+    "species": "miku",
+    "label": "Hatsune Miku",
+    "color": "classic",
+    "speed": 3,
+    "repository": "https://github.com/CharlesWiiFlowers/MikuPet",
+    "commit": "2976ad7085c38baf671fa4667046833b3872fa08",
+    "crop": [
+      0,
+      36,
+      64,
+      100
+    ]
+  },
+  "catalogue_order": [
+    [
+      "djinn",
+      "venus"
+    ],
+    [
+      "djinn",
+      "mars"
+    ],
+    [
+      "djinn",
+      "jupiter"
+    ],
+    [
+      "djinn",
+      "mercury"
+    ],
+    [
+      "pikachu",
+      "yellow"
+    ],
+    [
+      "eevee",
+      "brown"
+    ],
+    [
+      "gengar",
+      "purple"
+    ],
+    [
+      "bulbasaur",
+      "green"
+    ],
+    [
+      "squirtle",
+      "blue"
+    ],
+    [
+      "miku",
+      "classic"
+    ],
+    [
+      "charmander",
+      "orange"
+    ],
+    [
+      "vulpix",
+      "orange"
+    ],
+    [
+      "riolu",
+      "blue"
+    ],
+    [
+      "lucario",
+      "blue"
+    ],
+    [
+      "umbreon",
+      "black"
+    ],
+    [
+      "espeon",
+      "purple"
+    ],
+    [
+      "mimikyu",
+      "yellow"
+    ],
+    [
+      "psyduck",
+      "yellow"
+    ],
+    [
+      "rowlet",
+      "brown"
+    ],
+    [
+      "kirby",
+      "pink"
+    ],
+    [
+      "waddle-dee",
+      "orange"
+    ],
+    [
+      "sonic",
+      "blue"
+    ],
+    [
+      "tails",
+      "orange"
+    ],
+    [
+      "knuckles",
+      "red"
+    ],
+    [
+      "yoshi",
+      "green"
+    ],
+    [
+      "mario",
+      "red"
+    ],
+    [
+      "luigi",
+      "green"
+    ],
+    [
+      "link",
+      "green"
+    ],
+    [
+      "agumon",
+      "orange"
+    ],
+    [
+      "gabumon",
+      "blue"
+    ],
+    [
+      "miku",
+      "retro"
+    ],
+    [
+      "miku",
+      "shimeji"
+    ]
+  ],
+  "djinn_sheet": {
+    "repository": "https://github.com/TheAXPerience/GoldenSunDjinnGuide",
+    "commit": "f61b0688b253fa187f0b25be62bce10fc3655002",
+    "path": "goldensunguide/public/assets/Game Boy Advance - Golden Sun 2 The Lost Age - Djinns.png"
+  },
+  "strip_characters": [
+    {
+      "species": "kirby",
+      "label": "Kirby",
+      "color": "pink",
+      "family": "Kirby",
+      "file": "smw/Kirby.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 1,
+      "speed": 2,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140,
+      "palette_overrides": {
+        "3": [
+          248,
+          112,
+          168
+        ],
+        "4": [
+          208,
+          72,
+          128
+        ],
+        "5": [
+          168,
+          32,
+          88
+        ]
+      }
+    },
+    {
+      "species": "sonic",
+      "label": "Sonic",
+      "color": "blue",
+      "family": "Sonic",
+      "file": "smw/Sonic.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 28,
+      "speed": 5,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140
+    },
+    {
+      "species": "tails",
+      "label": "Tails",
+      "color": "orange",
+      "family": "Sonic",
+      "file": "smw/link901_Tails.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 1,
+      "speed": 4,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140,
+      "palette_overrides": {
+        "3": [
+          248,
+          136,
+          0
+        ],
+        "4": [
+          208,
+          96,
+          0
+        ],
+        "5": [
+          168,
+          64,
+          0
+        ],
+        "6": [
+          248,
+          32,
+          56
+        ],
+        "7": [
+          200,
+          0,
+          24
+        ],
+        "8": [
+          160,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "species": "knuckles",
+      "label": "Knuckles",
+      "color": "red",
+      "family": "Sonic",
+      "file": "smw/link901_Knuckles.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 1,
+      "speed": 3,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140
+    },
+    {
+      "species": "yoshi",
+      "label": "Yoshi",
+      "color": "green",
+      "family": "Mario",
+      "file": "smw/FTG_Yoshi.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 10,
+      "speed": 3,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140,
+      "palette_overrides": {
+        "6": [
+          248,
+          32,
+          56
+        ],
+        "7": [
+          200,
+          0,
+          24
+        ],
+        "8": [
+          160,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "species": "mario",
+      "label": "Mario",
+      "color": "red",
+      "family": "Mario",
+      "file": "smw/sgraff_Mario.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 1,
+      "speed": 3,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140
+    },
+    {
+      "species": "luigi",
+      "label": "Luigi",
+      "color": "green",
+      "family": "Mario",
+      "file": "smw/sgraff_Luigi.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 10,
+      "speed": 3,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140
+    },
+    {
+      "species": "link",
+      "label": "Link",
+      "color": "green",
+      "family": "Zelda",
+      "file": "smw/Link.png",
+      "palette_file": "smw/palette.png",
+      "palette_row": 10,
+      "speed": 3,
+      "idle_frames": [
+        0
+      ],
+      "walk_frames": [
+        0,
+        1
+      ],
+      "duration_ms": 140,
+      "palette_overrides": {
+        "12": [
+          160,
+          216,
+          0
+        ],
+        "13": [
+          120,
+          176,
+          0
+        ],
+        "14": [
+          88,
+          144,
+          0
+        ]
+      }
+    }
+  ],
+  "skin_source": {
+    "repository": "https://github.com/mmatyas/supermariowar-data",
+    "commit": "1139d89ef7e38368536317afd7db54cea2488d5b"
+  },
+  "sheet_characters": [
+    {
+      "species": "waddle-dee",
+      "label": "Waddle Dee",
+      "color": "orange",
+      "family": "Kirby",
+      "file": "kirby/enemies.png",
+      "metadata_file": "kirby/enemies.png.meta",
+      "animation_file": "kirby/waddle-walk.anim",
+      "rects": [
+        [
+          115,
+          576,
+          16,
+          16
+        ],
+        [
+          95,
+          576,
+          15,
+          15
+        ]
+      ],
+      "sprite_indices": [
+        374,
+        373
+      ],
+      "flip": true,
+      "upscale": true,
+      "speed": 2,
+      "duration_ms": 140
+    }
+  ],
+  "kirby_source": {
+    "repository": "https://github.com/cstack/kirby-clone",
+    "commit": "14b88fecbde5fbb41521e555336bb00100da92bf"
+  },
+  "baked_characters": [
+    {
+      "species": "agumon",
+      "label": "Agumon",
+      "color": "orange",
+      "family": "Digimon",
+      "animations": {
+        "idle": [
+          "digimon/baked/agumon/idle/f_000.png",
+          "digimon/baked/agumon/idle/f_001.png",
+          "digimon/baked/agumon/idle/f_002.png",
+          "digimon/baked/agumon/idle/f_003.png",
+          "digimon/baked/agumon/idle/f_004.png",
+          "digimon/baked/agumon/idle/f_005.png",
+          "digimon/baked/agumon/idle/f_006.png",
+          "digimon/baked/agumon/idle/f_007.png",
+          "digimon/baked/agumon/idle/f_008.png",
+          "digimon/baked/agumon/idle/f_009.png",
+          "digimon/baked/agumon/idle/f_010.png",
+          "digimon/baked/agumon/idle/f_011.png",
+          "digimon/baked/agumon/idle/f_012.png"
+        ],
+        "walking": [
+          "digimon/baked/agumon/walking/f_000.png",
+          "digimon/baked/agumon/walking/f_001.png",
+          "digimon/baked/agumon/walking/f_002.png",
+          "digimon/baked/agumon/walking/f_003.png",
+          "digimon/baked/agumon/walking/f_004.png",
+          "digimon/baked/agumon/walking/f_005.png",
+          "digimon/baked/agumon/walking/f_006.png",
+          "digimon/baked/agumon/walking/f_007.png",
+          "digimon/baked/agumon/walking/f_008.png",
+          "digimon/baked/agumon/walking/f_009.png",
+          "digimon/baked/agumon/walking/f_010.png",
+          "digimon/baked/agumon/walking/f_011.png",
+          "digimon/baked/agumon/walking/f_012.png"
+        ]
+      },
+      "speed": 3,
+      "frame_time_ms": 62.5
+    },
+    {
+      "species": "gabumon",
+      "label": "Gabumon",
+      "color": "blue",
+      "family": "Digimon",
+      "animations": {
+        "idle": [
+          "digimon/baked/gabumon/idle/f_000.png",
+          "digimon/baked/gabumon/idle/f_001.png",
+          "digimon/baked/gabumon/idle/f_002.png",
+          "digimon/baked/gabumon/idle/f_003.png",
+          "digimon/baked/gabumon/idle/f_004.png",
+          "digimon/baked/gabumon/idle/f_005.png",
+          "digimon/baked/gabumon/idle/f_006.png",
+          "digimon/baked/gabumon/idle/f_007.png",
+          "digimon/baked/gabumon/idle/f_008.png",
+          "digimon/baked/gabumon/idle/f_009.png",
+          "digimon/baked/gabumon/idle/f_010.png",
+          "digimon/baked/gabumon/idle/f_011.png",
+          "digimon/baked/gabumon/idle/f_012.png"
+        ],
+        "walking": [
+          "digimon/baked/gabumon/walking/f_000.png",
+          "digimon/baked/gabumon/walking/f_001.png",
+          "digimon/baked/gabumon/walking/f_002.png",
+          "digimon/baked/gabumon/walking/f_003.png",
+          "digimon/baked/gabumon/walking/f_004.png",
+          "digimon/baked/gabumon/walking/f_005.png",
+          "digimon/baked/gabumon/walking/f_006.png",
+          "digimon/baked/gabumon/walking/f_007.png",
+          "digimon/baked/gabumon/walking/f_008.png",
+          "digimon/baked/gabumon/walking/f_009.png",
+          "digimon/baked/gabumon/walking/f_010.png",
+          "digimon/baked/gabumon/walking/f_011.png",
+          "digimon/baked/gabumon/walking/f_012.png"
+        ]
+      },
+      "speed": 3,
+      "frame_time_ms": 62.5
+    }
+  ],
+  "digimon_source": {
+    "repository": "https://github.com/dannyphang/digimon-up-sprites",
+    "commit": "4eaee71cc949953e45ce5a77564469ba93e36907"
+  },
+  "miku_styles": [
+    {
+      "species": "miku",
+      "label": "Hatsune Miku",
+      "family": "Hatsune Miku",
+      "color": "retro",
+      "speed": 3,
+      "format": "retro-sheet",
+      "idle_file": "miku-retro/idle_right.png",
+      "run_file": "miku-retro/run_right.png",
+      "idle_frames": 10,
+      "run_frames": 8,
+      "duration_ms": 100
+    },
+    {
+      "species": "miku",
+      "label": "Hatsune Miku",
+      "family": "Hatsune Miku",
+      "color": "shimeji",
+      "speed": 3,
+      "format": "shimeji",
+      "actions_file": "miku-shimeji/actions.xml",
+      "folder": "miku-shimeji",
+      "flip": true
+    }
+  ],
+  "miku_style_sources": [
+    {
+      "repository": "https://github.com/magonxesp/Miku",
+      "commit": "827ddd4e989b1d7b542b8716824b73e07016f2ef"
+    },
+    {
+      "repository": "https://github.com/AlexanderGracetantiono/Shimeji-Miku-V2",
+      "commit": "8a2b3eb6868b1eaf5691c4972de5e43b6f866779"
+    }
+  ]
+}

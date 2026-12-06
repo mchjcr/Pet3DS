@@ -11,10 +11,12 @@ BUILD := build
 SOURCES := source
 INCLUDES := include
 APP_TITLE := Pet3DS
-APP_DESCRIPTION := Configure your pets for Nintendo 3DS
+VERSION_SCRIPT := $(if $(TOPDIR),$(TOPDIR),$(CURDIR))/tools/app_version.py
+APP_VERSION_LABEL := $(shell python3 "$(VERSION_SCRIPT)" --display)
+APP_DESCRIPTION := HOME Menu pets - v$(APP_VERSION_LABEL)
 APP_AUTHOR := Pet3DS
 export APP_TITLE APP_DESCRIPTION APP_AUTHOR
-CIA_VERSION ?= 1.0.4
+CIA_VERSION ?= $(shell python3 "$(VERSION_SCRIPT)" --numeric)
 
 ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH)
@@ -53,6 +55,7 @@ clean:
 else
 $(OUTPUT).3dsx: $(OUTPUT).elf $(_3DSXDEPS)
 $(OUTPUT).elf: $(OFILES)
+$(OUTPUT).smdh: $(TOPDIR)/include/app_version.h $(TOPDIR)/tools/app_version.py
 $(OFILES): $(wildcard $(TOPDIR)/include/*.h)
 -include $(DEPSDIR)/*.d
 endif
