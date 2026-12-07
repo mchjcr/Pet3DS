@@ -32,8 +32,9 @@ typedef struct {
     uint16_t durations[HOME_PROFILE_PETS][PET_FRAMES];
     PetTilt tilt;
     PetBounds bounds[HOME_PROFILE_PETS][PET_FRAMES];
+    HomeSettings settings;
 } HomeData;
 
 _Static_assert(sizeof(PetProfile) == 232, "Native profile layout");
 _Static_assert(sizeof(HomeSettings) <= 2560, "HOME read-only padding");
-_Static_assert(sizeof(HomeData) == 3572, "HOME runtime resource layout");
+_Static_assert(sizeof(HomeData) == 4280, "HOME runtime resource layout v2");

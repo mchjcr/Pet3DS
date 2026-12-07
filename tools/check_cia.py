@@ -54,7 +54,7 @@ def main():
         assert int.from_bytes(header[0x248:0x24F], "little") == 0x8180, "Unexpected filesystem permissions"
         services = {header[i:i + 8].rstrip(b"\0").decode("ascii")
                     for i in range(0x250, 0x360, 8) if header[i]}
-        assert services == {"APT:U", "am:u", "cfg:u", "fs:USER", "gsp::Gpu", "gsp::Lcd", "hid:USER", "ptm:u"}
+        assert services == {"APT:U", "ac:u", "am:u", "am:net", "cfg:u", "fs:USER", "gsp::Gpu", "gsp::Lcd", "hid:USER", "ptm:u", "soc:U", "ps:ps"}
 
         for kind in ("romfs", "exefs"):
             command = [ctrtool, "--" + kind + "dir=" + str(temp / kind)]

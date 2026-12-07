@@ -3,6 +3,7 @@
 #include "ui_texture.h"
 #include "ui_catalogue.h"
 #include "catalogue.h"
+#include "startup.h"
 
 #include <citro2d.h>
 #include <string.h>
@@ -16,6 +17,13 @@ static Tex3DS_SubTexture thumbs[UI_ICON_INDEX + 1];
 static C2D_Image atlas;
 static UiState *state;
 static bool c3dReady, c2dReady;
+static const char *initError = "Could not initialize the graphical interface.";
+const char *uiGpuError(void) { return initError; }
+static bool gpuFail(const char *message) {
+    initError = message;
+    startupTrace(message);
+    return false;
+}
 
 typedef struct {
     C3D_Tex texture;
@@ -107,18 +115,29 @@ static void petImage(void *context, const Pet *pet, float x, float y, float scal
 
 bool uiGpuInit(UiState *ui) {
     state = ui;
+    startupTrace("GPU: initializing Citro3D");
     c3dReady = C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
-    if (!c3dReady) return false;
+    if (!c3dReady) return gpuFail("Could not initialize Citro3D.");
+    startupTrace("GPU: initializing Citro2D");
     c2dReady = C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
-    if (!c2dReady) return false;
+    if (!c2dReady) return gpuFail("Could not initialize Citro2D.");
     C2D_Prepare();
+    startupTrace("GPU: creating render targets");
     targets[0] = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
     targets[1] = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
+    if (!targets[0] || !targets[1]) return gpuFail("Could not create the screen render targets.");
     textBuffer = C2D_TextBufNew(4096);
+    if (!textBuffer) return gpuFail("Could not allocate the interface text buffer.");
+    startupTrace("GPU: loading system font");
     font = C2D_FontLoadSystem(CFG_REGION_USA);
+    // NULL selects the normal shared system font in Citro2D. It is a valid
+    // success result, used by TextFontParse and the glyph helpers as a fallback.
+    startupTrace("GPU: loading thumbnail atlas");
     sheet = C2D_SpriteSheetLoad("romfs:/ui/thumbnails.t3x");
-    if (!targets[0] || !targets[1] || !textBuffer || !sheet) return false;
+    if (!sheet) return gpuFail("Could not load romfs:/ui/thumbnails.t3x.");
+    startupTrace("GPU: reading thumbnail texture");
     atlas = C2D_SpriteSheetGetImage(sheet, 0);
+    if (!atlas.tex || !atlas.subtex) return gpuFail("The thumbnail atlas has no valid texture.");
     Tex3DS_SubTexture source = *atlas.subtex;
     float unitX = (source.right - source.left) / UI_THUMB_ATLAS_WIDTH;
     float unitY = (source.top - source.bottom) / UI_THUMB_ATLAS_HEIGHT;
@@ -128,8 +147,10 @@ bool uiGpuInit(UiState *ui) {
                                       source.left + (x + 32) * unitX, source.top - (y + 32) * unitY};
     }
     C3D_TexSetFilter(atlas.tex, GPU_NEAREST, GPU_NEAREST);
+    startupTrace("GPU: allocating live pet textures");
     for (unsigned i = 0; i <= MAX_PETS; i++) {
-        if (!C3D_TexInit(&live[i].texture, UI_TEXTURE_SIZE, UI_TEXTURE_SIZE, GPU_RGBA8)) return false;
+        if (!C3D_TexInit(&live[i].texture, UI_TEXTURE_SIZE, UI_TEXTURE_SIZE, GPU_RGBA8))
+            return gpuFail("Could not allocate a pet preview texture.");
         live[i].ready = true;
         live[i].image = (C2D_Image){&live[i].texture, &live[i].subtex};
         C3D_TexSetFilter(&live[i].texture, GPU_NEAREST, GPU_NEAREST);
@@ -138,7 +159,7 @@ bool uiGpuInit(UiState *ui) {
 }
 
 void uiGpuDraw(const UiState *ui) {
-    C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+    if (!C3D_FrameBegin(C3D_FRAME_SYNCDRAW)) return;
     C2D_TextBufClear(textBuffer);
     UiCanvas canvas = {NULL, screen, rect, text, thumbnail, petImage};
     uiRender(ui, &canvas);

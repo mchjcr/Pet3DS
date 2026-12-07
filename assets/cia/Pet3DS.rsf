@@ -111,24 +111,31 @@ AccessControlInfo:
     Break: 60
     OutputDebugString: 61
     FlushProcessDataCache: 84
-  # am:u allows the existing AM_GetTitleInfo compatibility check.
+  # am:net installs only the verified Pet3DS update to SD. soc/ps provide TLS.
   ServiceAccessControl:
     - APT:U
+    - ac:u
     - am:u
+    - am:net
     - cfg:u
     - fs:USER
     - gsp::Gpu
     - gsp::Lcd
     - hid:USER
     - ptm:u
+    - soc:U
+    - ps:ps
 
 SystemControlInfo:
   SaveDataSize: 0KB
   RemasterVersion: $(APP_VERSION_MAJOR)
   StackSize: 0x40000
   Dependency:
+    ac: 0x0004013000002402
     am: 0x0004013000001502
     cfg: 0x0004013000001702
     gsp: 0x0004013000001c02
     hid: 0x0004013000001d02
     ptm: 0x0004013000002202
+    soc: 0x0004013000002e02
+    ps: 0x0004013000003102

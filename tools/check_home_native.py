@@ -96,7 +96,7 @@ class Machine:
             filename = "blyt/LncBase_U_00.bclyt" if screen else "blyt/LncBtmBtn_02.bclyt"
             assert b"P_PetBall" not in resources[filename]
             usd = section_for(layout_sections(resources[filename]), "usd1")
-            assert usd[:4] == b"usd1" and len(usd) == 3612
+            assert usd[:4] == b"usd1" and len(usd) == 4320
             runtimePane = HEAP + 0x12000 + screen * 0x3000
             userData = runtimePane + 0x200
             self.panes[(layout, "N_PetRuntime")] = runtimePane
@@ -116,8 +116,10 @@ class Machine:
             self.initializePane(runtimePane, "N_PetRuntime")
             self.children(root, children + [runtimePane])
         self.tick = 100000000
-        self.count = self.get(SETTINGS + 4)
-        self.profiles = [Profile.from_buffer_copy(bytes(self.uc.mem_read(SETTINGS + 8 + i * 232, 232))) for i in range(self.count)]
+        self.count = self.get(self.runtime[0] + 3572 + 4)
+        self.profiles = [Profile.from_buffer_copy(bytes(self.uc.mem_read(self.runtime[0] + 3572 + 8 + i * 232, 232))) for i in range(self.count)]
+        # Former code-patched settings must never be used by the v2 engine.
+        self.uc.mem_write(SETTINGS, bytes([0xA5]) * 708)
         self.code = bytes(self.uc.mem_read(self.engine, 0x306000 - self.engine))
         self.readonly = bytes(self.uc.mem_read(SETTINGS, 2560))
         self.recalculations = 0
@@ -374,8 +376,8 @@ def main():
     for fixture in [ignored, baseline_ignored]:
         for i, profile in enumerate(fixture.profiles):
             profile.flags &= ~(1 if i % 2 else 4)
-            fixture.uc.mem_write(SETTINGS + 8 + i * 232, bytes(profile))
-        fixture.put(SETTINGS + 8 + 3 * 232, 0)
+            for screen in range(2): fixture.uc.mem_write(fixture.runtime[screen] + 3572 + 8 + i * 232, bytes(profile))
+        for screen in range(2): fixture.put(fixture.runtime[screen] + 3572 + 8 + 3 * 232, 0)
         fixture.readonly = bytes(fixture.uc.mem_read(SETTINGS, 2560))
     for frame in range(20):
         for screen in range(2):

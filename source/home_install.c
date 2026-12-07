@@ -10,9 +10,13 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef __3DS__
+#include <3ds/result.h>
+#endif
 
 #define STAGE "sdmc:/luma/titles/Pet3DS-stage"
 #define JOURNAL "sdmc:/3ds/Pet3DS/home-operation.bin"
+#define RESTART_PENDING "sdmc:/3ds/Pet3DS/home-restart-pending.bin"
 #define MARKER "PET3DS.id"
 #define MAX_ARCHIVE 0xFFFFFFu
 
@@ -60,6 +64,9 @@ static void writeFloat(void *destination, float value) {
 static int exists(const char *path) {
     struct stat info;
     if (stat(path, &info) == 0) return 1;
+#ifdef __3DS__
+    if (errno < 0 && R_MODULE(errno) == RM_FS && R_SUMMARY(errno) == RS_NOTFOUND) return 0;
+#endif
     return errno == ENOENT ? 0 : -1;
 }
 
@@ -187,6 +194,23 @@ static bool operationPrepare(Operation *operation, uint64_t id, bool restore, Ho
     return directory(parent) && exists(operation->backup) == 0;
 }
 
+bool homeRestartRequired(void) { return exists(RESTART_PENDING) != 0; }
+void homeRestartCompleted(void) { remove(RESTART_PENDING); }
+static bool requireRestart(void) {
+    const uint32_t version = 2;
+    return writeFile(RESTART_PENDING, &version, sizeof(version));
+}
+static bool codeChanged(HomeRegion region) {
+    char folder[80], path[96];
+    activePath(folder, sizeof(folder), region);
+    snprintf(path, sizeof(path), "%s/code.ips", folder);
+    FileData active = {0}, prepared = {0};
+    bool same = readFile(path, &active, 16384) && readFile(STAGE "/code.ips", &prepared, 16384) &&
+                active.size == prepared.size && !memcmp(active.data, prepared.data, active.size);
+    free(active.data); free(prepared.data);
+    return !same;
+}
+
 static bool journalWrite(const Operation *operation) {
     return writeFile(JOURNAL ".tmp", operation, sizeof(*operation)) &&
            rename(JOURNAL ".tmp", JOURNAL) == 0;
@@ -206,7 +230,7 @@ const char *homeRestoreRegion(uint64_t operationId, HomeRegion region) {
     if (active < 0) return "Could not access HOME";
     if (active == 0) return NULL;
     Operation operation;
-    if (!operationPrepare(&operation, operationId, true, region) || !journalWrite(&operation)) return "Could not prepare the backup";
+    if (!operationPrepare(&operation, operationId, true, region) || !requireRestart() || !journalWrite(&operation)) return "Could not prepare the backup";
     if (rename(target, operation.backup) != 0) return "Could not back up the current patch";
     if (remove(JOURNAL) != 0) return "Stock restored. Journal cleanup pending";
     return NULL;
@@ -267,7 +291,12 @@ static bool patchLayout(uint8_t *data, size_t size, const Pet *pets, unsigned co
         if (!memcmp(pane, "usd1", 4) && runtimePane) {
             if (length != HOME_RUNTIME_DATA_OFFSET + sizeof(HomeData)) return false;
             HomeData runtime = {0};
+            runtime.settings.magic = 0x50334453;
+            runtime.settings.count = count;
             for (unsigned i = 0; i < count; i++) {
+                runtime.settings.pets[i] = pets[i].profile;
+                if ((pets[i].profile.flags & (PET_AUTO | PET_TILT)) == (PET_AUTO | PET_TILT) && pets[i].profile.speed > 0)
+                    runtime.settings.tiltEnabled[pets[i].screen] = 1;
                 memcpy(runtime.durations[i], pets[i].durations, sizeof(runtime.durations[i]));
                 memcpy(runtime.bounds[i], pets[i].bounds, sizeof(runtime.bounds[i]));
             }
@@ -484,13 +513,7 @@ static bool writeLauncher(const FileData *archive) {
     return valid && verifyFile(path, written, hash);
 }
 
-static bool ipsRecord(FILE *file, uint32_t address, const void *data, uint16_t size) {
-    uint32_t offset = address - 0x100000;
-    uint8_t header[] = {offset >> 16, offset >> 8, offset, size >> 8, size};
-    return fwrite(header, 1, 5, file) == 5 && fwrite(data, 1, size, file) == size;
-}
-
-static bool writeCode(const Pet *pets, unsigned count, HomeRegion region, bool battery) {
+static bool writeCode(unsigned count, HomeRegion region, bool battery) {
     FileData code = {0};
     char source[128];
     if (battery) snprintf(source, sizeof(source), "romfs:/home/battery/%s/%s",
@@ -498,29 +521,8 @@ static bool writeCode(const Pet *pets, unsigned count, HomeRegion region, bool b
     else snprintf(source, sizeof(source), "romfs:/home/%s/native.ips", homeRegionInfo(region)->name);
     if (!readFile(source, &code, 16384)) return false;
     bool valid = code.size >= 8 && !memcmp(code.data, "PATCH", 5) && !memcmp(code.data + code.size - 3, "EOF", 3);
-    HomeSettings settings = {.magic = 0x50334453, .count = count};
-    for (unsigned i = 0; i < count; i++) {
-        settings.pets[i] = pets[i].profile;
-        if ((pets[i].profile.flags & (PET_AUTO | PET_TILT)) == (PET_AUTO | PET_TILT) && pets[i].profile.speed > 0) {
-            settings.tiltEnabled[pets[i].screen] = 1;
-        }
-    }
-    FILE *file = valid ? fopen(STAGE "/code.ips", "wb") : NULL;
-    valid = file && fwrite(code.data, 1, code.size - 3, file) == code.size - 3 &&
-            (!count || ipsRecord(file, HOME_SETTINGS_ADDRESS, &settings, sizeof(settings))) &&
-            fwrite("EOF", 1, 3, file) == 3;
-    if (file && fclose(file) != 0) valid = false;
-    FileData saved = {0};
-    valid = valid && readFile(STAGE "/code.ips", &saved, 16384) &&
-            saved.size == code.size + (count ? 5 + sizeof(settings) : 0);
-    if (valid) {
-        size_t offset = code.size - 3;
-        valid = !memcmp(saved.data, code.data, offset) &&
-                !memcmp(saved.data + saved.size - 3, "EOF", 3) &&
-                (!count || !memcmp(saved.data + offset + 5, &settings, sizeof(settings)));
-    }
+    valid = valid && writeFile(STAGE "/code.ips", code.data, code.size);
     free(code.data);
-    free(saved.data);
     return valid;
 }
 
@@ -580,8 +582,9 @@ const char *homeApplyOptions(const Pet *pets, unsigned count, uint64_t operation
     FileData archive = {0};
     bool valid = !count || (buildArchive(pets, count, &archive) && writeLauncher(&archive));
     free(archive.data);
-    if (!valid || !writeCode(pets, count, region, battery) ||
+    if (!valid || !writeCode(count, region, battery) ||
         (battery && !writeBattery(region, count != 0))) return "Could not generate the patch";
+    if (codeChanged(region) && !requireRestart()) return "Could not record the required HOME engine restart";
     FileData credits = {0};
     valid = readFile("romfs:/home/PET-CREDITS.txt", &credits, 65536) &&
             writeFile(STAGE "/PET-CREDITS.txt", credits.data, credits.size);

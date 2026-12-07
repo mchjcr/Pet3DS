@@ -20,9 +20,11 @@ CIA_VERSION ?= $(shell python3 "$(VERSION_SCRIPT)" --numeric)
 
 ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH)
-CFLAGS += $(INCLUDE) -D__3DS__
+CFLAGS += $(INCLUDE) -D__3DS__ -fstack-usage
+CFLAGS += $(EXTRA_CFLAGS)
 LDFLAGS = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
-LIBS := -lcitro2d -lcitro3d -lctru -lm
+TLS_ROOT := $(if $(TOPDIR),$(TOPDIR),$(CURDIR))/build/tls/mbedtls-3.6.5
+LIBS := -lcitro2d -lcitro3d -lmbedtls -lmbedx509 -lmbedcrypto -lctru -lm
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 export OUTPUT := $(CURDIR)/$(TARGET)
@@ -30,11 +32,12 @@ export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source
 export DEPSDIR := $(CURDIR)/$(BUILD)
 export OFILES := $(notdir $(patsubst %.c,%.o,$(filter-out source/home_native.c,$(wildcard source/*.c))))
-export INCLUDE := -I$(CURDIR)/include -I$(CTRULIB)/include
-export LIBPATHS := -L$(CTRULIB)/lib
+export INCLUDE := -I$(CURDIR)/include -I$(CTRULIB)/include -I$(TLS_ROOT)/include
+export LIBPATHS := -L$(CTRULIB)/lib -L$(TLS_ROOT)/library
 export LD := $(CC)
 export _3DSXDEPS := $(OUTPUT).smdh
-export _3DSXFLAGS := --smdh=$(OUTPUT).smdh --romfs=$(CURDIR)/romfs
+ROMFS_STAGE := $(shell python3 $(CURDIR)/tools/stage_romfs.py --path)
+export _3DSXFLAGS := --smdh=$(OUTPUT).smdh --romfs=$(ROMFS_STAGE)
 
 .PHONY: all assets cia clean
 all: assets
@@ -42,10 +45,17 @@ all: assets
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
 assets:
+	$(PYTHON) tools/setup_update_tls.py
+	@mkdir -p romfs/update
+	cp assets/update/cacert.pem romfs/update/cacert.pem
+	cp assets/update/MBEDTLS-LICENSE.txt romfs/update/MBEDTLS-LICENSE.txt
+	cp assets/update/MPL-LICENSE.txt romfs/update/MPL-LICENSE.txt
+	cp assets/update/JSMN-LICENSE.txt romfs/update/JSMN-LICENSE.txt
 	$(PYTHON) tools/build_assets.py
 	$(PYTHON) tools/build_home_support.py
 	$(PYTHON) tools/build_battery_support.py
 	$(PYTHON) tools/build_ui_assets.py
+	$(PYTHON) tools/stage_romfs.py
 
 cia: all
 	$(PYTHON) tools/build_cia.py --version $(CIA_VERSION)

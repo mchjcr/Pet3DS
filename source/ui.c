@@ -202,7 +202,36 @@ static bool commitDraft(UiState *ui) {
 
 bool uiCommand(UiState *ui, UiAction action, unsigned index) {
     if (action == UI_NONE || ui->busy) return false;
+    if (ui->mode == UI_LUMA_PROMPT) {
+        if (action == UI_BACK || action == UI_EXIT) {
+            ui->mode = ui->returnMode; ui->lumaApplyPending = false;
+        }
+        if (action == UI_LUMA_ENABLE && ui->lumaApplyPending) {
+            ui->mode = ui->returnMode; ui->lumaApplyPending = false;
+            return true;
+        }
+        return false;
+    }
+    if (ui->mode == UI_UPDATE_PROMPT) {
+        if (action == UI_BACK || action == UI_EXIT) ui->mode = UI_UPDATES;
+        return action == UI_UPDATE_INSTALL && ui->updateAvailable && !ui->updateInstalled;
+    }
+    if (ui->mode == UI_UPDATES) {
+        if (action == UI_BACK) ui->mode = UI_LIST;
+        if (action == UI_UPDATE_OFFER && ui->updateAvailable && !ui->updateInstalled) ui->mode = UI_UPDATE_PROMPT;
+        if (action == UI_EXIT) { ui->mode = UI_LIST; return uiCommand(ui, action, index); }
+        return action == UI_UPDATE_CHECK && !ui->updateInstalled;
+    }
     if (ui->mode == UI_MESSAGE) {
+        if (ui->consoleRestart) {
+            if (action == UI_DISMISS) ui->running = false;
+            else if (action == UI_BACK || action == UI_EXIT) { ui->consoleRestart = false; ui->mode = ui->returnMode; }
+            return false;
+        }
+        if ((ui->updateInstalled || ui->exitAfterMessage || ui->homeReload) && (action == UI_DISMISS || action == UI_BACK || action == UI_EXIT)) {
+            ui->running = false;
+            return false;
+        }
         if (action == UI_DISMISS || action == UI_BACK) ui->mode = ui->returnMode;
         if (action == UI_EXIT) {
             ui->mode = ui->returnMode;
@@ -221,7 +250,8 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
     if (ui->mode == UI_HOME_OPTIONS) {
         HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
         const HomeRegionInfo *profile = homeRegionInfo(region);
-        if (action == UI_BACK) ui->mode = UI_LIST;
+        if (action == UI_UPDATES_OPEN) ui->mode = UI_UPDATES;
+        else if (action == UI_BACK) ui->mode = UI_LIST;
         else if (action == UI_EXIT) {
             ui->mode = UI_LIST;
             return uiCommand(ui, action, index);
@@ -270,6 +300,7 @@ bool uiCommand(UiState *ui, UiAction action, unsigned index) {
         return false;
     }
     switch (action) {
+        case UI_UPDATES_OPEN: ui->mode = UI_UPDATES; break;
         case UI_HOME_SETTINGS: ui->mode = UI_HOME_OPTIONS; break;
         case UI_TAB_PETS: ui->tab = UI_PETS; break;
         case UI_TAB_CATALOGUE:
@@ -325,7 +356,17 @@ static void addHit(UiHit *hits, unsigned capacity, unsigned *count, UiAction act
 
 unsigned uiHits(const UiState *ui, UiHit *hits, unsigned capacity) {
     unsigned count = 0;
-    if (ui->mode == UI_MESSAGE) {
+    if (ui->mode == UI_LUMA_PROMPT) {
+        addHit(hits, capacity, &count, UI_LUMA_ENABLE, 0, (UiRect){32, 144, 256, 32}, ui->lumaApplyPending);
+        addHit(hits, capacity, &count, UI_BACK, 0, (UiRect){32, 184, 256, 32}, true);
+    } else if (ui->mode == UI_UPDATE_PROMPT) {
+        addHit(hits, capacity, &count, UI_UPDATE_INSTALL, 0, (UiRect){32, 144, 256, 32}, ui->updateAvailable && !ui->updateInstalled);
+        addHit(hits, capacity, &count, UI_BACK, 0, (UiRect){32, 184, 256, 32}, true);
+    } else if (ui->mode == UI_UPDATES) {
+        addHit(hits, capacity, &count, UI_UPDATE_CHECK, 0, (UiRect){12, 116, 296, 32}, !ui->updateInstalled);
+        addHit(hits, capacity, &count, UI_UPDATE_OFFER, 0, (UiRect){12, 158, 296, 32}, ui->updateAvailable && !ui->updateInstalled);
+        addHit(hits, capacity, &count, UI_BACK, 0, (UiRect){12, 210, 296, 28}, true);
+    } else if (ui->mode == UI_MESSAGE) {
         if (!ui->busy) addHit(hits, capacity, &count, UI_DISMISS, 0, (UiRect){32, 180, 256, 32}, true);
     } else if (ui->mode == UI_EXIT_PROMPT) {
         addHit(hits, capacity, &count, UI_EXIT_SAVE, 0, (UiRect){32, 108, 256, 32}, true);
@@ -334,6 +375,7 @@ unsigned uiHits(const UiState *ui, UiHit *hits, unsigned capacity) {
     } else if (ui->mode == UI_HOME_OPTIONS) {
         HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
         const HomeRegionInfo *profile = homeRegionInfo(region);
+        addHit(hits, capacity, &count, UI_UPDATES_OPEN, 0, (UiRect){216, 8, 92, 28}, true);
         addHit(hits, capacity, &count, UI_HOME_REGION, 0, (UiRect){12, 44, 296, 30}, true);
         addHit(hits, capacity, &count, UI_BATTERY, 0, (UiRect){12, 106, 296, 30}, profile->battery || ui->home.battery);
         addHit(hits, capacity, &count, UI_HOME_PETS, 0, (UiRect){12, 168, 296, 30}, profile->pets);

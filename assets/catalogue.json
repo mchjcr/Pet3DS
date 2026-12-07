@@ -4,19 +4,23 @@
   "types": [
     "agumon",
     "bulbasaur",
+    "bun",
     "bunny",
     "cat",
     "charmander",
     "chicken",
     "clippy",
     "cockatiel",
+    "coral",
     "crab",
+    "cupcake",
     "deno",
     "djinn",
     "dog",
     "eevee",
     "espeon",
     "finley",
+    "fishbowl",
     "fox",
     "frog",
     "gabumon",
@@ -17700,6 +17704,164 @@
           "width": 32,
           "height": 32,
           "frames": 4
+        }
+      ]
+    },
+    {
+      "type": "fishbowl",
+      "color": "blue",
+      "label": "Fish bowl",
+      "family": "Aquarium",
+      "movement_orientation": "front",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 0,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Swim",
+          "source": "cozy/tinyfish.gif",
+          "duration_ms": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100
+          ],
+          "file": "fishbowl_blue_idle.p3a",
+          "width": 16,
+          "height": 16,
+          "frames": 9
+        }
+      ]
+    },
+    {
+      "type": "coral",
+      "color": "pink",
+      "label": "Coral",
+      "family": "Aquarium",
+      "movement_orientation": "front",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 0,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "cozy/corals.png",
+          "duration_ms": [
+            250
+          ],
+          "file": "coral_pink_idle.p3a",
+          "width": 16,
+          "height": 16,
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "type": "coral",
+      "color": "gray",
+      "label": "Coral",
+      "family": "Aquarium",
+      "movement_orientation": "front",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 0,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "cozy/corals.png",
+          "duration_ms": [
+            250
+          ],
+          "file": "coral_gray_idle.p3a",
+          "width": 16,
+          "height": 16,
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "type": "cupcake",
+      "color": "pink",
+      "label": "Cupcake",
+      "family": "Kawaii food",
+      "movement_orientation": "front",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 0,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "cozy/food_sprites_0.png",
+          "duration_ms": [
+            250
+          ],
+          "file": "cupcake_pink_idle.p3a",
+          "width": 16,
+          "height": 16,
+          "frames": 1
+        }
+      ]
+    },
+    {
+      "type": "bun",
+      "color": "cream",
+      "label": "Sweet bun",
+      "family": "Kawaii food",
+      "movement_orientation": "front",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 0,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "cozy/food_sprites_0.png",
+          "duration_ms": [
+            250
+          ],
+          "file": "bun_cream_idle.p3a",
+          "width": 16,
+          "height": 16,
+          "frames": 1
         }
       ]
     }

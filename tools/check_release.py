@@ -17,7 +17,9 @@ def main():
     args = parser.parse_args()
     output = ROOT / "build/releases" / args.version
     expected = {"Pet3DS.cia", APP + ".3dsx", "Pet3DS-" + args.version + ".zip",
-                "Pet3DS.unistore", "fbi-qr.png", "download-qr.png"}
+                "Pet3DS.unistore", "fbi-qr.png", "download-qr.png", APP + ".smdh"}
+    if "-" not in args.version:
+        expected.add("Pet3DS-update.txt")
     assert {p.name for p in output.iterdir() if p.is_file()} == expected
     cia = json.loads((output / "validation/CIA-VALIDATION.json").read_text())
     launcher = json.loads((output / "validation/3DSX-VALIDATION.json").read_text())
@@ -25,6 +27,13 @@ def main():
     assert cia["display_version"] == launcher["display_version"] == args.version[1:]
     assert sha256((output / "Pet3DS.cia").read_bytes()).hexdigest() == cia["cia_sha256"]
     assert sha256((output / (APP + ".3dsx")).read_bytes()).hexdigest() == launcher["3dsx_sha256"]
+    if "-" not in args.version:
+        lines = (output / "Pet3DS-update.txt").read_text().splitlines()
+        assert lines[:2] == ["PET3DS-UPDATE 1", "version " + args.version[1:]]
+        for line, name in zip(lines[2:], ("Pet3DS.cia", APP + ".3dsx", APP + ".smdh"), strict=True):
+            _, size, digest = line.split()
+            data = (output / name).read_bytes()
+            assert int(size) == len(data) and digest == sha256(data).hexdigest()
     store = json.loads((output / "Pet3DS.unistore").read_text())
     root_url = "https://github.com/" + args.repository
     raw_url = "https://raw.githubusercontent.com/" + args.repository
@@ -44,7 +53,7 @@ def main():
         assert archive.read("3ds/" + APP + "/" + APP + ".3dsx") == (output / (APP + ".3dsx")).read_bytes()
         assert archive.read("3ds/" + APP + "/" + APP + ".smdh") == (ROOT / "distribution" / (APP + ".smdh")).read_bytes()
         assert archive.read("3ds/Pet3DS/PET-CREDITS.txt") == (ROOT / "romfs/home/PET-CREDITS.txt").read_bytes()
-        for name in ("INSTALL.md", "RECOVERY.md", "REGIONS.md", "LICENSE", "THIRD_PARTY_NOTICES.md"):
+        for name in ("INSTALL.md", "RECOVERY.md", "REGIONS.md", "UPDATES.md", "HOME-RELOAD.md", "LICENSES/MBEDTLS.txt", "LICENSES/MPL.txt", "LICENSES/JSMN.txt", "LICENSE", "THIRD_PARTY_NOTICES.md"):
             assert archive.read(name)
         for name in ("fbi-qr.png", "download-qr.png"):
             assert archive.read("images/" + name) == (output / name).read_bytes()
@@ -52,7 +61,7 @@ def main():
         for name in ("fbi-qr.png", "download-qr.png"):
             original = subprocess.check_output(["git", "show", "v1.0.4:docs/images/" + name], cwd=ROOT)
             assert (output / name).read_bytes() == original
-    print("Six installation assets verified; ZIP, UniStore dependencies and legacy QR images passed")
+    print("Installation assets, update manifest, ZIP, UniStore dependencies and legacy QR images passed")
 
 
 if __name__ == "__main__":

@@ -868,6 +868,11 @@ static const AnimationInfo ANIMATIONS[] = {
     {"idle", "romfs:/pets/miku_shimeji_idle.p3a", "Idle"},
     {"walk", "romfs:/pets/miku_shimeji_walk.p3a", "Walk"},
     {"walk_fast", "romfs:/pets/miku_shimeji_walk_fast.p3a", "Run"},
+    {"idle", "romfs:/pets/fishbowl_blue_idle.p3a", "Swim"},
+    {"idle", "romfs:/pets/coral_pink_idle.p3a", "Idle"},
+    {"idle", "romfs:/pets/coral_gray_idle.p3a", "Idle"},
+    {"idle", "romfs:/pets/cupcake_pink_idle.p3a", "Idle"},
+    {"idle", "romfs:/pets/bun_cream_idle.p3a", "Idle"},
 };
 static const Variant VARIANTS[] = {
     {"bunny", "gray", 0, 8},
@@ -997,5 +1002,10 @@ static const Variant VARIANTS[] = {
     {"gabumon", "blue", 856, 3},
     {"miku", "retro", 859, 3},
     {"miku", "shimeji", 862, 3},
+    {"fishbowl", "blue", 865, 1},
+    {"coral", "pink", 866, 1},
+    {"coral", "gray", 867, 1},
+    {"cupcake", "pink", 868, 1},
+    {"bun", "cream", 869, 1},
 };
-#define VARIANT_COUNT 127
+#define VARIANT_COUNT 132

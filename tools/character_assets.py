@@ -1,6 +1,7 @@
 """Load pinned character artwork and adapt it to the existing pet format."""
 
 from concurrent.futures import ThreadPoolExecutor
+from collections import deque
 import hashlib
 from io import BytesIO
 import json
@@ -313,6 +314,43 @@ def miku_style_variant(entry):
     return directional_variant(entry, animations, "miku-" + entry["format"])
 
 
+def cozy_variant(entry):
+    source = Image.open(ASSETS / "source" / entry["file"])
+    frames, durations = [], []
+    for frame in ImageSequence.Iterator(source):
+        image = frame.convert("RGBA")
+        if entry["crop"]:
+            image = image.crop(tuple(entry["crop"]))
+        if entry.get("background"):
+            # GIF previews can have an opaque matte. Remove only its connected
+            # border, preserving white highlights enclosed inside the bowl.
+            background = tuple(entry["background"])
+            pixels = image.load()
+            queue = deque([(x, y) for x in range(image.width) for y in (0, image.height - 1)] +
+                          [(x, y) for y in range(image.height) for x in (0, image.width - 1)])
+            seen = set()
+            while queue:
+                x, y = queue.popleft()
+                if (x, y) in seen or not (0 <= x < image.width and 0 <= y < image.height):
+                    continue
+                seen.add((x, y))
+                if pixels[x, y][:3] != background:
+                    continue
+                pixels[x, y] = (0, 0, 0, 0)
+                queue.extend(((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)))
+        image.putalpha(image.getchannel("A").point(lambda value: 255 if value >= 128 else 0))
+        frames.append(image)
+        durations.append(max(10, frame.info.get("duration", 250)))
+    # The bowl, coral and food are decorations. Never slide front-facing
+    # artwork across HOME or enable tilt without a directional walking set.
+    return {"type": entry["species"], "color": entry["color"], "label": entry["label"],
+            "family": entry["family"], "movement_orientation": "front",
+            "behavior": {"starting_state": "sitIdle", "speed": 0,
+                         "transitions": {"sitIdle": ["sitIdle"]}},
+            "animations": [{"name": "idle", "label": "Swim" if source.n_frames > 1 else "Idle",
+                            "source": entry["file"], "images": frames, "duration_ms": durations}]}
+
+
 def character_variants():
     manifest = json.loads((ASSETS / "sources.json").read_text())
     ensure_sources(manifest)
@@ -322,6 +360,7 @@ def character_variants():
     variants += [sheet_variant(entry) for entry in manifest["sheet_characters"]]
     variants += [baked_variant(entry) for entry in manifest["baked_characters"]]
     variants += [miku_style_variant(entry) for entry in manifest["miku_styles"]]
+    variants += [cozy_variant(entry) for entry in manifest.get("cozy_characters", [])]
     order = [tuple(pair) for pair in manifest["catalogue_order"]]
     keys = [(v["type"], v["color"]) for v in variants]
     if len(set(order)) != len(order) or set(keys) != set(order):

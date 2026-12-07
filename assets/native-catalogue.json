@@ -12248,5 +12248,100 @@
       ]
     },
     "climbs": false
+  },
+  {
+    "type": "fishbowl",
+    "color": "blue",
+    "frames": 9,
+    "unique_frames": 9,
+    "texture_bytes": 8232,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "coral",
+    "color": "pink",
+    "frames": 1,
+    "unique_frames": 1,
+    "texture_bytes": 4136,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "coral",
+    "color": "gray",
+    "frames": 1,
+    "unique_frames": 1,
+    "texture_bytes": 4136,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "cupcake",
+    "color": "pink",
+    "frames": 1,
+    "unique_frames": 1,
+    "texture_bytes": 4136,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "bun",
+    "color": "cream",
+    "frames": 1,
+    "unique_frames": 1,
+    "texture_bytes": 4136,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
   }
 ]

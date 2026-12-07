@@ -98,7 +98,7 @@ int main(void) {
     uiCommand(&ui,UI_COMMIT,0);
     assert(!ui.dirty && ui.count==2 && ui.pets[0].animation.pixels==unchangedPixels);
     uiCommand(&ui,UI_TAB_CATALOGUE,0);
-    assert(uiItemCount(&ui)==UI_SPECIES_COUNT && UI_SPECIES_COUNT==54);
+    assert(uiItemCount(&ui)==UI_SPECIES_COUNT && UI_SPECIES_COUNT==58);
     hitboxes(&ui);
     snapshot(&ui,"catalog");
     uiCommand(&ui,UI_PICK_CARD,1);
@@ -279,6 +279,17 @@ int main(void) {
             assert(!strcmp(uiAnimationLabel(&ui.draft),"Walk"));
             uiCommand(&ui,UI_ANIMATION_NEXT,0);
             assert(!strcmp(uiAnimationLabel(&ui.draft),"Run"));
+        } else if(ui.draft.profile.speed==0) {
+            float position=ui.draft.motion.x;
+            for(unsigned frame=0;frame<30;frame++) {
+                ui.tiltDirection=frame%2 ? -1 : 1;
+                uiStep(&ui,0.1f);
+                assert(ui.draft.motion.x==position && !ui.draft.motion.tiltDriven);
+            }
+            char name[64];snprintf(name,sizeof(name),"edit-%s",species);
+            snapshot(&ui,name);
+            uiCommand(&ui,UI_TILT,0);
+            assert(ui.draft.motion.x==position);
         } else if(strcmp(UI_SPECIES[i].group,"Pokemon")) {
             assert(!strcmp(uiAnimationLabel(&ui.draft),"Idle"));
             uiCommand(&ui,UI_MODE_FIXED,0);
@@ -315,6 +326,41 @@ int main(void) {
         }
         uiCommand(&ui,UI_BACK,0);
     }
+    ui.mode=UI_LUMA_PROMPT;ui.returnMode=UI_HOME_OPTIONS;ui.lumaApplyPending=true;
+    hitboxes(&ui);snapshot(&ui,"luma-confirmation");
+    assert(!uiCommand(&ui,UI_APPLY,0) && !uiCommand(&ui,UI_SAVE,0));
+    assert(!uiCommand(&ui,UI_BACK,0) && ui.mode==UI_HOME_OPTIONS && !ui.lumaApplyPending);
+    ui.mode=UI_LUMA_PROMPT;ui.lumaApplyPending=true;
+    assert(uiCommand(&ui,UI_LUMA_ENABLE,0) && ui.mode==UI_HOME_OPTIONS && !ui.lumaApplyPending);
+    assert(!uiCommand(&ui,UI_LUMA_ENABLE,0));
+    ui.mode=UI_LIST;
+    uiCommand(&ui,UI_UPDATES_OPEN,0);
+    assert(ui.mode==UI_UPDATES);
+    hitboxes(&ui);snapshot(&ui,"updates");
+    assert(!uiCommand(&ui,UI_UPDATE_INSTALL,0));
+    assert(!uiCommand(&ui,UI_UPDATE_OFFER,0) && ui.mode==UI_UPDATES);
+    ui.updateAvailable=true;strcpy(ui.updateVersion,"1.0.7");
+    uiCommand(&ui,UI_UPDATE_OFFER,0);
+    assert(ui.mode==UI_UPDATE_PROMPT);
+    hitboxes(&ui);snapshot(&ui,"update-confirmation");
+    assert(uiCommand(&ui,UI_UPDATE_INSTALL,0));
+    uiCommand(&ui,UI_BACK,0);
+    assert(ui.mode==UI_UPDATES && !uiCommand(&ui,UI_UPDATE_INSTALL,0));
+    assert(uiCommand(&ui,UI_UPDATE_CHECK,0));
+    ui.busy=true;assert(!uiCommand(&ui,UI_UPDATE_CHECK,0));ui.busy=false;
+    ui.updateInstalled=true;uiMessage(&ui,"Update installed","Close and reopen Pet3DS.");
+    hitboxes(&ui);snapshot(&ui,"update-installed");
+    uiCommand(&ui,UI_DISMISS,0);assert(!ui.running);
+    ui.updateInstalled=false;ui.updateRestart=false;ui.running=true;ui.homeReload=true;
+    uiMessage(&ui,"Pets applied","Return to HOME to reload the menu.");
+    hitboxes(&ui);snapshot(&ui,"home-reload-ready");
+    assert(!uiCommand(&ui,UI_BACK,0) && !ui.running);
+    ui.homeReload=false;ui.running=true;ui.consoleRestart=true;ui.mode=UI_LIST;
+    uiMessage(&ui,"HOME code updated","Restart the console once to activate the new engine.");
+    hitboxes(&ui);snapshot(&ui,"home-engine-restart");
+    assert(!uiCommand(&ui,UI_BACK,0) && ui.running && !ui.consoleRestart);
+    ui.consoleRestart=true;uiMessage(&ui,"HOME code updated","Restart the console once.");
+    assert(!uiCommand(&ui,UI_DISMISS,0) && !ui.running && ui.consoleRestart);
     uiFree(&ui);
     puts("UI state, edits, cancel, limits, touch release, drag, paging and hitboxes passed");
     return 0;
@@ -404,7 +450,7 @@ def main():
         subprocess.run([str(binary)], cwd=temp, check=True)
         variants = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
         order = json.loads((ROOT / "build/ui-catalogue-order.json").read_text())
-        group_names = ["VS Code Pets", "Pokemon", "Digimon", "Golden Sun", "Hatsune Miku", "Kirby", "Mario", "Sonic", "Zelda"]
+        group_names = ["VS Code Pets", "Pokemon", "Digimon", "Golden Sun", "Hatsune Miku", "Kirby", "Mario", "Sonic", "Zelda", "Aquarium", "Kawaii food"]
         assert list(dict.fromkeys(row["group"] for row in order)) == group_names
         assert [row["species"] for row in order[:27]] == list(dict.fromkeys(v["type"] for v in variants[:95]))
         assert sorted(index for row in order for index in row["variants"]) == list(range(len(variants)))

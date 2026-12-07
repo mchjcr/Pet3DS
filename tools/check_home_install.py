@@ -12,6 +12,7 @@ import tempfile
 from build_assets import ROOT
 from native_formats import darc_entries, decompress_lz11, layout_sections, pane_section
 from build_battery_support import ips_records, merge_ips
+from stage_romfs import staged_romfs
 
 HARNESS = r'''
 #include "pets.h"
@@ -48,6 +49,9 @@ int main(int argc, char **argv) {
         }
         return 0;
     }
+    if (!strcmp(argv[1], "restart-required")) { assert(homeRestartRequired()); return 0; }
+    if (!strcmp(argv[1], "restart-clear")) { homeRestartCompleted(); assert(!homeRestartRequired()); return 0; }
+    if (!strcmp(argv[1], "restart-not-required")) { assert(!homeRestartRequired()); return 0; }
     if (!strcmp(argv[1], "limit")) {
         Pet pets[MAX_PETS] = {0};
         unsigned count = 0;
@@ -224,7 +228,7 @@ def main():
         active.mkdir(parents=True)
         (active / "previous-mod.bin").write_bytes(b"previous HOME preserved")
         (sd / "3ds/Pet3DS").mkdir(parents=True)
-        shutil.copytree(ROOT / "romfs", temporary / "romfs:")
+        shutil.copytree(staged_romfs(), temporary / "romfs:")
         source = temporary / "check.c"
         source.write_text(HARNESS)
         compiler = shutil.which("cc")
@@ -254,6 +258,16 @@ def main():
         launcher = (active / "romfs/launcher_LZ.bin").read_bytes()
         (output / "code.ips").write_bytes(patch)
         (output / "launcher_LZ.bin").write_bytes(launcher)
+        run("restart-required");run("restart-clear")
+        original_config = config.read_text()
+        config.write_text(args.selection.read_text() if args.selection else
+            "PET3DS 3\nfishbowl blue idle 2 1 1 1\ncoral gray idle 2 1 1 1\nbunny gray idle 2 1 0 1\n")
+        run("apply", 1001)
+        assert (active / "code.ips").read_bytes() == patch, "Pet choices changed executable patch"
+        assert (active / "romfs/launcher_LZ.bin").read_bytes() != launcher
+        run("restart-not-required")
+        shutil.copytree(active, ROOT / "build/native-reload-check", dirs_exist_ok=True)
+        config.write_text(original_config);run("apply", 1002);run("restart-not-required")
         original = files(decompress_lz11((ROOT / "assets/home-original/launcher_LZ.bin").read_bytes()))
         rebuilt = files(decompress_lz11(launcher))
         changed = [name for name in original if original[name] != rebuilt[name]]
@@ -278,8 +292,9 @@ def main():
                     slot = int(texture_name[8])
                     assert slot % 2 == screen, "A screen loads another screen's pet texture"
             runtime = next(data for kind, data in sections if kind == "usd1")
-            assert len(runtime) == 3612 and struct.unpack_from("<I", runtime, 16)[0] == 28
+            assert len(runtime) == 4320 and struct.unpack_from("<I", runtime, 16)[0] == 28
             assert any(runtime[40 + 92:]), "Animation durations were not initialized"
+            assert struct.unpack_from("<II", runtime, 40 + 3572) == (0x50334453, 3)
         for i in range(3):
             assert rebuilt[f"timg/PetAtlas{i}.bclim"][-40:-36] == b"CLIM"
             assert rebuilt[f"timg/PetAtlas{i}.bclim"][-8] == 7
@@ -366,8 +381,7 @@ def main():
             assert not (target / "exheader.bin").exists()
             expected = ips_records((ROOT / f"romfs/home/{region}/native.ips").read_bytes())
             actual = ips_records((target / "code.ips").read_bytes())
-            assert actual[:-1] == expected
-            assert actual[-1] == ips_records(patch)[-1]  # Identical pet settings.
+            assert actual == expected
             shutil.copytree(target, ROOT / f"build/native-check-{region}", dirs_exist_ok=True)
         run("battery-combined-jpn", 413)
         jpn = sd / "luma/titles/0004003000008202"

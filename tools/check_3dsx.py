@@ -15,13 +15,16 @@ def main():
     manifest = json.loads((ROOT / "build/cia/manifest.json").read_text())
     elf = ROOT / "Pet3DS-UI.elf"
     app = ROOT / "Pet3DS-UI.3dsx"
+    resources = Path(manifest.get("romfs_stage", ROOT / "romfs"))
+    assert {str(p.relative_to(resources)): sha256(p.read_bytes()).hexdigest()
+            for p in resources.rglob("*") if p.is_file()} == manifest["romfs"]
     assert sha256(elf.read_bytes()).hexdigest() == manifest["elf_sha256"]
     assert sha256((ROOT / "Pet3DS.cia").read_bytes()).hexdigest() == manifest["cia_sha256"]
     tool = shutil.which("3dsxtool") or str(Path(os.environ.get("DEVKITPRO", "/opt/devkitpro")) / "tools/bin/3dsxtool")
     with tempfile.TemporaryDirectory(prefix="pet3ds-3dsx-check-") as directory:
         output = Path(directory) / "Pet3DS-UI.3dsx"
         subprocess.run([tool, str(elf), str(output), "--smdh=" + str(ROOT / "Pet3DS-UI.smdh"),
-                        "--romfs=" + str(ROOT / "romfs")], capture_output=True, check=True)
+                        "--romfs=" + str(resources)], capture_output=True, check=True)
         assert output.read_bytes() == app.read_bytes(), "3DSX differs from the shared executable/resources"
     report = {"status": "passed", "version": manifest["version"],
               "display_version": manifest["display_version"],

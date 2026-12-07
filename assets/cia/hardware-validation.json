@@ -32,6 +32,176 @@
         "3DSX saving on console",
         "New battery and regional functions on console"
       ]
+    },
+    {
+      "artifact": "Pet3DS-startup-test3.cia",
+      "version": "1.0.6",
+      "release": "test-cia-20261206-247efe88",
+      "status": "startup_confirmed",
+      "cia_sha256": "5fde4327679b3e0f59010e2ff3959e7d05aecbf7e00f12405edaacee7a41ff8e",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "setup": "FBI installation of temporary diagnostic CIA; user supplied app and startup.log photos",
+      "checks": [
+        "Reached graphical UI and first frame",
+        "Existing Squirtle selection appears in the top preview"
+      ],
+      "issues": [
+        "Bottom-screen colors corrupted by the diagnostic console RGB565 mode"
+      ],
+      "pending": [
+        "RGB8 correction in test 4",
+        "Network/update check",
+        "CIA self-update",
+        "Apply for new decorations"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-startup-test5.cia",
+      "version": "1.0.6",
+      "release": "test-cia-20261206-247efe88",
+      "status": "startup_confirmed",
+      "cia_sha256": "c416ecb053118a1e975947062cc09650de407012ed9b983b65fc12bbb00ac1da",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "setup": "User confirmed no crash; authorized NTR screen capture and FTP startup.log retrieval",
+      "checks": [
+        "Graphical UI opens with normal colors",
+        "Manual update check returns an error without crashing"
+      ],
+      "issues": [
+        "Update check fails during DNS/TCP connection setup before TLS handshake"
+      ],
+      "pending": [
+        "Successful GitHub check",
+        "CIA self-update",
+        "3DSX update"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-startup-test6.cia",
+      "version": "1.0.6",
+      "release": "test-cia-20261206-247efe88",
+      "status": "startup_confirmed",
+      "cia_sha256": "548ed9a66371e351875bfaa379dfd62dff0e2dfe2397fbb4d6e5715de2e47aa1",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "setup": "User reported TCP connection failed code -26; authorized FTP startup.log retrieval",
+      "checks": [
+        "UI opens without crash",
+        "DNS resolution and socket configuration succeed"
+      ],
+      "issues": [
+        "SO_ERROR returns native -26 after readiness; update check rejects it before TLS"
+      ],
+      "pending": [
+        "Successful GitHub check",
+        "CIA self-update",
+        "3DSX update"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-startup-test7.cia",
+      "version": "1.0.6",
+      "release": "test-cia-20261206-247efe88",
+      "status": "update_check_confirmed",
+      "cia_sha256": "ffa522d2c2dbe4ee15e2423134211c4963b563ff3507f73db6dd3c28410103ab",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "setup": "User installed temporary CIA and confirmed Check updates reports the latest version",
+      "checks": [
+        "App opens without crashing",
+        "Manual GitHub update check completes",
+        "Current-version result shown successfully"
+      ],
+      "pending": [
+        "Automatic startup check on console",
+        "CIA self-update installation and restart",
+        "3DSX replacement and reopening",
+        "Cancellation and sleep/HOME transitions on console"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-install-fast-starter.cia",
+      "cia_sha256": "73ae8280b11180ad71a24c6ddc31959b34004169b185384030cb23bb734f0719",
+      "setup": "FBI-installed fast starter downloaded, verified and self-installed the pinned 1.0.6 target",
+      "checks": [
+        "Visible percentage and MiB progress",
+        "User reported faster download and progress past 50%",
+        "CIA update installation completed",
+        "Restart Pet3DS chainloaded updated target"
+      ],
+      "version": "1.0.6",
+      "release": "test-cia-20261206-247efe88",
+      "status": "update_install_confirmed",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "pending": [
+        "Automatic startup check observation",
+        "3DSX replacement and reopening",
+        "Selection/settings preservation confirmation",
+        "Cancellation and sleep/HOME transitions on console"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-install-target.cia",
+      "cia_sha256": "2008ec94b3091684362f15d935d18f64776d9fe93e8ac8eb926cc0f8a183bbaa",
+      "setup": "Installed internally by the fast starter; user confirmed successful restart and version without -dev",
+      "checks": [
+        "Updated CIA reopened successfully",
+        "Interface shows 1.0.6 without -dev"
+      ],
+      "version": "1.0.6",
+      "release": "test-cia-20261206-247efe88",
+      "status": "update_install_confirmed",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "pending": [
+        "Automatic startup check observation",
+        "3DSX replacement and reopening",
+        "Selection/settings preservation confirmation",
+        "Cancellation and sleep/HOME transitions on console"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-HOME-Test.cia",
+      "version": "1.0.7",
+      "release": "test-cia-20261206-247efe88",
+      "status": "home_reload_partial",
+      "cia_sha256": "42940535e94b4200d6b55186d8a7bfbb679998ba2e1157510adb2ba0c85f8985",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "checks": [
+        "Coral color change visible after HOME reload"
+      ],
+      "issues": [
+        "Changing species produced clipped/repeated sprites; selection and disk patch verified by FTP",
+        "Previous engine stored pet profiles in executable rodata, separate from reloaded textures"
+      ],
+      "pending": [
+        "Resource-owned profiles in 1.0.8",
+        "Initial engine reboot and subsequent pet-only HOME reload validation"
+      ]
+    },
+    {
+      "artifact": "Pet3DS-HOME-Resources-Test.cia",
+      "version": "1.0.8",
+      "release": "test-cia-20261206-247efe88",
+      "status": "home_reload_confirmed",
+      "cia_sha256": "b3337d2ede365096c389a251433bab1900d65c823a9c40e2e42ef6ce2a0d9e06",
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "setup": "User confirmed the complete 1.0.8-dev engine activation and later pet-change HOME reload test",
+      "checks": [
+        "HOME engine activation with console restart",
+        "Correct pet rendering after the new resource-owned profiles",
+        "Subsequent pet changes applied through Return to HOME"
+      ],
+      "pending": [
+        "Separate 3DSX HOME-reload test",
+        "Disabled Luma-setting enablement on hardware",
+        "Offline, cancellation and sleep/HOME interruption cases"
+      ]
     }
   ]
 }

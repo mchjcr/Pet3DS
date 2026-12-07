@@ -1,8 +1,10 @@
 # Pet3DS
 
-> **v1.0.5 includes the expanded, grouped character catalogue and three Miku
-> styles in both CIA and 3DSX.** Existing selections and QR codes remain
-> compatible, including the SD saving correction introduced in v1.0.4.
+**v1.0.8 adds in-app updates, aquarium decorations and kawaii food, plus HOME
+reload after pet changes.** CIA and 3DSX share the same engine and saved selection.
+The catalogue contains **58 species, 132 variants and 870 animation choices**.
+The fish bowl swims in place; coral and food remain stationary.
+See [in-app updates](docs/updates.md) and [HOME reload](docs/luma-home-reload.md).
 
 [![Latest release](https://img.shields.io/github/v/release/mchjcr/Pet3DS)](https://github.com/mchjcr/Pet3DS/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
@@ -11,7 +13,8 @@ Add animated [VS Code Pets](https://github.com/tonybaloney/vscode-pets) to the
 HOME Menu of USA, EUR and JPN Nintendo 3DS systems, including Old and New models in
 standard and XL sizes. Choose and preview your pets in the graphical
 app, then tap **Apply** to install the engine and HOME patch automatically.
-Restart the console to see your selection.
+Use **Restart console** once when installing new HOME code. Later pet-only
+changes offer **Return to HOME** on reviewed Luma versions.
 
 Pet3DS includes 27 species, 95 variants, and 732 animations from VS Code Pets
 1.37.0. Place up to three pets across both screens, choose a color and size, and
@@ -24,15 +27,16 @@ with directional walking, fourteen Pokemon, Hatsune Miku and characters from
 Kirby, Sonic, Mario, Zelda and Digimon. Miku has three selectable styles, and
 the catalogue groups original pets, Pokemon, Digimon and the remaining themes.
 See [additional characters](docs/characters.md) for animations and source
-credits. The complete catalogue has 54 species, 127 variants and 865 animation
-choices.
+credits. With the aquarium and food additions, the complete catalogue has 58 species,
+132 variants and 870 animation choices.
 
 ## Compatibility and requirements
 
 - USA, EUR or JPN Nintendo 3DS with Luma3DS; target models are listed below.
 - FBI for the CIA format, or Homebrew Launcher for the 3DSX format.
 - A supported HOME title and version from the table below.
-- **Enable game patching** enabled in Luma's configuration.
+- **Enable game patching** enabled in Luma's configuration. On supported Luma
+  SD configurations, Pet3DS asks before enabling it and keeps a backup.
 
 The app detects the running HOME through APT, with an installed-title fallback,
 and checks its version before applying. **HOME settings** also offers a manual
@@ -47,8 +51,9 @@ region choice; a choice that conflicts with the detected HOME is rejected.
 EUR has insufficient executable padding for both engines together. Applying
 both is blocked before replacing the active patch. KOR, CHN and TWN titles are
 recognized for region selection/restoration, but patch profiles are unavailable.
-The new regional and battery builds have passed desktop/ARM checks and still
-need console testing; earlier hardware confirmations below cover USA pets.
+Regional builds pass desktop/ARM checks. The 1.0.8 development test confirmed
+USA pet rendering and resource reload with battery enabled on Luma 13.5.
+Separate EUR/JPN hardware tests remain pending.
 
 KOR, CHN and TWN are in preparation: region recognition is implemented, while
 their pet/battery profiles and hardware tests remain pending. EUR's combined
@@ -130,7 +135,8 @@ Turn battery off and Apply to return to the original HUD while keeping pets.
 
 **Save** writes your selection and HOME settings to the SD card. **Apply** saves them and generates
 the HOME patch and resources. **Stock** backs up the active patch and restores
-the original HOME Menu. Restart after Apply or Stock. Applying an empty list
+the original HOME Menu. Follow **Restart console** when HOME code changes, or **Return to HOME** for
+pet-only resource changes. Stock requires a console restart. Applying an empty list
 restores stock when battery is off. Stock keeps your selection and settings so
 you can apply them again later.
 When exiting with unsaved changes, choose to save, discard, or return to editing.
@@ -298,7 +304,7 @@ matching drawn controls to touch regions. Desktop UI previews are generated in
 The shutdown regression runs the production graphics cleanup with VBlank
 disabled, checks GPU completion before resource release, and covers START,
 partial initialization, and repeated cleanup.
-CIA checks compare the embedded executable and all 927 RomFS resources with the
+CIA checks compare the embedded executable and all packaged RomFS resources with the
 build inputs and inspect content hashes, SD permissions, services, and metadata.
 The released v1.0.1 CIA also passed a user-confirmed console test: FBI
 installation, launch from HOME, Apply, and pets visible after restart. The
@@ -315,6 +321,7 @@ Detailed development results and crash analysis are in
 ## Documentation
 
 - [Installation and console QR download](docs/installation.md)
+- [In-app updates](docs/updates.md)
 - [Available regions and progress](docs/regions.md)
 - [Disabling pets and recovering from crashes](docs/troubleshooting.md)
 - [HOME engine and installer](docs/home-integration.md)

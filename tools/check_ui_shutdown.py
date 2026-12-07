@@ -64,6 +64,28 @@ HARNESS = r'''
 #include SOURCE_FILE
 static bool vblankEnabled, queueIdle;
 static unsigned c3dExits, c2dExits, releases;
+static bool fontAvailable = true, atlasAvailable = true;
+static unsigned textureAllocations, failTexture;
+bool C3D_Init(unsigned size) { (void)size; queueIdle=false; return true; }
+bool C2D_Init(unsigned size) { (void)size; return true; }
+void C2D_Prepare(void) {}
+C3D_RenderTarget *C2D_CreateScreenTarget(int screen, int side) {
+    (void)screen;(void)side;static C3D_RenderTarget target;return &target;
+}
+C2D_TextBuf C2D_TextBufNew(unsigned size) { (void)size; return (void *)1; }
+C2D_Font C2D_FontLoadSystem(int region) { (void)region; return fontAvailable ? (void *)1 : NULL; }
+C2D_SpriteSheet C2D_SpriteSheetLoad(const char *path) { (void)path;return (void *)1; }
+C2D_Image C2D_SpriteSheetGetImage(C2D_SpriteSheet s,unsigned index) {
+    (void)s;(void)index;static C3D_Tex texture;
+    static const Tex3DS_SubTexture uv={512,512,0,1,1,0};
+    return atlasAvailable ? (C2D_Image){&texture,&uv} : (C2D_Image){0};
+}
+bool C3D_TexInit(C3D_Tex *texture,unsigned w,unsigned h,int format) {
+    (void)w;(void)h;(void)format;
+    if(++textureAllocations==failTexture)return false;
+    texture->data=(void *)1;return true;
+}
+void C3D_TexSetFilter(C3D_Tex *texture,int min,int mag) { (void)texture;(void)min;(void)mag; }
 void C3D_FrameSync(void) {
     // HOME Close never resumes the VBlank callbacks removed on suspension.
     assert(vblankEnabled && "shutdown waited for disabled VBlank callbacks");
@@ -107,6 +129,17 @@ int main(void) {
     assert(queueIdle && releases == before + 1);
     uiGpuFree();
     assert(releases == before + 1);
+    UiState ui={0};
+    fontAvailable=false;
+    // Citro2D uses a NULL handle for the normal mapped system font.
+    assert(uiGpuInit(&ui) && !font);uiGpuFree();
+    assert(!c3dReady && !c2dReady && !font && !sheet);
+    fontAvailable=true;atlasAvailable=false;
+    assert(!uiGpuInit(&ui));assert(strstr(uiGpuError(),"thumbnail atlas"));uiGpuFree();
+    assert(!c3dReady && !c2dReady && !font && !sheet);
+    atlasAvailable=true;textureAllocations=0;failTexture=3;
+    assert(!uiGpuInit(&ui));uiGpuFree();
+    assert(!live[0].ready && !live[1].ready);
     puts("HOME Close without VBlank, START exit, partial initialization and repeated GPU cleanup passed");
 }
 '''

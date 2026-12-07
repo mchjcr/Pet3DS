@@ -1,5 +1,10 @@
 # Installation
 
+Starting with v1.0.8, Pet3DS can check for and install
+future stable updates from inside CIA or 3DSX after user confirmation.
+Older installations need one manual update to obtain this feature.
+See [in-app updates](updates.md).
+
 Pet3DS targets USA, EUR and JPN Nintendo 3DS, Nintendo 3DS XL, New Nintendo 3DS, and
 New Nintendo 3DS XL systems with Luma3DS and the
 [supported HOME versions](../README.md#compatibility-and-requirements).
@@ -7,7 +12,10 @@ See [region availability and progress](regions.md) for KOR/CHN/TWN preparation,
 EUR's combined-mode limitation and hardware validation status.
 Enable **Enable game patching** in Luma's
 configuration: hold SELECT while turning on the console, enable the setting,
-and press START to save.
+and press START to save. Supported Luma SD configurations can also be enabled
+from Pet3DS after explicit confirmation, with a retained backup. Luma 13.0–13.5
+is reviewed for automatic configuration detection and HOME reload. If the option
+cannot be verified, update Luma before applying patches.
 
 Hardware operation has been confirmed on New 3DS and Escorpion73849’s Old 3DS
 (o3DS). Standard and XL models use the same pixel
@@ -73,21 +81,24 @@ and extract it to the SD card root, or copy `Pet3DS-UI.3dsx` and
 /3ds/Pet3DS/PET-CREDITS.txt
 ```
 
-You only need to install or open the format you prefer. `SHA256SUMS.txt` contains
-checksums for the release files. `CIA-VALIDATION.json` records the CIA content
-and permission checks, along with the hardware confirmation for the tested file.
+You only need to install or open the format you prefer. GitHub provides asset
+SHA-256 digests, and `Pet3DS-update.txt` lists the executable and SMDH hashes.
+Technical build-validation reports remain with the local release preparation.
 
 ## Apply pets to HOME
 
 Open **HOME** in the app to select automatic/manual region detection, toggle
 battery percentage, and enable/disable pets. Battery replaces the date in the
 HUD. USA/JPN support both options together; EUR requires one option at a time.
-Save keeps these settings; Apply installs them and requires a restart. The new
-regional/battery builds are pending hardware confirmation.
+Save keeps these settings. Apply offers **Restart console** when HOME code
+changes and **Return to HOME** for later pet-only changes. Battery-code changes
+and Stock require a console restart. USA pet/resource reload with battery enabled
+was confirmed in the 1.0.8 development test; EUR/JPN hardware checks remain pending.
 
 Open **Pet3DS** from HOME for the CIA version or from Homebrew Launcher for the
 3DSX version. Choose pets in **Catalog**, configure them, and tap **Add**. Tap
-**Apply**, wait for the completion message, and restart the console. The app
+**Apply**, wait for the completion message, and use **Restart console** once to
+activate new HOME code. On later pet-only changes, use **Return to HOME**. The app
 installs the engine, patch, and resources automatically when you apply your
 selection. Opening the app alone does not change HOME.
 

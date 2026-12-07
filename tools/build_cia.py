@@ -12,6 +12,7 @@ import wave
 
 from PIL import Image
 from app_version import app_version, numeric_version
+from stage_romfs import staged_romfs
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE_ID = 0x000400000F37D300
@@ -50,7 +51,8 @@ def main():
     args = parser.parse_args()
     makerom, bannertool = find_tool("makerom"), find_tool("bannertool")
     elf = ROOT / "Pet3DS-UI.elf"
-    if not elf.is_file() or not (ROOT / "romfs/home/native.ips").is_file():
+    romfs = staged_romfs()
+    if not elf.is_file() or not (romfs / "home/native.ips").is_file():
         parser.error("Missing build inputs; run make first")
     label = app_version()
     if args.version != version_parts(numeric_version()):
@@ -81,14 +83,15 @@ def main():
     subprocess.run([makerom, "-f", "cia", "-target", "t", "-exefslogo", "-o", str(temporary),
                     "-elf", str(elf), "-rsf", str(ROOT / "assets/cia/Pet3DS.rsf"),
                     "-banner", str(output / "banner.bnr"), "-icon", str(output / "icon.smdh"),
-                    "-DAPP_ROMFS=" + str(ROOT / "romfs"), "-DAPP_VERSION_MAJOR=" + str(major),
+                    "-DAPP_ROMFS=" + str(romfs), "-DAPP_VERSION_MAJOR=" + str(major),
                     "-major", str(major), "-minor", str(minor), "-micro", str(micro)], check=True)
     manifest = {"title_id": f"{TITLE_ID:016X}", "version": f"{major}.{minor}.{micro}",
                 "display_version": label,
                 "elf_sha256": sha256(elf.read_bytes()).hexdigest(),
                 "cia_sha256": sha256(temporary.read_bytes()).hexdigest(),
-                "romfs": {str(path.relative_to(ROOT / "romfs")): sha256(path.read_bytes()).hexdigest()
-                          for path in sorted((ROOT / "romfs").rglob("*")) if path.is_file()},
+                "romfs_stage": str(romfs),
+                "romfs": {str(path.relative_to(romfs)): sha256(path.read_bytes()).hexdigest()
+                          for path in sorted(romfs.rglob("*")) if path.is_file()},
                 "hardware_validation": hardware_validation(
                     sha256(temporary.read_bytes()).hexdigest(), f"{major}.{minor}.{micro}")}
     shutil.copy2(temporary, cia)

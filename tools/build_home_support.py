@@ -220,11 +220,11 @@ def stock_layout(layout, upper, screen):
     struct.pack_into("<2f", runtime, 68, 0, 0)
     # A native USD1 integer-array entry owns the initialized runtime bytes.
     # The resource accessor keeps this data alive alongside its layout panes.
-    user_data = bytearray(b"usd1" + struct.pack("<IHH", 40 + 3572, 1, 0))
-    user_data.extend(struct.pack("<IIHBB", 12, 28, 3572 // 4, 1, 0))
+    user_data = bytearray(b"usd1" + struct.pack("<IHH", 40 + 4280, 1, 0))
+    user_data.extend(struct.pack("<IIHBB", 12, 28, 4280 // 4, 1, 0))
     user_data.extend(b"Pet3DSRuntime\0".ljust(16, b"\0"))
-    user_data.extend(bytes(3572))
-    assert len(user_data) == 40 + 3572
+    user_data.extend(bytes(4280))
+    assert len(user_data) == 40 + 4280
     additions.extend([("pan1", runtime), ("usd1", user_data)])
     last = max(i for i, (kind, _) in enumerate(sections) if kind == "pae1")
     sections[last:last] = additions

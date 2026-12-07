@@ -14,6 +14,7 @@ from build_assets import ROOT
 from character_assets import pmd_frames
 from check_home_install import HARNESS
 from check_home_native import Machine
+from stage_romfs import staged_romfs
 
 GROUPS = (
     (("djinn", "venus"), ("pikachu", "yellow"), ("eevee", "brown")),
@@ -29,6 +30,8 @@ GROUPS = (
     (("mario", "red"), ("luigi", "green"), ("link", "green")),
     (("agumon", "orange"), ("gabumon", "blue"), ("miku", "classic")),
     (("miku", "retro"), ("miku", "shimeji"), ("miku", "classic")),
+    (("fishbowl", "blue"), ("coral", "pink"), ("cupcake", "pink")),
+    (("bun", "cream"), ("coral", "gray"), ("miku", "classic")),
 )
 
 DJINN_CHECK = r'''
@@ -64,6 +67,11 @@ MIKU_CHECK = r'''
         static uint8_t right[400 * 240 * 3], left[400 * 240 * 3];
         for (unsigned v = 0; v < VARIANT_COUNT; v++) {
             if (strcmp(VARIANTS[v].species, "miku") && strcmp(VARIANTS[v].species, "djinn") && v < 114) continue;
+            Pet candidate = {.variant=v, .scale=1};
+            assert(petLoad(&candidate));
+            bool stationary = candidate.profile.speed == 0;
+            animationFree(&candidate.animation);
+            if (stationary) continue;
             checked++;
             for (unsigned screen = 0; screen <= 1; screen++)
             for (unsigned scale = 1; scale <= 2; scale++) {
@@ -121,7 +129,7 @@ def main():
     catalogue = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
     expected = {pair for group in GROUPS for pair in group}
     added = {(v["type"], v["color"]): v for v in catalogue if "family" in v}
-    assert set(added) == expected and len(catalogue) == 127
+    assert set(added) == expected and len(catalogue) == 132
     assert not any("family" in v for v in catalogue[:95]), "Original catalogue indices changed"
     for pair, variant in added.items():
         count = 0
@@ -145,6 +153,12 @@ def main():
                 for frame in range(frames):
                     pixels = packed[start + frame * width * height * 4:start + (frame + 1) * width * height * 4]
                     assert Image.frombytes("RGBA", (width, height), pixels).getchannel("A").getbbox()[3] == height
+        elif variant["family"] in ("Aquarium", "Kawaii food"):
+            assert variant["behavior"] == {"starting_state": "sitIdle", "speed": 0,
+                                            "transitions": {"sitIdle": ["sitIdle"]}}
+            assert variant["movement_orientation"] == "front"
+            assert len(variant["animations"]) == 1
+            assert variant["animations"][0]["frames"] == (9 if pair[0] == "fishbowl" else 1)
         else:
             assert variant["behavior"]["speed"] > 0
             assert variant["movement_orientation"] == "right"
@@ -174,7 +188,7 @@ def main():
     rows = []
     with tempfile.TemporaryDirectory(prefix="pet3ds-characters-") as directory:
         temp = Path(directory)
-        (temp / "romfs:").symlink_to(ROOT / "romfs")
+        (temp / "romfs:").symlink_to(staged_romfs())
         sd = temp / "sdmc:"
         config = sd / "3ds/Pet3DS/pets.cfg"
         config.parent.mkdir(parents=True)
@@ -218,14 +232,15 @@ def main():
                             positions.setdefault(i, motion.x)
                             assert motion.x == positions[i] and motion.y == 0 and motion.state == 0 and not motion.tiltDriven, (region, number, i, frame)
                             animated[i].add(motion.frame)
-                assert all(len(frames) > 1 for frames in animated.values())
+                for i, frames in animated.items():
+                    assert len(frames) > 1 if group[i][0] == "fishbowl" else len(frames) == 1
                 assert machine.recalculations == 240
                 assert (tilt_frames > 0) == (len(stationary) < 3), (region, number, tilt_frames)
                 rows.append({"region": region, "pets": [f"{a}/{b}" for a, b in group],
                              "checks": ["production config save/load roundtrip", "installer", "two screens", "ARM drawing",
                                         "side-facing movement including Djinns", "bounds/UVs", "registers/stack", "BSS preservation"]})
     (output / "report.json").write_text(json.dumps({"status": "passed", "roster": len(added), "groups": rows}, indent=2) + "\n")
-    print("All 32 added variants passed: directional movement in app and USA/EUR/JPN HOME")
+    print(f"All {len(added)} added variants passed: movement/decorations in app and USA/EUR/JPN HOME")
 
 
 if __name__ == "__main__":

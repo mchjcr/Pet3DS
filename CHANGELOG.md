@@ -1,6 +1,26 @@
 # Changelog
 
-## Unreleased
+## v1.0.8 — December 6, 2026
+
+
+- Added CC0 fish-bowl, coral and kawaii food artwork with pinned sources and credits.
+  The fish bowl retains nine original frames; coral/cupcake/sweet bun remain stationary.
+- Added automatic stable-release checks, HOME → Updates, and explicit install confirmation.
+- Added verified HTTPS downloads, bounded release metadata and size/SHA-256 checks.
+- Added CIA title validation/SD replacement and 3DSX/metadata replacement with a launchable backup.
+- Preserve pet/HOME settings and the active HOME patch across app updates.
+- Release packaging generates the updater manifest and includes standalone SMDH metadata.
+- Detect Luma game patching and ask before enabling it, preserving an original config backup.
+- Offer returning to HOME with Anemone's reload notification after successful Apply/Stock on reviewed Luma versions.
+- Store pet profiles in reloaded layouts so species, size and animation changes use new metadata with new textures.
+- Ask to restart the console when HOME code changes; later pet-only edits can reload resources.
+- Skip automatic checks without Wi-Fi and suppress automatic internet errors.
+- Preserve download progress and use larger measured socket/SD/install buffers.
+
+The 1.0.6 test artifacts' CIA and 3DSX self-updates are confirmed on the user's
+console. The 1.0.8 development HOME reload test also passed on the user's console.
+Disabled-setting Luma enablement and interruption cases have host checks;
+additional hardware coverage remains pending.
 
 ## v1.0.5 — December 5, 2026
 

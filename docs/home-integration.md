@@ -2,7 +2,10 @@
 
 Pet3DS generates `code.ips` and `launcher_LZ.bin` from the app. Luma loads the
 code and resources when Nintendo HOME starts. The app writes the files to the
-SD card; restarting the console loads the new set. The menu keeps its original
+SD card; code changes require a console restart. The v2 engine loads pet profiles
+from layout resources, so later pet-only changes can use Anemone's HOME reload.
+See [reload behavior and first engine activation](luma-home-reload.md).
+The menu keeps its original
 panels and gains additional pet panels.
 [Luma3DS features](https://github.com/LumaTeam/Luma3DS/wiki/Optional-features)
 

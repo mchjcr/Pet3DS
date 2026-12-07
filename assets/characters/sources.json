@@ -1342,6 +1342,18 @@
     "miku-shimeji/actions.xml": {
       "url": "https://raw.githubusercontent.com/AlexanderGracetantiono/Shimeji-Miku-V2/8a2b3eb6868b1eaf5691c4972de5e43b6f866779/conf/actions.xml",
       "sha256": "0bc57398fa28b16671cca482d000cb36227981e305930da83a51c96e8b5f9311"
+    },
+    "cozy/tinyfish.gif": {
+      "url": "https://opengameart.org/sites/default/files/tinyfish.gif",
+      "sha256": "238b9c20a375f3dc0e59e32a5286e8f4bdad24225da9aff7d772082953e2325f"
+    },
+    "cozy/corals.png": {
+      "url": "https://opengameart.org/sites/default/files/corals.png",
+      "sha256": "b76b78366ffb8197b940d657be0a82f03aba80bac2b0e433b5f8013ff084670b"
+    },
+    "cozy/food_sprites_0.png": {
+      "url": "https://opengameart.org/sites/default/files/food_sprites_0.png",
+      "sha256": "ca91bcd497ce680213c0c14debf738cc7f9f455a6125a60e36c2ac0a644d0cae"
     }
   },
   "miku": {
@@ -1486,6 +1498,26 @@
     [
       "miku",
       "shimeji"
+    ],
+    [
+      "fishbowl",
+      "blue"
+    ],
+    [
+      "coral",
+      "pink"
+    ],
+    [
+      "coral",
+      "gray"
+    ],
+    [
+      "cupcake",
+      "pink"
+    ],
+    [
+      "bun",
+      "cream"
     ]
   ],
   "djinn_sheet": {
@@ -1883,6 +1915,73 @@
     {
       "repository": "https://github.com/AlexanderGracetantiono/Shimeji-Miku-V2",
       "commit": "8a2b3eb6868b1eaf5691c4972de5e43b6f866779"
+    }
+  ],
+  "cozy_characters": [
+    {
+      "species": "fishbowl",
+      "label": "Fish bowl",
+      "color": "blue",
+      "family": "Aquarium",
+      "file": "cozy/tinyfish.gif",
+      "crop": null,
+      "background": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "species": "coral",
+      "label": "Coral",
+      "color": "pink",
+      "family": "Aquarium",
+      "file": "cozy/corals.png",
+      "crop": [
+        0,
+        16,
+        16,
+        32
+      ]
+    },
+    {
+      "species": "coral",
+      "label": "Coral",
+      "color": "gray",
+      "family": "Aquarium",
+      "file": "cozy/corals.png",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "species": "cupcake",
+      "label": "Cupcake",
+      "color": "pink",
+      "family": "Kawaii food",
+      "file": "cozy/food_sprites_0.png",
+      "crop": [
+        64,
+        32,
+        80,
+        48
+      ]
+    },
+    {
+      "species": "bun",
+      "label": "Sweet bun",
+      "color": "cream",
+      "family": "Kawaii food",
+      "file": "cozy/food_sprites_0.png",
+      "crop": [
+        16,
+        32,
+        32,
+        48
+      ]
     }
   ]
 }

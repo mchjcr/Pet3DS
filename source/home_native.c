@@ -7,14 +7,15 @@ static void *findPane(void *layout, const char *name) {
 }
 
 void native_tick(void *layout, unsigned screen) {
-    const HomeSettings *settings = (const HomeSettings *)HOME_SETTINGS_ADDRESS;
     Byte *wrapper = layout;
     if (!wrapper[0x60]) return;
     Byte *runtime = findPane(layout, "N_PetRuntime");
     if (!runtime) return;
     Byte *userData = *(Byte **)(runtime + 0xb0);
     if (!userData) return;
+    if (*(uint32_t *)(userData + 4) != HOME_RUNTIME_DATA_OFFSET + sizeof(HomeData)) return;
     HomeData *data = (HomeData *)(userData + HOME_RUNTIME_DATA_OFFSET);
+    const HomeSettings *settings = &data->settings;
     register uint32_t tick asm("r0");
     register uint32_t high asm("r1");
     asm volatile("svc #0x28" : "=r"(tick), "=r"(high) : : "cc", "memory");

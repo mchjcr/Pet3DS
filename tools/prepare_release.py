@@ -17,6 +17,19 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = "Pet3DS-UI"
 
 
+def write_update_manifest(output, version):
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", version):
+        return False
+    lines = ["PET3DS-UPDATE 1", "version " + version[1:]]
+    for key, name in (("cia", "Pet3DS.cia"), ("3dsx", APP + ".3dsx"), ("smdh", APP + ".smdh")):
+        data = (output / name).read_bytes()
+        if not data or len(data) > 64 * 1024 * 1024:
+            raise ValueError(f"{name} exceeds the internal updater's supported size")
+        lines.append(f"{key} {len(data)} {sha256(data).hexdigest()}")
+    (output / "Pet3DS-update.txt").write_text("\n".join(lines) + "\n")
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", default="mchjcr/Pet3DS")
@@ -60,6 +73,10 @@ def main():
 
     shutil.copy2(ROOT / (APP + ".3dsx"), output)
     shutil.copy2(ROOT / "Pet3DS.cia", output)
+    shutil.copy2(ROOT / (APP + ".smdh"), output)
+    # The in-app updater reads this fixed, bounded format from latest/download,
+    # then downloads immutable versioned assets and checks their hashes.
+    write_update_manifest(output, args.version)
     internal = output / "validation"
     internal.mkdir()
     shutil.copy2(ROOT / "build/cia/validation.json", internal / "CIA-VALIDATION.json")
@@ -67,6 +84,8 @@ def main():
     installation = (ROOT / "docs/installation.md").read_text()
     installation = installation.replace("](troubleshooting.md)", "](RECOVERY.md)")
     installation = installation.replace("](regions.md)", "](REGIONS.md)")
+    installation = installation.replace("](updates.md)", "](UPDATES.md)")
+    installation = installation.replace("](luma-home-reload.md)", "](HOME-RELOAD.md)")
     installation = installation.replace("](../README.md#compatibility-and-requirements)",
                                         "](" + home + "#compatibility-and-requirements)")
     # UniStore infrastructure lives at immutable source-tag URLs, keeping the
@@ -97,7 +116,7 @@ def main():
                 "icon_index": 0, "sheet_index": 0,
                 "installed_files": ["%3DSX%/" + APP + ".3dsx"],
                 "wiki": home + "/blob/main/docs/installation.md",
-                "preinstall_message": "Requires Luma game patching and HOME USA v30720, EUR v29696, or JPN v31745. Open Pet3DS, choose pets and HOME settings, Apply, then restart. EUR supports pets or battery separately.",
+                "preinstall_message": "Requires Luma game patching and HOME USA v30720, EUR v29696, or JPN v31745. Apply, then Restart console when HOME code changes. Later pet-only changes use Return to HOME on reviewed Luma versions. EUR supports pets or battery separately.",
             },
             "Install Pet3DS (.3dsx)": {
                 "size": f"{sum((ROOT / (APP + s)).stat().st_size for s in ('.3dsx', '.smdh')) / 1024 / 1024:.1f} MiB",
@@ -134,6 +153,13 @@ def main():
         package.writestr("INSTALL.md", installation)
         package.write(ROOT / "docs/troubleshooting.md", "RECOVERY.md")
         package.write(ROOT / "docs/regions.md", "REGIONS.md")
+        updates = (ROOT / "docs/updates.md").read_text().replace("](luma-home-reload.md)", "](HOME-RELOAD.md)")
+        updates = updates.replace("](updater-development.md)", "](" + home + "/blob/" + args.version + "/docs/updater-development.md)")
+        package.writestr("UPDATES.md", updates)
+        package.write(ROOT / "docs/luma-home-reload.md", "HOME-RELOAD.md")
+        package.write(ROOT / "assets/update/MBEDTLS-LICENSE.txt", "LICENSES/MBEDTLS.txt")
+        package.write(ROOT / "assets/update/MPL-LICENSE.txt", "LICENSES/MPL.txt")
+        package.write(ROOT / "assets/update/JSMN-LICENSE.txt", "LICENSES/JSMN.txt")
         for name in ("THIRD_PARTY_NOTICES.md", "LICENSE"):
             if (ROOT / name).is_file():
                 package.write(ROOT / name, name)

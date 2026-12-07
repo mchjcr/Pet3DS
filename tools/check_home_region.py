@@ -85,6 +85,9 @@ int main(void) {
 
 def main():
     source = (ROOT / "source/main.c").read_text().split("static bool saveSelection", 1)[0]
+    start = source.index("static UpdateRelease availableUpdate")
+    end = source.index("static void detectHome")
+    source = source[:start] + source[end:]
     source = source.replace('#include "ui_gpu.h"', '')
     with tempfile.TemporaryDirectory(prefix="pet3ds-region-") as directory:
         temp = Path(directory)

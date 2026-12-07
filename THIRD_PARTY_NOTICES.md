@@ -60,3 +60,24 @@ See [additional character notices](assets/characters/CREDITS.md) for source
 terms, attribution and adaptations. Full selected SpriteCollab credit records
 are included in generated `PET-CREDITS.txt`; original source files are excluded
 from Git and verified by the pinned hashes in `assets/characters/sources.json`.
+# Aquarium, food and updater dependencies
+
+Fish-bowl artwork by Blake Speers / Volcano of Bears, coral by pezleha, and cute
+food by cwendeku are sourced from OpenGameArt under CC0. Credits and pinned source
+records are included in [character notices](assets/characters/CREDITS.md).
+
+The updater links Mbed TLS 3.6.5 under Apache-2.0. Its source archive is pinned in
+`tools/setup_update_tls.py`; the full license is included in RomFS. The Mozilla CA
+bundle distributed by curl is included under MPL-2.0. See
+[updater dependencies](assets/update/README.md) for source details and hashes.
+
+The updater uses the MIT-licensed jsmn tokenizer by Serge Zaitsev. Its full license
+is included in the vendored header and packaged `JSMN-LICENSE.txt`. Update memory
+and worker design were reviewed against the GPL-3.0 3dsDL project.
+
+The HOME reload strategy references [Anemone3DS](https://github.com/astronautlevel2/Anemone3DS/tree/a0118a0dd09617f963e168555c3e9615375207c7),
+whose application publishes notification `0x202` after cleaning up when running
+under Luma. The configuration schema/runtime selectors were reviewed against
+[Luma3DS v13.5](https://github.com/LumaTeam/Luma3DS/tree/v13.5). Pet3DS implements
+its own bounded INI editor and does not redistribute either project's firmware
+or theme installer.

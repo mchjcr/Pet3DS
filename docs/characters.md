@@ -1,5 +1,14 @@
 # Additional characters
 
+The v1.0.6 development catalogue also adds **Fish bowl**, **Coral** (pink/gray),
+**Cupcake** and **Sweet bun**, grouped under **Aquarium** and **Kawaii food**.
+The fish bowl retains nine swimming frames at the original timing; its connected
+white border matte is made transparent. Coral and food retain static source art.
+All five variants remain in place on either screen, in either size, with tilt
+disabled for movement. Previous variant indices and saved keys remain unchanged.
+Their CC0 sources and authors are listed in the [character credits](../assets/characters/CREDITS.md).
+This brings the development catalogue to 58 species, 132 variants and 870 animation choices.
+
 Pet3DS v1.0.5 adds the following characters to the existing VS Code
 Pets collection:
 

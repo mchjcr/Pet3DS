@@ -46,8 +46,13 @@ static const char *buttonLabel(const UiState *ui, UiAction action) {
         case UI_PICK_CARD: return "Choose";
         case UI_EXIT_SAVE: return "Save and exit";
         case UI_EXIT_DISCARD: return "Exit without saving";
-        case UI_DISMISS: return "OK";
+        case UI_DISMISS: return ui->consoleRestart ? "Restart console" : ui->homeReload ? "Return to HOME" : ui->updateRestart ? "Restart Pet3DS" : ui->updateInstalled || ui->exitAfterMessage ? "Close Pet3DS" : "OK";
+        case UI_LUMA_ENABLE: return "Enable and apply";
         case UI_HOME_SETTINGS: return "HOME";
+        case UI_UPDATES_OPEN: return "Updates";
+        case UI_UPDATE_CHECK: return "Check for updates";
+        case UI_UPDATE_OFFER: return "Update Pet3DS";
+        case UI_UPDATE_INSTALL: return "Install update";
         case UI_BATTERY: return ui->home.battery ? "Battery percentage: On" : "Battery percentage: Off";
         case UI_HOME_PETS: {
             HomeRegion region = ui->home.region == HOME_AUTO ? ui->detectedRegion : ui->home.region;
@@ -77,7 +82,7 @@ static bool chosen(const UiState *ui, UiAction action) {
 }
 
 static void button(const UiState *ui, const UiCanvas *c, UiHit hit) {
-    bool primary = hit.action == UI_APPLY || hit.action == UI_COMMIT || hit.action == UI_DISMISS ||
+    bool primary = hit.action == UI_APPLY || hit.action == UI_COMMIT || hit.action == UI_DISMISS || hit.action == UI_UPDATE_INSTALL ||
                    hit.action == UI_EXIT_SAVE || (hit.action == UI_PICK_CARD && hit.rect.y > 200) ||
                    (hit.action == UI_TAB_CATALOGUE && hit.rect.y > 40);
     bool active = chosen(ui, hit.action);
@@ -201,7 +206,27 @@ void uiRender(const UiState *ui, const UiCanvas *c) {
     preview(ui, c);
     c->screen(c->context, 1);
     c->rect(c->context, (UiRect){0, 0, 320, 240}, 0, SURFACE);
-    if (ui->mode == UI_MESSAGE || ui->mode == UI_EXIT_PROMPT) {
+    if (ui->mode == UI_LUMA_PROMPT) {
+        c->rect(c->context, (UiRect){16, 24, 288, 200}, 13, WHITE);
+        text(c, (UiRect){32, 34, 256, 28}, 0.55f, INK, "Enable Luma game patching?", UI_TEXT_LEFT);
+        text(c, (UiRect){32, 68, 256, 70}, 0.42f, MUTED,
+             "Pet3DS needs this option. Other Luma patches will also load. A backup is kept. Restart the console once after enabling it.", UI_TEXT_WRAP);
+    } else if (ui->mode == UI_UPDATE_PROMPT) {
+        c->rect(c->context, (UiRect){16, 24, 288, 200}, 13, WHITE);
+        char title[64];
+        snprintf(title, sizeof(title), "Install v%s?", ui->updateVersion);
+        text(c, (UiRect){32, 42, 256, 28}, 0.6f, INK, title, UI_TEXT_LEFT);
+        text(c, (UiRect){32, 78, 256, 60}, 0.44f, MUTED,
+             "Your selection will be saved. Keep power on. Reopen Pet3DS after installation.", UI_TEXT_WRAP);
+    } else if (ui->mode == UI_UPDATES) {
+        text(c, (UiRect){12, 8, 296, 28}, 0.64f, INK, "Pet3DS updates", UI_TEXT_LEFT);
+        char version[96];
+        snprintf(version, sizeof(version), "Installed: v%s", PET3DS_VERSION);
+        text(c, (UiRect){12, 44, 296, 24}, 0.46f, INK, version, UI_TEXT_LEFT);
+        snprintf(version, sizeof(version), ui->updateInstalled ? "Update installed. Reopen Pet3DS." : ui->updateAvailable ?
+                 "Available: v%s" : ui->updateVersion[0] ? "You have the latest version." : "Checks automatically when opened.", ui->updateVersion);
+        text(c, (UiRect){12, 76, 296, 32}, 0.43f, MUTED, version, UI_TEXT_WRAP);
+    } else if (ui->mode == UI_MESSAGE || ui->mode == UI_EXIT_PROMPT) {
         c->rect(c->context, (UiRect){0, 0, 320, 240}, 0, RGB(199, 214, 217));
         c->rect(c->context, (UiRect){16, 24, 288, 200}, 13, WHITE);
         const char *title = ui->mode == UI_MESSAGE ? ui->messageTitle : "Save changes";
@@ -209,7 +234,7 @@ void uiRender(const UiState *ui, const UiCanvas *c) {
         text(c, (UiRect){32, 42, 256, 28}, 0.64f, INK, title, UI_TEXT_LEFT);
         text(c, (UiRect){32, 78, 256, ui->mode == UI_MESSAGE ? 90 : 28}, 0.46f, MUTED, body, UI_TEXT_WRAP);
     } else if (ui->mode == UI_HOME_OPTIONS) {
-        text(c, (UiRect){12, 8, 296, 28}, 0.64f, INK, "HOME settings", UI_TEXT_LEFT);
+        text(c, (UiRect){12, 8, 198, 28}, 0.64f, INK, "HOME settings", UI_TEXT_LEFT);
         char version[96];
         snprintf(version, sizeof(version), "Detected: %s · HOME v%u", homeRegionInfo(ui->detectedRegion)->name, ui->homeVersion);
         text(c, (UiRect){12, 78, 296, 18}, 0.39f, MUTED, version, UI_TEXT_LEFT);
