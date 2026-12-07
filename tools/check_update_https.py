@@ -10,6 +10,7 @@ import urllib.request
 import os
 from setup_update_tls import ROOT, SHA256
 from setup_update_gzip import setup as setup_gzip
+from setup_update_lz4 import setup as setup_lz4
 
 def main():
     source = Path(tempfile.gettempdir()) / "pet3ds-tls-host/mbedtls-3.6.5"
@@ -95,7 +96,8 @@ int main(void) {{
     puts("Production HTTPS: verified GitHub redirects/download, bad hash/size, cancellation and certificate rejection passed");
 }}
 '''
-    gzip_test = bool(os.environ.get("PET3DS_GZIP_TEST_FEED"))
+    lz4_test = bool(os.environ.get("PET3DS_LZ4_TEST_FEED"))
+    gzip_test = lz4_test or bool(os.environ.get("PET3DS_GZIP_TEST_FEED"))
     install_test = bool(os.environ.get("PET3DS_UPDATE_TEST_FEED"))
     if install_test:
         cases = '''
@@ -128,6 +130,7 @@ int main(void) {{
     assert(download(metadataUrl,"target.smdh",&target.metadata) && fileMagic("target.smdh","SMDH"));
     puts("Live gzip feed: production HTTPS download + decompression verified both compressed/original hashes for CIA and 3DSX");
 '''
+        if lz4_test: cases=cases.replace('launcherGzip','launcherLz4').replace('ciaGzip','ciaLz4').replace('.gz','.lz4').replace('Live gzip','Live LZ4')
         tests=tests.replace('    free(json);','    free(json);\n'+cases)
         download += production[production.index("static bool fileMagic"):production.index("const char *updateCheck")]
     with tempfile.TemporaryDirectory(prefix="pet3ds-https-check-") as directory:
@@ -143,9 +146,10 @@ int main(void) {{
         extra=[]
         if gzip_test:
             zlib_source,zlib_library=setup_gzip(host=True)
-            extra=["-I",str(zlib_source),str(ROOT/"source/update_gzip.c"),str(zlib_library)]
-        subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
-            *(["-DPET3DS_UPDATE_GZIP_TEST"] if gzip_test else ["-DPET3DS_UPDATE_INSTALL_TEST"] if install_test else []),
+            lz4_source,lz4_library=setup_lz4(host=True)
+            extra=["-I",str(zlib_source),"-I",str(lz4_source),str(ROOT/"source/update_gzip.c"),str(zlib_library),str(lz4_library)]
+        subprocess.run(["cc", "-std=c11", "-D_POSIX_C_SOURCE=200809L", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
+            *(["-DPET3DS_UPDATE_LZ4_TEST"] if lz4_test else ["-DPET3DS_UPDATE_GZIP_TEST"] if gzip_test else ["-DPET3DS_UPDATE_INSTALL_TEST"] if install_test else []),
             "-I", str(ROOT/"include"), "-I", str(source/"include"), str(path/"check.c"),
             str(ROOT/"source/update.c"),
             *extra,

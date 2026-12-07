@@ -48,3 +48,10 @@ user's console, together with the 1.0.8 CIA HOME resource reload. Cancellation,
 offline and interrupted-update behavior also have host tests; separate hardware
 coverage of every interruption case remains pending. Build and diagnostic
 history is kept in [updater development notes](updater-development.md).
+
+The 1.0.9 development updater can also download an LZ4 HC compressed executable. The updater prefers
+LZ4 when the release provides it, then gzip, then the original file. It verifies
+the download and reconstructed executable before installation. Installed files
+and pets remain unchanged by transport compression. New 3DS enables additional
+CPU speed only while updating; cancellation remains available with **B**.
+Temporary storage needs the compressed file plus the full reconstructed file.

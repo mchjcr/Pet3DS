@@ -52,9 +52,12 @@ def main():
         assert struct.unpack_from("<I", header, 0x1C)[0] == 0x40000
         assert header[0x20F] == 48, "Unexpected main thread priority"
         assert int.from_bytes(header[0x248:0x24F], "little") == 0x8180, "Unexpected filesystem permissions"
+        capabilities = struct.unpack_from("<28I", header, 0x370)
+        flags = [value for value in capabilities if value & 0xFF800000 == 0xFF000000]
+        assert len(flags) == 1 and flags[0] & 0x2000, "New 3DS core 2 worker permission missing"
         services = {header[i:i + 8].rstrip(b"\0").decode("ascii")
                     for i in range(0x250, 0x360, 8) if header[i]}
-        assert services == {"APT:U", "ac:u", "am:u", "am:net", "cfg:u", "fs:USER", "gsp::Gpu", "gsp::Lcd", "hid:USER", "ptm:u", "soc:U", "ps:ps"}
+        assert services == {"APT:U", "ac:u", "am:u", "am:net", "cfg:u", "fs:USER", "gsp::Gpu", "gsp::Lcd", "hid:USER", "ptm:u", "ptm:sysm", "soc:U", "ps:ps"}
 
         for kind in ("romfs", "exefs"):
             command = [ctrtool, "--" + kind + "dir=" + str(temp / kind)]

@@ -89,3 +89,10 @@ are in [HOME integration](home-integration.md) and
 The new backup-retention policy in **1.0.9-dev** has host regression coverage;
 its console behavior still needs confirmation with that build.
 
+
+LZ4/performance changes: run `check_update_lz4.py`,
+`check_update_lz4_install.py`, gzip counterparts, `check_updates.py`,
+`check_update_worker.py`, `check_update_feed.py` and `check_update_stack.py`.
+For the isolated live prerelease use `PET3DS_LZ4_TEST_FEED=1` with
+`check_update_https.py`. Record successful installation and elapsed console
+times before treating the performance trial as hardware-validated.

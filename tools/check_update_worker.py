@@ -19,6 +19,8 @@ void LightLock_Init(LightLock *lock);
 void LightLock_Lock(LightLock *lock);
 void LightLock_Unlock(LightLock *lock);
 int svcGetThreadPriority(s32 *priority,int handle);
+int APT_CheckNew3DS(bool *value);
+void osSetSpeedupEnable(bool enable);
 void svcSleepThread(int64_t ns);
 Thread threadCreate(void (*entry)(void *),void *context,size_t stack,int priority,int core,bool detached);
 void threadJoin(Thread thread,uint64_t timeout);
@@ -35,7 +37,10 @@ HARNESS = r'''
 #include <time.h>
 struct MockThread { pthread_t id; void (*entry)(void *); void *context; };
 static pthread_t mainThread;
-static bool createFailure;
+static bool createFailure,new3ds,coreFailure,boost;
+static unsigned coreAttempts,boosts;
+int APT_CheckNew3DS(bool *value){*value=new3ds;return 0;}
+void osSetSpeedupEnable(bool enable){assert(enable!=boost);boost=enable;boosts++;}
 static unsigned checks,installs,joins;
 void LightLock_Init(LightLock *lock) { assert(!pthread_mutex_init(lock,NULL)); }
 void LightLock_Lock(LightLock *lock) { assert(!pthread_mutex_lock(lock)); }
@@ -44,7 +49,8 @@ int svcGetThreadPriority(s32 *priority,int handle) { (void)handle;*priority=0x30
 void svcSleepThread(int64_t ns) { struct timespec t={ns/1000000000,ns%1000000000};nanosleep(&t,NULL); }
 static void *entry(void *arg) { struct MockThread *t=arg;t->entry(t->context);return NULL; }
 Thread threadCreate(void (*fn)(void *),void *context,size_t stack,int priority,int core,bool detached) {
-    assert(stack==128*1024 && priority==0x32 && core==-2 && !detached);
+    assert(stack==256*1024 && priority==0x31 && (core==-2 || core==2) && !detached);
+    if(core==2){assert(new3ds && boost);coreAttempts++;if(coreFailure)return NULL;}
     if(createFailure)return NULL;
     Thread t=calloc(1,sizeof(*t));assert(t);t->entry=fn;t->context=context;
     pthread_attr_t attr;assert(!pthread_attr_init(&attr));assert(!pthread_attr_setstacksize(&attr,stack));
@@ -78,6 +84,10 @@ int main(void) {
     ui.cancel=true;const char *error=updateCheckThreaded(&release,uiProgress,&ui);assert(error && !strcmp(error,"cancelled") && joins==2);
     ui.cancel=false;assert(!updateInstallThreaded(&release,"sdmc:/3ds/app.3dsx",uiProgress,&ui));assert(installs==1 && joins==3);
     createFailure=true;assert(updateCheckThreaded(&release,uiProgress,&ui));assert(checks==2 && joins==3);
+    createFailure=false;new3ds=true;
+    assert(!updateCheckThreaded(&release,uiProgress,&ui));assert(coreAttempts==1 && boosts==2 && !boost);
+    coreFailure=true;assert(!updateCheckThreaded(&release,uiProgress,&ui));assert(coreAttempts==2 && boosts==4 && !boost);
+    createFailure=true;assert(updateCheckThreaded(&release,uiProgress,&ui));assert(coreAttempts==3 && boosts==6 && !boost);
     puts("Update worker: UI-thread progress, cancellation, result handoff, installation and creation failure passed");
 }
 '''

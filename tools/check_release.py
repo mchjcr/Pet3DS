@@ -24,6 +24,15 @@ def main():
     compressed = any((output / name).exists() for name in ("Pet3DS.cia.gz", APP + ".3dsx.gz"))
     if compressed:
         expected.update(("Pet3DS.cia.gz", APP + ".3dsx.gz"))
+    lz4 = any((output / name).exists() for name in ("Pet3DS.cia.lz4", APP + ".3dsx.lz4"))
+    if lz4:
+        expected.update(("Pet3DS.cia.lz4", APP + ".3dsx.lz4"))
+        from update_lz4_pack import pack
+        # Packer independently decodes and compares its result before writing.
+        for name in ("Pet3DS.cia", APP + ".3dsx"):
+            temporary = output / (name + ".roundtrip")
+            try: assert pack(output / name, temporary) == (output / (name + ".lz4")).read_bytes()
+            finally: temporary.unlink(missing_ok=True)
     assert {p.name for p in output.iterdir() if p.is_file()} == expected
     cia = json.loads((output / "validation/CIA-VALIDATION.json").read_text())
     launcher = json.loads((output / "validation/3DSX-VALIDATION.json").read_text())
@@ -66,6 +75,8 @@ def main():
             assert archive.read(name)
         if compressed:
             assert archive.read("LICENSES/ZLIB.txt") == (ROOT / "assets/update/ZLIB-LICENSE.txt").read_bytes()
+        if lz4:
+            assert archive.read("LICENSES/LZ4.txt") == (ROOT / "assets/update/LZ4-LICENSE.txt").read_bytes()
         for name in ("fbi-qr.png", "download-qr.png"):
             assert archive.read("images/" + name) == (output / name).read_bytes()
     if args.repository == "mchjcr/Pet3DS":

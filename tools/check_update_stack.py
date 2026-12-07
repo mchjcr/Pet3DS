@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 import struct
+import os
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,8 +38,18 @@ def main():
             if file.stem != "update_net" or name.startswith(("transfer", "readBody", "ciaInstall", "updateCheck", "updateInstall")):
                 frames[name] = int(size)
                 assert int(size) <= 8192 and "bounded" not in kind, (name, size, kind)
+    nm = Path(os.environ.get("DEVKITARM", "/opt/devkitpro/devkitARM")) / "bin/arm-none-eabi-nm"
+    symbols = {line.split()[-1] for line in subprocess.check_output([str(nm),str(ROOT/"Pet3DS-UI.elf")],text=True).splitlines() if line.split()}
+    assert "LZ4F_decompress" in symbols
+    assert "LZ4F_compressFrame" not in symbols and "LZ4_compress_fast" not in symbols, "Host compressor leaked into console binary"
+    for file in (ROOT/"build/lz4/arm").glob("*.su"):
+        for row in file.read_text().splitlines():
+            label,size,kind=row.split("\t");name=label.rsplit(":",1)[-1]
+            if name in symbols:
+                frames[name]=int(size)
+                assert int(size)<=8192 and "bounded" not in kind,(name,size,kind)
     assert any(name.startswith("transfer") for name in frames)
-    report = {"status": "passed", "runtime_stack_bytes": stack, "update_worker_stack_bytes": 128 * 1024,
+    report = {"status": "passed", "runtime_stack_bytes": stack, "update_worker_stack_bytes": 256 * 1024,
               "network_stack_frames": frames, "original_fault": "transfer prologue reserved 39476 bytes on a 32768-byte runtime stack"}
     (ROOT / "build/update-stack-validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print("Runtime stack: 256 KiB; all update frames fit within 8 KiB", frames)

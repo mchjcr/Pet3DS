@@ -27,7 +27,10 @@ static bool updateProgress(void *context, const char *label, uint32_t done, uint
     if (total) snprintf(ui->message, sizeof(ui->message), "%s\n%lu%%  %.1f / %.1f MiB", label,
                         (unsigned long)((uint64_t)done * 100 / total), done / 1048576.0, total / 1048576.0);
     else snprintf(ui->message, sizeof(ui->message), "%s\nB to cancel", label);
-    uiGpuDraw(ui);
+    // Poll cancellation every worker tick, but redraw at most 20 times/second.
+    static uint64_t lastDraw;
+    uint64_t now = osGetTime();
+    if (!lastDraw || now - lastDraw >= 50) { uiGpuDraw(ui); lastDraw = now; }
     return true;
 }
 

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from setup_update_gzip import ROOT, setup
+from setup_update_lz4 import setup as setup_lz4
 
 HARNESS = r'''
 #include "update.h"
@@ -18,6 +19,12 @@ static int fault;
 size_t testWrite(const void *data,size_t size,size_t count,FILE *file) {
     if(fault==2 && count>1) return fwrite(data,size,count-1,file);
     return fwrite(data,size,count,file);
+}
+int testAllocate(int fd, off_t length) {
+    if(fault==4){errno=ENOSPC;return -1;}return ftruncate(fd,length);
+}
+int testBuffer(FILE *file,char *buffer,int mode,size_t size) {
+    if(fault==5 && mode==_IOFBF)return -1;return setvbuf(file,buffer,mode,size);
 }
 int testClose(FILE *file) {
     int result=fclose(file);
@@ -43,24 +50,30 @@ int main(int argc,char **argv) {
 }
 '''
 
-def main():
+def main(lz4=False):
     zlib_source, library = setup(host=True)
+    lz4_source, lz4_library = setup_lz4(host=True)
     tls = Path(tempfile.gettempdir()) / 'pet3ds-tls-host/mbedtls-3.6.5'
     assert (tls / 'library/libmbedcrypto.a').is_file(), 'Run check_update_https.py to prepare pinned host TLS first'
     with tempfile.TemporaryDirectory(prefix='pet3ds-gzip-check-') as folder:
         path = Path(folder)
-        (path / 'check.c').write_text(HARNESS)
+        (path / 'check.c').write_text(HARNESS.replace('updateUnpackGzip','updateUnpackLz4') if lz4 else HARNESS)
         (path / 'installed.3dsx').write_bytes(b'installed')
-        flags = ['-std=c11', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
-                 '-I', str(ROOT / 'include'), '-I', str(zlib_source), '-I', str(tls / 'include')]
+        flags = ['-std=c11', '-D_POSIX_C_SOURCE=200809L', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
+                 '-I', str(ROOT / 'include'), '-I', str(lz4_source), '-I', str(zlib_source), '-I', str(tls / 'include')]
         obj = path / 'gzip.o'
-        subprocess.run(['cc', *flags, '-Dfwrite=testWrite', '-Dfclose=testClose', '-c',
+        subprocess.run(['cc', *flags, '-Dfwrite=testWrite', '-Dfclose=testClose', '-Dftruncate=testAllocate', '-Dsetvbuf=testBuffer', '-c',
                         str(ROOT / 'source/update_gzip.c'), '-o', str(obj)], check=True)
         binary = path / 'check'
-        subprocess.run(['cc', *flags, str(path / 'check.c'), str(obj), str(library),
+        subprocess.run(['cc', *flags, str(path / 'check.c'), str(obj), str(library),str(lz4_library),
                         '-L', str(tls / 'library'), '-lmbedcrypto', '-o', str(binary)], check=True)
         raw = b'3DSX' + bytes(range(256))*4096 + b'tail'
-        packed = gzip.compress(raw, compresslevel=6, mtime=0)
+        def encode(data):
+            if not lz4: return gzip.compress(data, compresslevel=6, mtime=0)
+            from update_lz4_pack import pack
+            source=path/'pack-input';source.write_bytes(data)
+            return pack(source,path/'pack-output')
+        packed = encode(raw)
         count = 0
         def case(name, data=packed, output=raw, expected=False, fault=0, raw_hash=None, packed_hash=None, declared=None):
             nonlocal count
@@ -74,7 +87,7 @@ def main():
         case('valid', expected=True)
         case('bad-packed-hash', packed_hash='0'*64)
         case('bad-raw-hash', raw_hash='0'*64)
-        corrupt=bytearray(packed);corrupt[-8]^=1
+        corrupt=bytearray(packed);corrupt[-4 if lz4 else -8]^=1
         case('bad-crc',data=bytes(corrupt))
         for length in (1,8,10,len(packed)//2,len(packed)-1):case('truncated-'+str(length),data=packed[:length])
         case('trailing',data=packed+b'junk')
@@ -84,10 +97,31 @@ def main():
         case('cancelled',fault=1)
         case('short-write',fault=2)
         case('close-failure',fault=3)
+        case('no-storage',fault=4)
+        case('buffer-failure',fault=5)
         case('not-gzip',data=b'not gzip')
+        if lz4:
+            # Valid frames with unsupported memory requirements/dictionaries must fail.
+            code=(ROOT/'tools/update_lz4_pack.c').read_text()
+            for name, altered in (
+                ('large-block',code.replace('LZ4F_max64KB','LZ4F_max256KB')),
+                ('dictionary',code.replace('prefs.compressionLevel = 9;', 'prefs.compressionLevel = 9; prefs.frameInfo.dictID = 123;'))):
+                c=path/'custom.c';c.write_text(altered)
+                tool=path/'custom-pack'
+                subprocess.run(['cc','-O2','-I',str(lz4_source),str(c),str(lz4_library),'-o',str(tool)],check=True)
+                source=path/'custom-input';source.write_bytes(raw)
+                target=path/'custom-output'
+                subprocess.run([str(tool),str(source),str(target)],check=True)
+                case(name,data=target.read_bytes())
+            case('skippable',data=bytes.fromhex('502a4d1804000000')+b'junk')
+            damaged=bytearray(packed);damaged[6]^=1
+            case('header-checksum',data=bytes(damaged))
+            damaged=bytearray(packed);damaged[30]^=1
+            case('block-checksum',data=bytes(damaged))
+
         if (ROOT / 'Pet3DS-UI.3dsx').is_file():
             actual=(ROOT / 'Pet3DS-UI.3dsx').read_bytes()
-            case('actual-app',data=gzip.compress(actual,compresslevel=6,mtime=0),output=actual,expected=True)
-        print(f'Production gzip: {count} cases passed; exact bytes/hashes, CRC, single-member framing, output bounds, cancellation and I/O cleanup')
+            case('actual-app',data=encode(actual),output=actual,expected=True)
+        print(f'Production {"LZ4" if lz4 else "gzip"}: {count} cases passed; exact bytes/hashes, CRC, single-member framing, output bounds, cancellation and I/O cleanup')
 
 if __name__=='__main__':main()

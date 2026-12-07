@@ -31,12 +31,20 @@ def write_update_gzip(output):
         (output / (name + ".gz")).write_bytes(compressed)
 
 
+def write_update_lz4(output):
+    from update_lz4_pack import pack
+    for name in ("Pet3DS.cia", APP + ".3dsx"):
+        pack(output / name, output / (name + ".lz4"))
+
+
 def write_update_manifest(output, version, compressed=False):
     if not re.fullmatch(r"v\d+\.\d+\.\d+", version):
         return False
-    lines = ["PET3DS-UPDATE " + ("2" if compressed else "1"), "version " + version[1:]]
+    lines = ["PET3DS-UPDATE " + ("3" if compressed == "lz4" else "2" if compressed else "1"), "version " + version[1:]]
     assets = [("cia", "Pet3DS.cia"), ("3dsx", APP + ".3dsx"), ("smdh", APP + ".smdh")]
-    if compressed:
+    if compressed == "lz4":
+        assets += [("cia-lz4", "Pet3DS.cia.lz4"), ("3dsx-lz4", APP + ".3dsx.lz4")]
+    elif compressed:
         assets += [("cia-gzip", "Pet3DS.cia.gz"), ("3dsx-gzip", APP + ".3dsx.gz")]
     for key, name in assets:
         data = (output / name).read_bytes()
@@ -95,6 +103,7 @@ def main():
     # then downloads immutable versioned assets and checks their hashes.
     write_update_manifest(output, args.version)
     write_update_gzip(output)
+    write_update_lz4(output)
     internal = output / "validation"
     internal.mkdir()
     shutil.copy2(ROOT / "build/cia/validation.json", internal / "CIA-VALIDATION.json")
@@ -179,6 +188,7 @@ def main():
         package.write(ROOT / "assets/update/MPL-LICENSE.txt", "LICENSES/MPL.txt")
         package.write(ROOT / "assets/update/JSMN-LICENSE.txt", "LICENSES/JSMN.txt")
         package.write(ROOT / "assets/update/ZLIB-LICENSE.txt", "LICENSES/ZLIB.txt")
+        package.write(ROOT / "assets/update/LZ4-LICENSE.txt", "LICENSES/LZ4.txt")
         for name in ("THIRD_PARTY_NOTICES.md", "LICENSE"):
             if (ROOT / name).is_file():
                 package.write(ROOT / name, name)

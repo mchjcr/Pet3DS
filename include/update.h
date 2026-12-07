@@ -13,6 +13,7 @@ typedef struct {
     char version[32];
     UpdateAsset cia, launcher, metadata;
     UpdateAsset ciaGzip, launcherGzip;
+    UpdateAsset ciaLz4, launcherLz4;
 } UpdateRelease;
 typedef bool (*UpdateProgress)(void *context, const char *label, uint32_t done, uint32_t total);
 
@@ -25,6 +26,9 @@ bool updateReplace(const char *staged, const char *target, const char *backup);
 bool updateUnpackGzip(const char *source, const char *destination,
                       const UpdateAsset *compressed, const UpdateAsset *original,
                       UpdateProgress progress, void *context);
+bool updateUnpackLz4(const char *source, const char *destination,
+                     const UpdateAsset *compressed, const UpdateAsset *original,
+                     UpdateProgress progress, void *context);
 // Platform implementation. Returns an explanation on failure, NULL on success.
 const char *updateCheck(UpdateRelease *release, UpdateProgress progress, void *context);
 const char *updateInstall(const UpdateRelease *release, const char *launcherPath,

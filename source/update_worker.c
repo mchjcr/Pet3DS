@@ -5,7 +5,7 @@
 
 // Like 3dsDL, give the TLS check its own stack and keep all GPU/HID work
 // on the main thread. The worker only publishes progress and the result.
-#define UPDATE_THREAD_STACK (128 * 1024)
+#define UPDATE_THREAD_STACK (256 * 1024)
 typedef struct {
     LightLock lock;
     bool install, cancelled, done;
@@ -46,10 +46,17 @@ static const char *run(UpdateRelease *release, bool install, const char *launche
     snprintf(job.label, sizeof(job.label), "%s", install ? "Preparing update" : "Checking for updates");
     s32 priority = 0x30;
     svcGetThreadPriority(&priority, CUR_THREAD_HANDLE);
-    if (priority < 0x3d) priority += 2;
+    if (priority < 0x3f) priority += 1;
     else priority = 0x3f;
-    Thread thread = threadCreate(worker, &job, UPDATE_THREAD_STACK, priority, -2, false);
-    if (!thread) return "Could not start the update worker. The installed app was kept.";
+    bool new3ds = false;
+    APT_CheckNew3DS(&new3ds);
+    if (new3ds) osSetSpeedupEnable(true);
+    Thread thread = new3ds ? threadCreate(worker, &job, UPDATE_THREAD_STACK, priority, 2, false) : NULL;
+    if (!thread) thread = threadCreate(worker, &job, UPDATE_THREAD_STACK, priority, -2, false);
+    if (!thread) {
+        if (new3ds) osSetSpeedupEnable(false);
+        return "Could not start the update worker. The installed app was kept.";
+    }
     while (true) {
         char label[96]; uint32_t received, total; bool done;
         LightLock_Lock(&job.lock);
@@ -67,6 +74,7 @@ static const char *run(UpdateRelease *release, bool install, const char *launche
     }
     threadJoin(thread, U64_MAX);
     threadFree(thread);
+    if (new3ds) osSetSpeedupEnable(false);
     snprintf(workerError, sizeof(workerError), "%s", job.error);
     if (!workerError[0] && !install) *release = job.release;
     return workerError[0] ? workerError : NULL;

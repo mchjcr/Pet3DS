@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from hashlib import sha256
-from prepare_release import write_update_manifest, write_update_gzip
+from prepare_release import write_update_manifest, write_update_gzip, write_update_lz4
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = r'''
@@ -51,6 +51,14 @@ int main(void) {
     assert(!updateParse(compressed,&r));
     snprintf(compressed,sizeof(compressed),"{\"tag_name\":\"v1.0.9\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"name\":\"Pet3DS.cia\",\"size\":123,\"digest\":\"sha256:%s\"},{\"name\":\"Pet3DS-UI.3dsx\",\"size\":456,\"digest\":\"sha256:%s\"},{\"name\":\"Pet3DS.cia.gz\",\"size\":50,\"digest\":\"sha256:%s\"},{\"name\":\"Pet3DS-UI.3dsx.gz\",\"size\":100,\"digest\":\"sha256:%s\"}]}",hash,hash,hash,hash);
     assert(updateParseGitHub(compressed,&r) && r.ciaGzip.size==50 && r.launcherGzip.size==100);
+    char lz4[2048];
+    snprintf(lz4,sizeof(lz4),"{\"tag_name\":\"v1.0.9\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"name\":\"Pet3DS.cia\",\"size\":123,\"digest\":\"sha256:%s\"},{\"name\":\"Pet3DS-UI.3dsx\",\"size\":456,\"digest\":\"sha256:%s\"},{\"name\":\"Pet3DS.cia.lz4\",\"size\":50,\"digest\":\"sha256:%s\"},{\"name\":\"Pet3DS-UI.3dsx.lz4\",\"size\":100,\"digest\":\"sha256:%s\"}]}",hash,hash,hash,hash);
+    assert(updateParseGitHub(lz4,&r) && r.ciaLz4.size==50 && r.launcherLz4.size==100 && !r.ciaGzip.size);
+    strstr(strstr(lz4,"Pet3DS.cia.lz4"),"sha256:")[7]='g';assert(!updateParseGitHub(lz4,&r));
+    snprintf(lz4,sizeof(lz4),"PET3DS-UPDATE 3\nversion 1.0.9\ncia 12345 %s\n3dsx 23456 %s\nsmdh 14016 %s\ncia-lz4 345 %s\n3dsx-lz4 456 %s\n",hash,hash,hash,hash,hash);
+    assert(updateParse(lz4,&r) && r.ciaLz4.size==345 && r.launcherLz4.size==456 && !r.ciaGzip.size);
+    for(unsigned n=0;n<strlen(lz4)-1;n++){char cut[2048];memcpy(cut,lz4,n);cut[n]=0;assert(!updateParse(cut,&r));}
+    strcat(lz4,"extra");assert(!updateParse(lz4,&r));
     char *gzipHash=strstr(compressed,"Pet3DS.cia.gz");strstr(gzipHash,"sha256:")[7]='g';
     assert(!updateParseGitHub(compressed,&r));
     char invalidGithub[2048];strcpy(invalidGithub,github);
@@ -117,6 +125,16 @@ def main():
         lines=(path/"Pet3DS-update.txt").read_text().splitlines()
         assert lines[:2]==["PET3DS-UPDATE 2","version 1.0.9"]
         for row,name in zip(lines[2:],("Pet3DS.cia","Pet3DS-UI.3dsx","Pet3DS-UI.smdh","Pet3DS.cia.gz","Pet3DS-UI.3dsx.gz"),strict=True):
+            _,size,digest=row.split();data=(path/name).read_bytes()
+            assert int(size)==len(data) and digest==sha256(data).hexdigest()
+        write_update_lz4(path)
+        before={name:(path/name).read_bytes() for name in ("Pet3DS.cia.lz4", "Pet3DS-UI.3dsx.lz4")}
+        write_update_lz4(path)
+        assert all((path/name).read_bytes()==data for name,data in before.items())
+        assert write_update_manifest(path,"v1.0.9",compressed="lz4")
+        lines=(path/"Pet3DS-update.txt").read_text().splitlines()
+        assert lines[:2]==["PET3DS-UPDATE 3","version 1.0.9"]
+        for row,name in zip(lines[2:],("Pet3DS.cia","Pet3DS-UI.3dsx","Pet3DS-UI.smdh","Pet3DS.cia.lz4","Pet3DS-UI.3dsx.lz4"),strict=True):
             _,size,digest=row.split();data=(path/name).read_bytes()
             assert int(size)==len(data) and digest==sha256(data).hexdigest()
         print("Stable release manifest hashes verified; development builds are excluded")

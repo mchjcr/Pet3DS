@@ -37,9 +37,15 @@ bool updateParse(const char *text, UpdateRelease *release) {
     char extra;
     char sizes[5][16];
     int consumed = 0;
-    bool gzip = !strncmp(text, "PET3DS-UPDATE 2\n", 16);
+    bool lz4 = !strncmp(text, "PET3DS-UPDATE 3\n", 16);
+    bool gzip = lz4 || !strncmp(text, "PET3DS-UPDATE 2\n", 16);
     int fields;
-    if (gzip) {
+    if (lz4) {
+        fields = sscanf(text, "PET3DS-UPDATE 3\nversion %31s\ncia %15s %64s\n3dsx %15s %64s\nsmdh %15s %64s\ncia-lz4 %15s %64s\n3dsx-lz4 %15s %64s\n%n",
+            parsed.version, sizes[0], parsed.cia.sha256, sizes[1], parsed.launcher.sha256,
+            sizes[2], parsed.metadata.sha256, sizes[3], parsed.ciaLz4.sha256,
+            sizes[4], parsed.launcherLz4.sha256, &consumed);
+    } else if (gzip) {
         fields = sscanf(text, "PET3DS-UPDATE 2\nversion %31s\ncia %15s %64s\n3dsx %15s %64s\nsmdh %15s %64s\ncia-gzip %15s %64s\n3dsx-gzip %15s %64s\n%n",
             parsed.version, sizes[0], parsed.cia.sha256, sizes[1], parsed.launcher.sha256,
             sizes[2], parsed.metadata.sha256, sizes[3], parsed.ciaGzip.sha256,
@@ -52,7 +58,7 @@ bool updateParse(const char *text, UpdateRelease *release) {
     unsigned numbers[3];
     if (fields != (gzip ? 11 : 7) || !consumed || sscanf(text + consumed, " %c", &extra) == 1 ||
         !version(parsed.version, numbers) || strstr(parsed.version, "-dev")) return false;
-    UpdateAsset *assets[] = {&parsed.cia, &parsed.launcher, &parsed.metadata, &parsed.ciaGzip, &parsed.launcherGzip};
+    UpdateAsset *assets[] = {&parsed.cia, &parsed.launcher, &parsed.metadata, lz4 ? &parsed.ciaLz4 : &parsed.ciaGzip, lz4 ? &parsed.launcherLz4 : &parsed.launcherGzip};
     for (unsigned i = 0; i < (gzip ? 5u : 3u); i++) {
         for (const char *p = sizes[i]; *p; p++) if (!isdigit((unsigned char)*p)) return false;
         errno = 0;
@@ -64,7 +70,7 @@ bool updateParse(const char *text, UpdateRelease *release) {
             if (!isxdigit((unsigned char)assets[i]->sha256[j]) || isupper((unsigned char)assets[i]->sha256[j])) return false;
     }
     if (parsed.metadata.size != 0x36C0 || (gzip &&
-        (parsed.ciaGzip.size >= parsed.cia.size || parsed.launcherGzip.size >= parsed.launcher.size))) return false;
+        (assets[3]->size >= parsed.cia.size || assets[4]->size >= parsed.launcher.size))) return false;
     *release = parsed;
     return true;
 }
@@ -137,7 +143,7 @@ bool updateParseGitHub(const char *text, UpdateRelease *release) {
     memcpy(parsed.version, text + tokens[tag].start + 1, tagLength - 1);
     unsigned numbers[3];
     if (!version(parsed.version, numbers) || strchr(parsed.version, '-')) goto end;
-    bool cia = false, launcher = false, metadata = false, ciaGzip = false, launcherGzip = false;
+    bool cia = false, launcher = false, metadata = false, ciaGzip = false, launcherGzip = false, ciaLz4 = false, launcherLz4 = false;
     for (int at = assets + 1; at < count && tokens[at].start < tokens[assets].end; at = jsonSkip(tokens, count, at)) {
         if (tokens[at].type != JSMN_OBJECT) goto end;
         int name = jsonField(text, tokens, count, at, "name");
@@ -148,6 +154,12 @@ bool updateParseGitHub(const char *text, UpdateRelease *release) {
         } else if (jsonEqual(text, tokens, name, "Pet3DS-UI.3dsx")) {
             if (launcher || !jsonAsset(text, tokens, count, at, &parsed.launcher)) goto end;
             launcher = true;
+        } else if (jsonEqual(text, tokens, name, "Pet3DS.cia.lz4")) {
+            if (ciaLz4 || !jsonAsset(text, tokens, count, at, &parsed.ciaLz4)) goto end;
+            ciaLz4 = true;
+        } else if (jsonEqual(text, tokens, name, "Pet3DS-UI.3dsx.lz4")) {
+            if (launcherLz4 || !jsonAsset(text, tokens, count, at, &parsed.launcherLz4)) goto end;
+            launcherLz4 = true;
         } else if (jsonEqual(text, tokens, name, "Pet3DS.cia.gz")) {
             if (ciaGzip || !jsonAsset(text, tokens, count, at, &parsed.ciaGzip)) goto end;
             ciaGzip = true;
@@ -162,7 +174,9 @@ bool updateParseGitHub(const char *text, UpdateRelease *release) {
     // Older releases have no standalone SMDH. They can still be checked;
     // a 3DSX update requires metadata before downloading/replacing anything.
     if (!cia || !launcher || (ciaGzip && parsed.ciaGzip.size >= parsed.cia.size) ||
-        (launcherGzip && parsed.launcherGzip.size >= parsed.launcher.size)) goto end;
+        (launcherGzip && parsed.launcherGzip.size >= parsed.launcher.size) ||
+        (ciaLz4 && parsed.ciaLz4.size >= parsed.cia.size) ||
+        (launcherLz4 && parsed.launcherLz4.size >= parsed.launcher.size)) goto end;
     *release = parsed;
     ok = true;
 end:

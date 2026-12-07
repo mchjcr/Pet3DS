@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 from setup_update_gzip import ROOT, setup
+from setup_update_lz4 import setup as setup_lz4
 
 HARNESS = r'''
 #define _DARWIN_C_SOURCE
@@ -96,8 +97,9 @@ int main(int argc,char **argv) {
 }
 '''
 
-def main():
+def main(lz4=False):
     zlib_source, library = setup(host=True)
+    lz4_source, lz4_library = setup_lz4(host=True)
     tls=Path(tempfile.gettempdir())/'pet3ds-tls-host/mbedtls-3.6.5'
     production=(ROOT/'source/update_net.c').read_text()
     fetch=production[production.index('static bool unpackProgress'):production.index('const char *updateCheck')]
@@ -106,25 +108,33 @@ def main():
         path=Path(directory);fixtures=path/'fixtures';fixtures.mkdir()
         for name,data in [('Pet3DS.cia',b'CIA!'+bytes(600000)),('Pet3DS-UI.3dsx',b'3DSX'+bytes(600000)),('Pet3DS-UI.smdh',b'SMDH'+bytes(14012))]:
             (fixtures/name).write_bytes(data)
-            if not name.endswith('.smdh'):(fixtures/(name+'.gz')).write_bytes(gzip.compress(data,mtime=0))
-        original=(fixtures/'Pet3DS-UI.3dsx.gz').read_bytes()
-        (path/'check.c').write_text(HARNESS+fetch+install+CASES)
-        flags=['-std=c11','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-I',str(ROOT/'include'),'-I',str(zlib_source),'-I',str(tls/'include')]
+            if not name.endswith('.smdh'):
+                if lz4:
+                    from update_lz4_pack import pack
+                    pack(fixtures/name,fixtures/(name+'.lz4'))
+                else: (fixtures/(name+'.gz')).write_bytes(gzip.compress(data,mtime=0))
+        extension='.lz4' if lz4 else '.gz'
+        original=(fixtures/('Pet3DS-UI.3dsx'+extension)).read_bytes()
+        cases=CASES.replace('ciaGzip','ciaLz4').replace('launcherGzip','launcherLz4').replace('.gz','.lz4') if lz4 else CASES
+        if lz4:
+            cases=cases.replace('    if(scenario==2', '    if(scenario){release.ciaGzip.size=1;release.launcherGzip.size=1;}\n    if(scenario==2',1)
+        (path/'check.c').write_text(HARNESS+fetch+install+cases)
+        flags=['-std=c11','-D_POSIX_C_SOURCE=200809L','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-I',str(ROOT/'include'),'-I',str(lz4_source),'-I',str(zlib_source),'-I',str(tls/'include')]
         obj=path/'update.o'
         subprocess.run(['cc',*flags,'-Drename=testRename','-c',str(ROOT/'source/update.c'),'-o',str(obj)],check=True)
         binary=path/'check'
-        subprocess.run(['cc',*flags,str(path/'check.c'),str(obj),str(ROOT/'source/storage.c'),str(ROOT/'source/update_gzip.c'),str(library),'-L',str(tls/'library'),'-lmbedcrypto','-o',str(binary)],check=True)
+        subprocess.run(['cc',*flags,str(path/'check.c'),str(obj),str(ROOT/'source/storage.c'),str(ROOT/'source/update_gzip.c'),str(library),str(lz4_library),'-L',str(tls/'library'),'-lmbedcrypto','-o',str(binary)],check=True)
         for scenario in range(10):
             sd=path/'sdmc:'
             if sd.exists():shutil.rmtree(sd)
             app=sd/'3ds/test';app.mkdir(parents=True)
             (app/'app.3dsx').write_bytes(b'installed');(app/'app.smdh').write_bytes(b'old metadata')
             (sd/'home-current.bin').write_bytes(b'keep HOME')
-            damaged=bytearray(original);damaged[-8]^=1
-            (fixtures/'Pet3DS-UI.3dsx.gz').write_bytes(bytes(damaged) if scenario==3 else original)
+            damaged=bytearray(original);damaged[-4 if lz4 else -8]^=1
+            (fixtures/('Pet3DS-UI.3dsx'+extension)).write_bytes(bytes(damaged) if scenario==3 else original)
             subprocess.run([str(binary),str(scenario)],cwd=path,check=True)
             assert (sd/'home-current.bin').read_bytes()==b'keep HOME'
             if scenario==7:assert (app/'app.smdh').read_bytes()==b'old metadata'
-        print('Updater pipeline: raw fallback, gzip 3DSX/CIA, bad hash/CRC/size, cancellation, metadata failure and activation rollback passed')
+        print(f'Updater pipeline: raw fallback, {"LZ4" if lz4 else "gzip"} 3DSX/CIA, bad hash/CRC/size, cancellation, metadata failure and activation rollback passed')
 
 if __name__=='__main__':main()

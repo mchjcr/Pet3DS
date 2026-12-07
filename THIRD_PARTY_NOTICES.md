@@ -87,3 +87,8 @@ Compressed updater downloads use zlib 1.4, Copyright (C) 1995–2026 Jean-loup
 Gailly and Mark Adler, under the zlib license. Its official source archive is
 SHA-256 pinned and only inflate/checksum support is linked. The unmodified
 notice is preserved in `assets/update/ZLIB-LICENSE.txt`, RomFS and release ZIPs.
+
+LZ4 transport uses LZ4 1.10.0 by Yann Collet and contributors under
+BSD-2-Clause. Its source archive is SHA-256 pinned, and its unmodified library
+notice is preserved in `assets/update/LZ4-LICENSE.txt`, RomFS and release ZIPs.
+HC compression runs during host packaging; the console only decodes frames.

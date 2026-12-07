@@ -30,10 +30,10 @@ packaging tool requires a successful CIA validation report whose version and
 hash match the package. Files are written to `build/releases/<version>/`; this
 directory must not already exist.
 
-Publish the ten root files for a gzip-capable stable release: `Pet3DS.cia`,
+Publish the twelve root files for a compressed stable release: `Pet3DS.cia`,
 `Pet3DS-UI.3dsx`, `Pet3DS-UI.smdh`, `Pet3DS-update.txt`, `Pet3DS-v1.0.9.zip`,
 `Pet3DS.unistore`, `fbi-qr.png`, `download-qr.png`, `Pet3DS.cia.gz` and
-`Pet3DS-UI.3dsx.gz`. Raw assets and the v1 manifest remain available to older
+`Pet3DS-UI.3dsx.gz`, `Pet3DS.cia.lz4` and `Pet3DS-UI.3dsx.lz4`. Raw assets and the v1 manifest remain available to older
 clients; new clients read both raw and compressed size/hash metadata from GitHub. The manifest and standalone
 SMDH are required for the internal updater. The ZIP includes both formats, `.smdh` launcher metadata,
 credits, installation/recovery/region instructions and license notices.

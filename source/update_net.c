@@ -449,28 +449,29 @@ static bool unpackProgress(void *context, const char *label, uint32_t done, uint
 }
 static bool fetchExecutable(const UpdateRelease *release, bool homebrew, const char *staged) {
     const UpdateAsset *original = homebrew ? &release->launcher : &release->cia;
-    const UpdateAsset *compressed = homebrew ? &release->launcherGzip : &release->ciaGzip;
+    bool lz4 = (homebrew ? release->launcherLz4.size : release->ciaLz4.size) != 0;
+    const UpdateAsset *compressed = lz4 ? (homebrew ? &release->launcherLz4 : &release->ciaLz4) : homebrew ? &release->launcherGzip : &release->ciaGzip;
     const char *name = homebrew ? "Pet3DS-UI.3dsx" : "Pet3DS.cia";
     char url[256], packed[552];
     if (!compressed->size) {
         return updateDownloadUrl(url, sizeof(url), release, name) && download(url, staged, original);
     }
-    snprintf(packed, sizeof(packed), "%s.gz", staged);
+    snprintf(packed, sizeof(packed), "%s.%s", staged, lz4 ? "lz4" : "gz");
 #ifdef PET3DS_STARTUP_TEST
     uint64_t started = networkMilliseconds(), downloaded = 0;
 #endif
-    bool ok = updateDownloadUrl(url, sizeof(url), release, homebrew ? "Pet3DS-UI.3dsx.gz" : "Pet3DS.cia.gz") &&
+    bool ok = updateDownloadUrl(url, sizeof(url), release, lz4 ? (homebrew ? "Pet3DS-UI.3dsx.lz4" : "Pet3DS.cia.lz4") : (homebrew ? "Pet3DS-UI.3dsx.gz" : "Pet3DS.cia.gz")) &&
               download(url, packed, compressed);
     if (ok) {
 #ifdef PET3DS_STARTUP_TEST
         downloaded = networkMilliseconds();
 #endif
         startupTrace("Update: compressed download verified; decompressing to SD");
-        ok = updateUnpackGzip(packed, staged, compressed, original, unpackProgress, NULL);
+        ok = (lz4 ? updateUnpackLz4 : updateUnpackGzip)(packed, staged, compressed, original, unpackProgress, NULL);
         startupTrace(ok ? "Update: decompressed executable verified" : "Update: decompression verification failed");
 #ifdef PET3DS_STARTUP_TEST
         char timing[128];
-        snprintf(timing, sizeof(timing), "Update gzip: download %llu ms; unpack %llu ms; %lu -> %lu bytes",
+        snprintf(timing, sizeof(timing), "Update %s: download %llu ms; unpack %llu ms; %lu -> %lu bytes", lz4 ? "lz4" : "gzip",
             (unsigned long long)(downloaded - started), (unsigned long long)(networkMilliseconds() - downloaded),
             (unsigned long)compressed->size, (unsigned long)original->size);
         startupTrace(timing);
