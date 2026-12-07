@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Keep only the latest HOME patch backup per region after successful Apply/Stock
+  and completed activation/restoration recovery. Leave rollback backups untouched
+  until recovery finishes, and never prune while an installation journal remains.
+- Remove only recognized older backup directories and empty operation folders;
+  preserve unrelated files and show a completion warning if cleanup cannot finish.
+
 ## v1.0.8 — December 6, 2026
 
 

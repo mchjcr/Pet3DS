@@ -85,6 +85,14 @@ Battery adds `exheader.bin`, `romfs/hud_LZ.bin`, `romfs/font/Hud_JP.bcfnt`, and
 `BATTERY-LICENSE.txt`. Battery-only installs omit `launcher_LZ.bin`.
 Recovery reads the target title from the journal, independently of current settings.
 
+Development builds starting with **1.0.9-dev** keep the latest HOME patch backup
+per region after a successful Apply/Stock, or completed activation/restoration
+recovery. Older recognized copies and empty operation folders are removed only
+after closing the journal. Failed installation/rollback keeps the backups needed
+for recovery. If cleanup fails, the new patch remains applied and a warning is
+shown; the next successful operation retries cleanup. Unrecognized folders/files
+are preserved. The published **v1.0.8** still accumulates HOME patch backups.
+
 Updating the app does not replace the active HOME patch until you tap Apply.
 To check Luma's game patching setting, hold SELECT at startup, enable it, and
 press START to save.

@@ -115,6 +115,12 @@ static bool saveSelection(UiState *ui) {
 static void homeApplied(UiState *ui, const char *title) {
     ui->consoleRestart = homeRestartRequired() || (lumaRuntimePatching() == LUMA_DISABLED && lumaStoredPatching() == LUMA_ENABLED);
     ui->homeReload = !ui->consoleRestart && lumaHomeReloadSupported() && lumaRuntimePatching() == LUMA_ENABLED;
+    if (homeBackupCleanupPending()) {
+        uiMessage(ui, title, ui->homeReload ?
+            "HOME updated. Some old backups could not be deleted; the latest was kept. Return to HOME to load your changes." :
+            "HOME updated. Some old backups could not be deleted; the latest was kept. Restart the console to load your changes.");
+        return;
+    }
     if (ui->consoleRestart) {
         uiMessage(ui, title, "Updated HOME code needs one console restart. After loading this engine, pet changes can reload HOME. Your selection is kept.");
         return;
@@ -301,6 +307,7 @@ int main(int argc, char **argv) {
     const char *recovery = homeRecover();
     if (recovery) uiMessage(&ui, "Pending installation", recovery);
     else if (homeRestartRequired()) homeApplied(&ui, "HOME restart pending");
+    else if (homeBackupCleanupPending()) homeApplied(&ui, "HOME recovery completed");
     startupTrace("Pending operations checked; initializing GPU");
     if (!uiGpuInit(&ui)) {
         startupTrace("GPU initialization returned failure");

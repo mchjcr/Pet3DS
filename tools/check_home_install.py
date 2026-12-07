@@ -25,6 +25,15 @@ HARNESS = r'''
 #include <stdlib.h>
 #include <math.h>
 static int failActivation;
+static int failBackupCleanup, failJournalClose;
+int testRemove(const char *path) {
+    if ((failBackupCleanup && strstr(path, "/obsolete.bin")) ||
+        (failJournalClose && !strcmp(path, "sdmc:/3ds/Pet3DS/home-operation.bin"))) {
+        errno = EACCES;
+        return -1;
+    }
+    return remove(path);
+}
 int testRename(const char *source, const char *destination) {
     if (failActivation && !strcmp(source, "sdmc:/luma/titles/Pet3DS-stage")) {
         failActivation = 0;
@@ -35,6 +44,8 @@ int testRename(const char *source, const char *destination) {
 }
 int main(int argc, char **argv) {
     assert(argc >= 2);
+    failBackupCleanup = !strcmp(argv[1], "fail-backup-cleanup");
+    failJournalClose = !strcmp(argv[1], "fail-journal-close");
     const char *error = NULL;
     if (!strcmp(argv[1], "roundtrip")) {
         Pet before[MAX_PETS]={0}, after[MAX_PETS]={0};
@@ -194,6 +205,8 @@ int main(int argc, char **argv) {
         for (unsigned i=0; i < count; i++) animationFree(&pets[i].animation);
     }
     int expectedError = argc > 3 && !strcmp(argv[3], "error");
+    if (failBackupCleanup) assert(!error && homeBackupCleanupPending());
+    if (!strcmp(argv[1], "cleanup-retry")) assert(!error && !homeBackupCleanupPending());
     if (expectedError) assert(error);
     else if (error) {
         fprintf(stderr, "%s\n", error);
@@ -234,7 +247,7 @@ def main():
         compiler = shutil.which("cc")
         flags = ["-std=c11", "-Wall", "-Wextra", "-Werror", "-g", "-fsanitize=address,undefined", "-I", str(ROOT / "include")]
         installer = temporary / "installer.o"
-        subprocess.run([compiler, *flags, "-Drename=testRename", "-c", str(ROOT / "source/home_install.c"), "-o", str(installer)], check=True)
+        subprocess.run([compiler, *flags, "-Drename=testRename", "-Dremove=testRemove", "-c", str(ROOT / "source/home_install.c"), "-o", str(installer)], check=True)
         binary = temporary / "check"
         subprocess.run([compiler, *flags, str(source), str(ROOT / "source/pets.c"),
                         str(ROOT / "source/behavior.c"), str(ROOT / "source/home_options.c"), str(ROOT / "source/storage.c"), str(installer), "-o", str(binary)], check=True)
@@ -263,6 +276,7 @@ def main():
         config.write_text(args.selection.read_text() if args.selection else
             "PET3DS 3\nfishbowl blue idle 2 1 1 1\ncoral gray idle 2 1 1 1\nbunny gray idle 2 1 0 1\n")
         run("apply", 1001)
+        assert not (sd / "luma/backups/Pet3DS/101").exists(), "Old successful backup accumulated"
         assert (active / "code.ips").read_bytes() == patch, "Pet choices changed executable patch"
         assert (active / "romfs/launcher_LZ.bin").read_bytes() != launcher
         run("restart-not-required")
@@ -301,6 +315,7 @@ def main():
         assert len(launcher) < len(decompress_lz11(launcher)) / 2
         previous_hash = hashlib.sha256(patch).hexdigest()
         run("fail-activate", 102, "error")
+        assert (sd / "luma/backups/Pet3DS/1002/0004003000008F02/code.ips").exists(), "Failed Apply pruned the previous backup"
         assert hashlib.sha256((active / "code.ips").read_bytes()).hexdigest() == previous_hash
         run("recover")
         assert not (sd / "luma/titles/Pet3DS-stage").exists()
@@ -308,26 +323,34 @@ def main():
         preserved = texture.read_bytes()
         texture.write_bytes(b"P3TX" + struct.pack("<I", 1024) + b"bad")
         run("apply", 103, "error")
+        assert (sd / "luma/backups/Pet3DS/1002/0004003000008F02/code.ips").exists()
         assert hashlib.sha256((active / "code.ips").read_bytes()).hexdigest() == previous_hash
         texture.write_bytes(preserved)
         run("apply", 104)
         assert (sd / "luma/backups/Pet3DS/104/0004003000008F02/code.ips").read_bytes() == patch
+        for old in (1002, 102, 103):
+            assert not (sd / f"luma/backups/Pet3DS/{old}").exists(), "Old or empty operation folder accumulated"
         run("restore", 105)
+        assert not (sd / "luma/backups/Pet3DS/104").exists()
+        assert (sd / "luma/backups/Pet3DS/105/0004003000008F02/code.ips").exists()
         assert not active.exists()
         backup = journal(sd, 201)
         backup.mkdir(parents=True)
         (backup / "old.bin").write_bytes(b"rollback")
         run("recover")
         assert (active / "old.bin").read_bytes() == b"rollback"
+        assert (sd / "luma/backups/Pet3DS/105/0004003000008F02/code.ips").exists(), "Rollback recovery pruned old backups"
         backup = journal(sd, 202)
         backup.mkdir(parents=True)
         (active / "PET3DS.id").write_bytes(struct.pack("<Q", 202))
         run("recover")
         assert active.exists() and backup.exists()
+        assert not (sd / "luma/backups/Pet3DS/105").exists()
         backup = journal(sd, 203, restore=True)
         backup.parent.mkdir(parents=True)
         run("recover")
         assert not active.exists() and backup.exists()
+        assert not (sd / "luma/backups/Pet3DS/202").exists()
         run("battery-usa", 401)
         assert not (active / "romfs/launcher_LZ.bin").exists()
         upstream = ROOT / "romfs/home/battery/USA"
@@ -390,10 +413,83 @@ def main():
         run("battery-combined-eur", 414, "error")
         assert (eur / "code.ips").read_bytes() == before
         (sd / "3ds/Pet3DS/home-operation.bin").write_bytes(b"damaged journal")
+        backup_root = sd / "luma/backups/Pet3DS"
+        retained = sorted(str(p.relative_to(backup_root)) for p in backup_root.rglob("*"))
         run("recover", 0, "error")
         assert (sd / "3ds/Pet3DS/home-operation.bin").exists()
+        assert sorted(str(p.relative_to(backup_root)) for p in backup_root.rglob("*")) == retained
+        (sd / "3ds/Pet3DS/home-operation.bin").unlink()
+
+        # Keep only one per region, including separate regions in the same operation.
+        usa_title, eur_title, jpn_title = "0004003000008F02", "0004003000009802", "0004003000008202"
+        def seed(parent, title=usa_title, filename="old.bin"):
+            path = backup_root / str(parent) / title
+            path.mkdir(parents=True, exist_ok=True)
+            (path / filename).write_bytes(b"retention fixture")
+            return path
+        for title in (usa_title, eur_title, jpn_title):
+            seed(500, title)
+        seed(501, filename="obsolete.bin")
+        outside = temporary / "unrelated"
+        outside.mkdir()
+        (outside / "keep.bin").write_bytes(b"never delete outside the backup")
+        seed(502)
+        (backup_root / "502" / usa_title / "link").symlink_to(outside, target_is_directory=True)
+        (backup_root / "9999").symlink_to(outside, target_is_directory=True)
+        for parent in ("manual", "0001", "18446744073709551616"):
+            seed(parent)
+        seed(499)
+        (backup_root / "499" / "manual-note.txt").write_bytes(b"keep unknown files")
+        run("fail-backup-cleanup", 600)
+        assert (backup_root / "600" / usa_title / "code.ips").exists()
+        assert (backup_root / "501" / usa_title / "obsolete.bin").exists()
+        assert not (backup_root / "500" / usa_title).exists()
+        for title in (eur_title, jpn_title):
+            assert (backup_root / "500" / title / "old.bin").exists(), "Another region lost its newest backup"
+        assert (outside / "keep.bin").read_bytes() == b"never delete outside the backup"
+        assert not (backup_root / "502").exists()
+        assert (backup_root / "499" / "manual-note.txt").read_bytes() == b"keep unknown files"
+        for parent in ("manual", "0001", "18446744073709551616"):
+            assert (backup_root / parent / usa_title / "old.bin").exists()
+        run("cleanup-retry", 601)
+        assert not (backup_root / "501").exists() and not (backup_root / "600").exists()
+        assert (backup_root / "601" / usa_title / "code.ips").exists()
+        for title, expected in ((usa_title, "601"), (eur_title, "500"), (jpn_title, "500")):
+            copies = [p.name for p in backup_root.iterdir() if not p.is_symlink() and
+                      p.name.isdecimal() and str(int(p.name)) == p.name and int(p.name) <= 2**64 - 1 and
+                      (p / title).is_dir()]
+            assert copies == [expected], (title, copies)
+        # Closing the journal must precede cleanup, including completed recovery.
+        run("fail-journal-close", 602, "error")
+        assert (backup_root / "601" / usa_title / "code.ips").exists()
+        assert (backup_root / "602" / usa_title / "code.ips").exists()
+        assert (sd / "3ds/Pet3DS/home-operation.bin").exists()
+        run("recover")
+        assert not (backup_root / "601").exists()
+        assert (backup_root / "602" / usa_title / "code.ips").exists()
+        backup = journal(sd, 603)
+        backup.mkdir(parents=True)
+        (backup / "old.bin").write_bytes(b"pending")
+        run("recover", 0, "error")
+        assert backup.exists() and (backup_root / "602" / usa_title / "code.ips").exists()
+        (active / "PET3DS.id").write_bytes(struct.pack("<Q", 603))
+        run("recover")
+        assert backup.exists() and not (backup_root / "602").exists()
+        # Both active and backup during Stock recovery are ambiguous: keep both.
+        backup = journal(sd, 604, restore=True)
+        backup.mkdir(parents=True)
+        (backup / "old.bin").write_bytes(b"review restoration")
+        run("recover", 0, "error")
+        assert active.exists() and backup.exists() and (backup_root / "603").exists()
+        assert (sd / "3ds/Pet3DS/home-operation.bin").exists()
+        (sd / "3ds/Pet3DS/home-operation.bin").unlink()
+        # A completed first installation can have no newly moved backup.
+        journal(sd, 605)
+        (active / "PET3DS.id").write_bytes(struct.pack("<Q", 605))
+        run("recover")
+        assert (backup_root / "604" / usa_title / "old.bin").exists()
+        assert not (backup_root / "603").exists()
         if args.selection:
-            (sd / "3ds/Pet3DS/home-operation.bin").unlink()
             config.write_text(args.selection.read_text())
             run("apply", 301)
             selected = ROOT / "build/crash-diagnostics/fixed-selection"
@@ -407,7 +503,9 @@ def main():
         report = {"status": "passed", "checks": [f"{sum(len(v['animations']) for v in catalogue)} animation selections", f"{len(catalogue)} species profiles",
                    "natural climbing", "legacy configuration migration", "three pets on two screens",
                    "stock pane preservation", "backup", "failed activation rollback", "corrupt texture rejection",
-                   "reapply", "stock restore", "interrupted operation recovery", "invalid journal rejection"],
+                   "reapply", "stock restore", "interrupted operation recovery", "invalid journal rejection",
+                   "one latest backup per region", "cleanup failure and retry", "pending journal blocks pruning",
+                   "unknown folders and symlink targets preserved"],
                   "package_sha256": {"code.ips": hashlib.sha256(patch).hexdigest(),
                                       "launcher_LZ.bin": hashlib.sha256(launcher).hexdigest()}}
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")

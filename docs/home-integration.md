@@ -60,6 +60,14 @@ of the current region setting. Stock moves the patch out of Luma's loading path
 and retains the saved selection. Paths are listed in [configuration](usage.md#configuration-and-recovery).
 For manual cleanup, follow [recovery](troubleshooting.md).
 
+Starting with **1.0.9-dev**, completed Apply/Stock and activation/restoration
+recovery retain one latest backup per region. The current operation's backup
+takes priority for its region. Pruning follows successful journal removal;
+rollback recovery does not prune. Only canonical numeric operation folders and
+known HOME-title directories are eligible. A cleanup failure leaves the active
+patch and latest backup intact and is reported without treating Apply as failed.
+The stable v1.0.8 release retains its previous cumulative-backup behavior.
+
 The optional battery patch uses pinned R-YaTian r9 resources and grants MCU
 service access through a regional exheader. IPS hooks/padding are validated
 before merging. USA/JPN support pets and battery together; EUR lacks enough

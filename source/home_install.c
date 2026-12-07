@@ -1,3 +1,6 @@
+#if !defined(__3DS__) && !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include "home_install.h"
 #include "home_profile.h"
 #include "catalogue.h"
@@ -18,7 +21,12 @@
 #define JOURNAL "sdmc:/3ds/Pet3DS/home-operation.bin"
 #define RESTART_PENDING "sdmc:/3ds/Pet3DS/home-restart-pending.bin"
 #define MARKER "PET3DS.id"
+#define BACKUPS "sdmc:/luma/backups/Pet3DS"
 #define MAX_ARCHIVE 0xFFFFFFu
+
+static bool backupCleanupIncomplete;
+
+bool homeBackupCleanupPending(void) { return backupCleanupIncomplete; }
 
 typedef struct {
     uint8_t *data;
@@ -72,6 +80,15 @@ static int exists(const char *path) {
 
 static bool directory(const char *path) {
     return storageDirectory(path);
+}
+
+static int fileInfo(const char *path, struct stat *info) {
+#ifdef __3DS__
+    // The SD filesystem has no symbolic links.
+    return stat(path, info);
+#else
+    return lstat(path, info);
+#endif
 }
 
 static bool readFile(const char *path, FileData *file, size_t maximum) {
@@ -129,11 +146,118 @@ static bool removeTree(const char *path) {
         char child[512];
         int length = snprintf(child, sizeof(child), "%s/%s", path, entry->d_name);
         struct stat info;
-        valid = length > 0 && (size_t)length < sizeof(child) && stat(child, &info) == 0;
+        valid = length > 0 && (size_t)length < sizeof(child) && fileInfo(child, &info) == 0;
         if (valid) valid = S_ISDIR(info.st_mode) ? removeTree(child) : remove(child) == 0;
     }
     closedir(folder);
     return valid && rmdir(path) == 0;
+}
+
+static int backupDirectory(const char *path) {
+    struct stat info;
+    if (fileInfo(path, &info) == 0) return S_ISDIR(info.st_mode);
+#ifdef __3DS__
+    if (errno < 0 && R_MODULE(errno) == RM_FS && R_SUMMARY(errno) == RS_NOTFOUND) return 0;
+#endif
+    return errno == ENOENT ? 0 : -1;
+}
+
+static bool backupId(const char *name, uint64_t *id) {
+    if (!*name || (name[0] == '0' && name[1])) return false;
+    for (const char *p = name; *p; p++) if (*p < '0' || *p > '9') return false;
+    errno = 0;
+    char *end;
+    unsigned long long value = strtoull(name, &end, 10);
+    if (errno || *end) return false;
+    *id = value;
+    return true;
+}
+
+static bool backupEntry(struct dirent *entry, char *parent, size_t capacity, uint64_t *id) {
+    if (!backupId(entry->d_name, id)) return false;
+    int length = snprintf(parent, capacity, BACKUPS "/%s", entry->d_name);
+    return length > 0 && (size_t)length < capacity;
+}
+
+static int emptyBackupDirectory(const char *path) {
+    DIR *folder = opendir(path);
+    if (!folder) return -1;
+    int empty = 1;
+    for (;;) {
+        errno = 0;
+        struct dirent *entry = readdir(folder);
+        if (!entry) { if (errno) empty = -1; break; }
+        if (strcmp(entry->d_name, ".") && strcmp(entry->d_name, "..")) { empty = 0; break; }
+    }
+    closedir(folder);
+    return empty;
+}
+
+static void pruneBackups(const Operation *operation) {
+    // Never prune while any operation may still need rollback or recovery.
+    if (exists(JOURNAL) != 0) { backupCleanupIncomplete = true; return; }
+    if (backupDirectory(BACKUPS) != 1) { backupCleanupIncomplete = true; return; }
+    uint64_t latest[HOME_UNKNOWN] = {0};
+    bool found[HOME_UNKNOWN] = {0};
+    HomeRegion preferredRegion = operationRegion(operation);
+    DIR *root = opendir(BACKUPS);
+    if (!root) { backupCleanupIncomplete = true; return; }
+    bool valid = true;
+    for (;;) {
+        errno = 0;
+        struct dirent *entry = readdir(root);
+        if (!entry) { if (errno) valid = false; break; }
+        uint64_t id;
+        char parent[96], path[160];
+        if (!backupEntry(entry, parent, sizeof(parent), &id)) continue;
+        int present = backupDirectory(parent);
+        if (present < 0) { valid = false; break; }
+        if (!present) continue;
+        for (HomeRegion region = HOME_USA; region < HOME_UNKNOWN; region++) {
+            snprintf(path, sizeof(path), "%s/%s", parent, homeRegionInfo(region)->title);
+            present = backupDirectory(path);
+            if (present < 0) { valid = false; break; }
+            if (!present) continue;
+            bool preferred = region == preferredRegion && id == operation->id;
+            bool retainedPreferred = region == preferredRegion && found[region] && latest[region] == operation->id;
+            if (!found[region] || preferred || (!retainedPreferred && id > latest[region])) {
+                latest[region] = id;
+                found[region] = true;
+            }
+        }
+        if (!valid) break;
+    }
+    closedir(root);
+    // An unreadable candidate could be the newest: keep everything in that case.
+    if (!valid) { backupCleanupIncomplete = true; return; }
+    root = opendir(BACKUPS);
+    if (!root) { backupCleanupIncomplete = true; return; }
+    for (;;) {
+        errno = 0;
+        struct dirent *entry = readdir(root);
+        if (!entry) { if (errno) valid = false; break; }
+        uint64_t id;
+        char parent[96], path[160];
+        if (!backupEntry(entry, parent, sizeof(parent), &id)) continue;
+        int present = backupDirectory(parent);
+        if (present < 0) { valid = false; continue; }
+        if (!present) continue;
+        for (HomeRegion region = HOME_USA; region < HOME_UNKNOWN; region++) {
+            if (!found[region] || latest[region] == id) continue;
+            snprintf(path, sizeof(path), "%s/%s", parent, homeRegionInfo(region)->title);
+            present = backupDirectory(path);
+            if (present < 0) { valid = false; continue; }
+            if (!present) continue;
+            if (exists(JOURNAL) != 0) { valid = false; goto done; }
+            if (!removeTree(path)) valid = false;
+        }
+        // Preserve unknown files/regions, and remove only empty operation folders.
+        int empty = emptyBackupDirectory(parent);
+        if (empty < 0 || (empty && rmdir(parent) != 0)) valid = false;
+    }
+done:
+    closedir(root);
+    backupCleanupIncomplete = !valid;
 }
 
 static bool operationRead(Operation *operation) {
@@ -162,6 +286,7 @@ static bool markerMatches(const char *folder, uint64_t id) {
 }
 
 const char *homeRecover(void) {
+    backupCleanupIncomplete = false;
     int present = exists(JOURNAL);
     if (present == 0) return NULL;
     if (present < 0) return "Could not read the pending operation";
@@ -171,7 +296,9 @@ const char *homeRecover(void) {
     activePath(target, sizeof(target), operationRegion(&operation));
     int active = exists(target), backup = exists(operation.backup);
     if (active < 0 || backup < 0) return "Could not check the backup";
+    bool completed = operation.restore || (active && markerMatches(target, operation.id));
     if (operation.restore) {
+        if (active && backup) return "The pending restoration needs review";
         if (active && !backup && rename(target, operation.backup) != 0) return "Could not complete the restoration";
     } else if (!active && backup) {
         if (rename(operation.backup, target) != 0) return "Could not recover the previous HOME patch";
@@ -180,6 +307,8 @@ const char *homeRecover(void) {
     }
     if (!removeTree(STAGE)) return "Could not clean up the pending installation";
     if (remove(JOURNAL) != 0) return "Could not close the pending operation";
+    // A rollback moved the old patch back into HOME; leave prior backups alone.
+    if (completed) pruneBackups(&operation);
     return NULL;
 }
 
@@ -233,6 +362,7 @@ const char *homeRestoreRegion(uint64_t operationId, HomeRegion region) {
     if (!operationPrepare(&operation, operationId, true, region) || !requireRestart() || !journalWrite(&operation)) return "Could not prepare the backup";
     if (rename(target, operation.backup) != 0) return "Could not back up the current patch";
     if (remove(JOURNAL) != 0) return "Stock restored. Journal cleanup pending";
+    pruneBackups(&operation);
     return NULL;
 }
 
@@ -599,5 +729,6 @@ const char *homeApplyOptions(const Pet *pets, unsigned count, uint64_t operation
         return "Could not activate the patch";
     }
     if (remove(JOURNAL) != 0) return "Patch applied. Journal cleanup pending";
+    pruneBackups(&operation);
     return NULL;
 }

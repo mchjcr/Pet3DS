@@ -38,8 +38,11 @@ the package fixtures used by the subsequent ARM and reload checks.
 Installer tests run production C code with AddressSanitizer and
 UndefinedBehaviorSanitizer. They cover all 870 fixed animation selections,
 132 variant profiles, older configurations, three pets across both screens,
-stock panels, backups, restoration, and interrupted-operation recovery. ARM
-tests run the generated package and check state transitions, climbing, texture
+stock panels, backups, restoration, and interrupted-operation recovery.
+Backup-retention regressions cover per-region limits, failed activation,
+journal-close failures, completed recovery, failed deletion/retry and preserving
+unknown files and symlink targets.
+ARM tests run the generated package and check state transitions, climbing, texture
 coordinates, drawing arguments, registers, the stack, and HOME touch independence.
 UI checks cover editing, cancellation, limits, pagination, unsaved exits, and
 matching drawn controls to touch regions. Desktop UI previews are generated in
@@ -77,4 +80,7 @@ patching setting, update interruption scenarios, ×2 size and tilt still need
 dedicated hardware coverage. Detailed development results and crash analysis
 are in [HOME integration](home-integration.md) and
 [updater development notes](updater-development.md).
+
+The new backup-retention policy in **1.0.9-dev** has host regression coverage;
+its console behavior still needs confirmation with that build.
 
