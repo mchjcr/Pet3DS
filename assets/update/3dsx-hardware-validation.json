@@ -2,18 +2,47 @@
   "date": "2026-12-06",
   "confirmed_by": "mchjcr",
   "status": "update_install_confirmed",
-  "starter_visible_name": "Pet3DS Update Test",
-  "starter_3dsx_sha256": "354856042589a0c2bb50e27f1116b74c8069bcf92c97ff417381637c7af353a9",
-  "starter_smdh_sha256": "3056e29c2158a13bc240e69be48c63377b2c72c0600e9df24b060f14413d15a6",
-  "target_3dsx_sha256": "df33e8054b23e011d16f12b6e14a9daa74d5ee29575c340f337bc7fad6aefe5c",
-  "target_version": "1.0.6",
-  "console_path": "/3ds/Pet3DS-UpdateTest/Pet3DS-UpdateTest.3dsx",
+  "test_release": "test-lz4-20261207-v1",
+  "source_commit": "e5e22ae1df976d00fd8ac1749afff18465a1e56d",
+  "starter_visible_name": "Pet3DS LZ4 Test",
+  "starter_3dsx_sha256": "b71cc7ac4079b44593142304c774bd613548550b690d337cfdb77f8194718ed7",
+  "starter_smdh_sha256": "cd8c5e80afff58696315b7b6bcc4fae4c8a6f935de9e43d944c05ae86b8fff2c",
+  "target_3dsx_sha256": "7c1b403397e7ebe142dbbfd42e6aaa3968a108b5d76a0eb13114017ec2ad0a1e",
+  "target_lz4_sha256": "f929c5e0dd564dc1752fa59873d6f24a52cf29c62423e42cfd3410e9beb11307",
+  "target_version": "1.0.9",
+  "console_path": "/3ds/Pet3DS-LZ4Test/Pet3DS-LZ4Test.3dsx",
   "checks": [
-    "User observed download progress past 40%",
-    "User confirmed the complete update/reopen test succeeded"
+    "Isolated 3DSX updater downloaded and reconstructed the verified LZ4 payload",
+    "User confirmed the complete update/install/reopen trial: Funcionó perfecto",
+    "Prior FTP upload verified starter hashes and preserved saved settings/current HOME patch",
+    "Standard v1.0.9 release ELF and all RomFS resources equal the console-tested target byte-for-byte; launcher branding differs"
   ],
   "pending": [
+    "Exact console download/decompression timings",
+    "Separate LZ4 CIA update installation",
     "Explicit offline automatic-check hardware test",
     "Cancellation and sleep/HOME interruption hardware tests"
-  ]
+  ],
+  "previous_tests": [
+    {
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "status": "update_install_confirmed",
+      "starter_visible_name": "Pet3DS Update Test",
+      "starter_3dsx_sha256": "354856042589a0c2bb50e27f1116b74c8069bcf92c97ff417381637c7af353a9",
+      "starter_smdh_sha256": "3056e29c2158a13bc240e69be48c63377b2c72c0600e9df24b060f14413d15a6",
+      "target_3dsx_sha256": "df33e8054b23e011d16f12b6e14a9daa74d5ee29575c340f337bc7fad6aefe5c",
+      "target_version": "1.0.6",
+      "console_path": "/3ds/Pet3DS-UpdateTest/Pet3DS-UpdateTest.3dsx",
+      "checks": [
+        "User observed download progress past 40%",
+        "User confirmed the complete update/reopen test succeeded"
+      ],
+      "pending": [
+        "Explicit offline automatic-check hardware test",
+        "Cancellation and sleep/HOME interruption hardware tests"
+      ]
+    }
+  ],
+  "shared_elf_sha256": "e6f97ee554e8ac5eadc8cc108c1aa0a695c7053b293f7e6cc9a8ff6ee0e6636b"
 }

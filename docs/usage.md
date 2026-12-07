@@ -85,7 +85,7 @@ Battery adds `exheader.bin`, `romfs/hud_LZ.bin`, `romfs/font/Hud_JP.bcfnt`, and
 `BATTERY-LICENSE.txt`. Battery-only installs omit `launcher_LZ.bin`.
 Recovery reads the target title from the journal, independently of current settings.
 
-Development builds starting with **1.0.9-dev** keep the latest HOME patch backup
+Starting with **1.0.9** keep the latest HOME patch backup
 per region after a successful Apply/Stock, or completed activation/restoration
 recovery. Older recognized copies and empty operation folders are removed only
 after closing the journal. Failed installation/rollback keeps the backups needed

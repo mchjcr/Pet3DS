@@ -25,7 +25,7 @@ release files:
 .venv/bin/python tools/check_release.py --version v1.0.9
 ```
 
-Use a new version tag for each release and match it to `CIA_VERSION`. The
+Use a new version tag for each release and match it to `include/app_version.h`. The
 packaging tool requires a successful CIA validation report whose version and
 hash match the package. Files are written to `build/releases/<version>/`; this
 directory must not already exist.
@@ -54,7 +54,7 @@ Keep `Pet3DS.cia` as the CIA asset name so FBI's latest-download URL works.
 
 Commit source, changelog and generated distribution files, then push the new
 tag before advancing `main`. This exposes the immutable metadata/icon URLs
-while the old UniStore remains available on `main`. Upload the ten root
+while the old UniStore remains available on `main`. Upload the twelve root
 files to a draft release. Include both QR images directly in its notes. Verify
 uploaded hashes, publish as latest, then push `main` so the UniStore switches
 to downloads that are already public. Verify the old CIA QR redirect and the

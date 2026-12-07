@@ -30,6 +30,8 @@ the package fixtures used by the subsequent ARM and reload checks.
 .venv/bin/python tools/check_update_https.py
 .venv/bin/python tools/check_update_gzip.py
 .venv/bin/python tools/check_update_gzip_install.py
+.venv/bin/python tools/check_update_lz4.py
+.venv/bin/python tools/check_update_lz4_install.py
 .venv/bin/python tools/check_update_socket.py
 .venv/bin/python tools/check_update_stack.py
 .venv/bin/python tools/check_luma.py
@@ -54,7 +56,7 @@ disabled, checks GPU completion before resource release, and covers START,
 partial initialization, and repeated cleanup.
 CIA checks compare the embedded executable and all packaged RomFS resources with the
 build inputs and inspect content hashes, SD permissions, services, and metadata.
-Updater checks cover raw/gzip release metadata, allowed download paths, HTTPS, background
+Updater checks cover raw/gzip/LZ4 release metadata, allowed download paths, HTTPS, background
 workers, cancellation, file replacement, CIA installation and rollback.
 Gzip checks exercise exact decompressed bytes, both hashes, CRC/truncated streams,
 trailing/concatenated members, output bounds, cancellation, I/O failures and the
@@ -86,7 +88,7 @@ dedicated hardware coverage. Detailed development results and crash analysis
 are in [HOME integration](home-integration.md) and
 [updater development notes](updater-development.md).
 
-The new backup-retention policy in **1.0.9-dev** has host regression coverage;
+The new backup-retention policy in **1.0.9** has host regression coverage;
 its console behavior still needs confirmation with that build.
 
 
@@ -96,3 +98,9 @@ LZ4/performance changes: run `check_update_lz4.py`,
 For the isolated live prerelease use `PET3DS_LZ4_TEST_FEED=1` with
 `check_update_https.py`. Record successful installation and elapsed console
 times before treating the performance trial as hardware-validated.
+
+The user confirmed the isolated **Pet3DS LZ4 Test** → **Pet3DS LZ4 Target**
+v1.0.9 3DSX update/install/reopen trial succeeded. This confirms that transport
+and activation path, with qualitative performance feedback. Exact timings, a
+separate compressed CIA installation, and exhaustive interruption coverage
+remain pending; the standard release branding has different artifact hashes.

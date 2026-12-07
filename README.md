@@ -7,7 +7,7 @@ Animated pets and characters for the Nintendo 3DS HOME Menu. Choose and preview
 up to three pets across both screens, then tap **Apply** to install them.
 CIA and 3DSX include the same engine and share your saved selection.
 
-The current release, **v1.0.8**, includes **58 species, 132 variants and
+The current release, **v1.0.9**, includes **58 species, 132 variants and
 870 animation choices**: VS Code Pets, Pokemon, Golden Sun Djinns, Hatsune Miku,
 Kirby, Mario, Sonic, Zelda, Digimon, aquarium decorations and kawaii food.
 Moving pets support automatic behavior, fixed animations and optional tilt
@@ -77,7 +77,9 @@ Starting with v1.0.8, Pet3DS checks for stable updates when Wi-Fi is connected.
 You can also use **HOME → Updates**. It asks before installing and verifies
 HTTPS certificates, file sizes and SHA-256 hashes. Older versions need one
 manual update to obtain this feature. Keep `/3ds/Pet3DS/` to preserve settings.
-See [updating CIA and 3DSX](docs/updates.md).
+Starting with v1.0.9, updates prefer LZ4 HC compressed downloads and keep only
+one HOME patch backup per region after completed operations. The installed
+artwork remains unchanged. See [updating CIA and 3DSX](docs/updates.md).
 
 If the app opens after a problem, use **Stock** and restart. If HOME cannot
 start, hold **SELECT** at boot and disable **Enable game patching**. Follow the

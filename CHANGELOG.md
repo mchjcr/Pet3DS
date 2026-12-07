@@ -1,17 +1,27 @@
 # Changelog
 
-## Unreleased
+## v1.0.9 — December 6, 2026
 
-- Prefer optional gzip release downloads, verify compressed and original size/hash,
+- Prefer LZ4 HC compressed update downloads, retaining gzip and raw compatibility.
+  Compression runs during release packaging; installed artwork and animations remain intact.
+- Use 256 KiB read/decode/grouped-write buffers and preallocate the staged file.
+  Draw update progress at 20 FPS while retaining frequent cancellation polling.
+- Temporarily enable New 3DS CPU/L2 speedup and a core 2 worker, with default-core fallback.
+- Verify compressed and original size/hash,
   and stream bounded decompression to SD before using the existing installer.
   Keep raw assets and the v1 manifest compatible with older update clients.
-- Build pinned zlib 1.4 inflate code locally and retain its license in packages.
+- Build pinned zlib 1.4 and LZ4 1.10.0 locally and retain their licenses in packages.
 - Add a separate fixed gzip test feed and host corruption/cancellation/rollback checks.
 - Keep only the latest HOME patch backup per region after successful Apply/Stock
   and completed activation/restoration recovery. Leave rollback backups untouched
   until recovery finishes, and never prune while an installation journal remains.
 - Remove only recognized older backup directories and empty operation folders;
   preserve unrelated files and show a completion warning if cleanup cannot finish.
+
+The isolated LZ4 3DSX update/install/reopen trial was confirmed by the user:
+"Funcionó perfecto". Host checks cover both executable formats, integrity,
+corruption, storage failures, cancellation and rollback. Exact console timings,
+LZ4 CIA installation and interruption cases still need separate hardware tests.
 
 ## v1.0.8 — December 6, 2026
 

@@ -60,7 +60,7 @@ of the current region setting. Stock moves the patch out of Luma's loading path
 and retains the saved selection. Paths are listed in [configuration](usage.md#configuration-and-recovery).
 For manual cleanup, follow [recovery](troubleshooting.md).
 
-Starting with **1.0.9-dev**, completed Apply/Stock and activation/restoration
+Starting with **1.0.9**, completed Apply/Stock and activation/restoration
 recovery retain one latest backup per region. The current operation's backup
 takes priority for its region. Pruning follows successful journal removal;
 rollback recovery does not prune. Only canonical numeric operation folders and

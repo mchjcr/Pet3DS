@@ -26,7 +26,7 @@ typedef struct { bool busy,updateAvailable; UiMode mode; char updateVersion[32];
 static UpdateRelease availableUpdate;
 static int initError,readError,exits,checks,draws,messages,errors;
 static unsigned wifiStatus;
-static const char *backendError,*newest="1.0.5";
+static const char *backendError,*newest="0.0.0";
 static int acInit(void) { return initError; }
 static int ACU_GetStatus(unsigned *status) { *status=wifiStatus;return readError; }
 static void acExit(void) { exits++; }
@@ -52,7 +52,10 @@ int main(void) {
     reset();backendError="No internet";checkUpdate(&ui,true);assert(checks==1 && !errors && ui.mode==UI_LIST && !ui.busy);
     reset();checkUpdate(&ui,false);assert(checks==1 && errors==1 && ui.mode==UI_MESSAGE && !ui.busy);
     reset();backendError=NULL;ui.mode=UI_LIST;checkUpdate(&ui,true);assert(checks==1 && !ui.updateAvailable && ui.mode==UI_LIST);
-    reset();newest="1.0.9";checkUpdate(&ui,true);assert(checks==1 && ui.updateAvailable && ui.mode==UI_UPDATE_PROMPT);
+    reset();newest=PET3DS_VERSION;checkUpdate(&ui,true);assert(checks==1 && !ui.updateAvailable && ui.mode==UI_LIST);
+    unsigned major,minor,patch;assert(sscanf(PET3DS_VERSION,"%u.%u.%u",&major,&minor,&patch)==3);
+    char future[32];snprintf(future,sizeof(future),"%u.%u.%u",major,minor,patch+1);
+    reset();newest=future;checkUpdate(&ui,true);assert(checks==1 && ui.updateAvailable && ui.mode==UI_UPDATE_PROMPT);
     puts("Automatic updates: offline skip, AC failures, silent internet errors, manual explanation and confirmation passed");
 }
 '''

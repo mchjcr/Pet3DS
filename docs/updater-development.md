@@ -77,7 +77,7 @@ not establish console networking or interruption behavior. See
 
 ## Gzip transport and controlled test
 
-Starting with 1.0.9-dev, GitHub metadata can include optional `Pet3DS.cia.gz`
+Starting with 1.0.9, GitHub metadata can include optional `Pet3DS.cia.gz`
 and `Pet3DS-UI.3dsx.gz` assets alongside the required original executables.
 Absent compressed assets use the existing raw download path. Present assets
 must be smaller than their originals and have valid size/hash metadata.
@@ -132,3 +132,8 @@ failures and activation/rollback. Diagnostic builds record preparation, read,
 decode, SHA-256, write/close and total milliseconds even on cancellation;
 write timings include stdio's grouped writes, not every physical filesystem
 operation. Console measurements remain necessary to assess the speed gain.
+
+The user confirmed the isolated LZ4 3DSX update/install/reopen trial succeeded
+("Funcionó perfecto"). Artifact hashes and remaining coverage are recorded in
+the [3DSX updater hardware record](../assets/update/3dsx-hardware-validation.json).
+No numerical console speedup is claimed without elapsed measurements.
