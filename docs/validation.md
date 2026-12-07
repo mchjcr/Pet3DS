@@ -28,6 +28,8 @@ the package fixtures used by the subsequent ARM and reload checks.
 .venv/bin/python tools/check_update_worker.py
 .venv/bin/python tools/check_update_install.py
 .venv/bin/python tools/check_update_https.py
+.venv/bin/python tools/check_update_gzip.py
+.venv/bin/python tools/check_update_gzip_install.py
 .venv/bin/python tools/check_update_socket.py
 .venv/bin/python tools/check_update_stack.py
 .venv/bin/python tools/check_luma.py
@@ -52,9 +54,12 @@ disabled, checks GPU completion before resource release, and covers START,
 partial initialization, and repeated cleanup.
 CIA checks compare the embedded executable and all packaged RomFS resources with the
 build inputs and inspect content hashes, SD permissions, services, and metadata.
-Updater checks cover release metadata, allowed download paths, HTTPS, background
-workers, cancellation, file replacement, CIA installation and rollback. Luma
-checks cover configuration detection, confirmation, minimal edits and backups.
+Updater checks cover raw/gzip release metadata, allowed download paths, HTTPS, background
+workers, cancellation, file replacement, CIA installation and rollback.
+Gzip checks exercise exact decompressed bytes, both hashes, CRC/truncated streams,
+trailing/concatenated members, output bounds, cancellation, I/O failures and the
+actual installer path with raw fallback and failed activation.
+Luma checks cover configuration detection, confirmation, minimal edits and backups.
 ARM resource-reload checks verify that new pet profiles, animation mappings and
 textures behave like a fresh launch without changing the loaded executable.
 

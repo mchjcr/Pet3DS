@@ -12,6 +12,7 @@ typedef struct { uint32_t size; char sha256[65]; } UpdateAsset;
 typedef struct {
     char version[32];
     UpdateAsset cia, launcher, metadata;
+    UpdateAsset ciaGzip, launcherGzip;
 } UpdateRelease;
 typedef bool (*UpdateProgress)(void *context, const char *label, uint32_t done, uint32_t total);
 
@@ -21,6 +22,9 @@ int updateVersionCompare(const char *left, const char *right);
 bool updateNetworkAvailable(void);
 bool updateLauncherPath(const char *argument, char *path, size_t capacity);
 bool updateReplace(const char *staged, const char *target, const char *backup);
+bool updateUnpackGzip(const char *source, const char *destination,
+                      const UpdateAsset *compressed, const UpdateAsset *original,
+                      UpdateProgress progress, void *context);
 // Platform implementation. Returns an explanation on failure, NULL on success.
 const char *updateCheck(UpdateRelease *release, UpdateProgress progress, void *context);
 const char *updateInstall(const UpdateRelease *release, const char *launcherPath,

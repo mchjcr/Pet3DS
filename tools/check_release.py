@@ -1,6 +1,7 @@
 """Check installation assets, UniStore dependencies and legacy QRs before upload."""
 
 import argparse
+import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -20,6 +21,9 @@ def main():
                 "Pet3DS.unistore", "fbi-qr.png", "download-qr.png", APP + ".smdh"}
     if "-" not in args.version:
         expected.add("Pet3DS-update.txt")
+    compressed = any((output / name).exists() for name in ("Pet3DS.cia.gz", APP + ".3dsx.gz"))
+    if compressed:
+        expected.update(("Pet3DS.cia.gz", APP + ".3dsx.gz"))
     assert {p.name for p in output.iterdir() if p.is_file()} == expected
     cia = json.loads((output / "validation/CIA-VALIDATION.json").read_text())
     launcher = json.loads((output / "validation/3DSX-VALIDATION.json").read_text())
@@ -27,6 +31,11 @@ def main():
     assert cia["display_version"] == launcher["display_version"] == args.version[1:]
     assert sha256((output / "Pet3DS.cia").read_bytes()).hexdigest() == cia["cia_sha256"]
     assert sha256((output / (APP + ".3dsx")).read_bytes()).hexdigest() == launcher["3dsx_sha256"]
+    if compressed:
+        for name in ("Pet3DS.cia", APP + ".3dsx"):
+            raw = (output / name).read_bytes()
+            packed = (output / (name + ".gz")).read_bytes()
+            assert len(packed) < len(raw) and gzip.decompress(packed) == raw
     if "-" not in args.version:
         lines = (output / "Pet3DS-update.txt").read_text().splitlines()
         assert lines[:2] == ["PET3DS-UPDATE 1", "version " + args.version[1:]]
@@ -55,6 +64,8 @@ def main():
         assert archive.read("3ds/Pet3DS/PET-CREDITS.txt") == (ROOT / "romfs/home/PET-CREDITS.txt").read_bytes()
         for name in ("INSTALL.md", "RECOVERY.md", "REGIONS.md", "UPDATES.md", "HOME-RELOAD.md", "LICENSES/MBEDTLS.txt", "LICENSES/MPL.txt", "LICENSES/JSMN.txt", "LICENSE", "THIRD_PARTY_NOTICES.md"):
             assert archive.read(name)
+        if compressed:
+            assert archive.read("LICENSES/ZLIB.txt") == (ROOT / "assets/update/ZLIB-LICENSE.txt").read_bytes()
         for name in ("fbi-qr.png", "download-qr.png"):
             assert archive.read("images/" + name) == (output / name).read_bytes()
     if args.repository == "mchjcr/Pet3DS":

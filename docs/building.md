@@ -25,8 +25,8 @@ To fetch and extract the exact originals from the public Nintendo CDN used by
 This downloads only HOME and verifies decrypted content and extracted hashes.
 It writes no console/NAND data. Battery resources are fetched from pinned r9
 archives during the build, with SHA-256 verification; `bsdtar` or `7z` is required.
-The build also downloads and compiles pinned Mbed TLS 3.6.5 locally for the
-updater. See [updater dependencies](../assets/update/README.md).
+The build also downloads and compiles pinned Mbed TLS 3.6.5 and zlib 1.4 locally
+for the updater. See [updater dependencies](../assets/update/README.md).
 
 Import assets from a local installation of VS Code Pets 1.37.0, then build:
 

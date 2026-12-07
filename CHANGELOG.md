@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Prefer optional gzip release downloads, verify compressed and original size/hash,
+  and stream bounded decompression to SD before using the existing installer.
+  Keep raw assets and the v1 manifest compatible with older update clients.
+- Build pinned zlib 1.4 inflate code locally and retain its license in packages.
+- Add a separate fixed gzip test feed and host corruption/cancellation/rollback checks.
 - Keep only the latest HOME patch backup per region after successful Apply/Stock
   and completed activation/restoration recovery. Leave rollback backups untouched
   until recovery finishes, and never prune while an installation journal remains.

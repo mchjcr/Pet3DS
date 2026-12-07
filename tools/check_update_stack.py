@@ -28,7 +28,7 @@ def main():
     stack, binding = runtime_stack(ROOT / "Pet3DS-UI.elf")
     assert stack == 0x40000 and binding == 1, "The app must override libctru's default 32 KiB stack"
     frames = {}
-    for file in (ROOT / "build/update_net.su", ROOT / "build/update_worker.su", ROOT / "build/update.su"):
+    for file in (ROOT / "build/update_net.su", ROOT / "build/update_worker.su", ROOT / "build/update.su", ROOT / "build/update_gzip.su"):
         assert file.is_file(), "Build with -fstack-usage"
         for row in file.read_text().splitlines():
             label, size, kind = row.split("\t")

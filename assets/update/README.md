@@ -20,3 +20,11 @@ The license is preserved in the vendored header and `JSMN-LICENSE.txt` in RomFS.
 
 Update threading, runtime stack sizing and dynamic installation buffers were
 reviewed against 3dsDL commit `2dd1f19626807474fcd9277b4200ba18d918de6f`.
+
+Gzip update decompression uses **zlib 1.4**, under the zlib license. Its official
+release archive is pinned in `tools/setup_update_gzip.py`:
+<https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz>.
+SHA-256: `02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584`.
+Only the inflate/checksum support objects are linked; no archive filenames are
+used for extraction. The license is retained in `ZLIB-LICENSE.txt`, RomFS and
+release ZIPs. Compressed and reconstructed executable hashes are both verified.

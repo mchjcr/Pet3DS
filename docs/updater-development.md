@@ -71,3 +71,31 @@ The HTTPS check runs production transport against GitHub with incorrect sizes,
 corrupt hashes, cancellation and an untrusted CA bundle. Desktop success does
 not establish console networking or interruption behavior. See
 [validation](validation.md) for the full suite and remaining console coverage.
+
+## Gzip transport and controlled test
+
+Starting with 1.0.9-dev, GitHub metadata can include optional `Pet3DS.cia.gz`
+and `Pet3DS-UI.3dsx.gz` assets alongside the required original executables.
+Absent compressed assets use the existing raw download path. Present assets
+must be smaller than their originals and have valid size/hash metadata.
+
+The compressed file is downloaded and verified first. `update_gzip.c` then uses
+pinned zlib 1.4 to reconstruct one gzip member into the executable's staged SD
+path, using 32 KiB input and 256 KiB output buffers. It verifies the gzip CRC,
+both file sizes and SHA-256 hashes, and rejects trailing/concatenated data and
+output beyond the expected size. It never loads the complete executable into
+RAM. Failed decompression/cancellation removes staged files; CIA validation or
+3DSX/SMDH activation begins only after success. Compressed temporaries are removed.
+
+The normal v1 manifest/raw release contract remains compatible. The separate
+`PET3DS_UPDATE_GZIP_TEST` flag selects the fixed prerelease
+`test-gzip-20261207-5967b01`, its v2 test manifest with raw and compressed hashes,
+and `Pet3DS-install-target.*` files. It does not alter normal stable discovery
+or the retained legacy installation-test feed. Diagnostic starters also use
+`PET3DS_STARTUP_TEST` to pause automatic checks and log download/unpack timings.
+
+Host tests cover the production decoder and installer path, including raw
+fallback, 3DSX/CIA gzip success, checksum/CRC/size failures, cancellation, metadata
+failure and activation rollback. Console timings and installation confirmation
+must be recorded for the actual test artifacts; desktop timing is not console
+performance evidence.

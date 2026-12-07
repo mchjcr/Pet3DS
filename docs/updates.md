@@ -25,6 +25,18 @@ changes can use **Return to HOME**. See [HOME reload](luma-home-reload.md).
 
 ## Releases and verification
 
+Development builds starting with **1.0.9-dev** prefer optional `Pet3DS.cia.gz`
+or `Pet3DS-UI.3dsx.gz` assets when advertised by a release. The download and the
+reconstructed executable must both match their expected size and SHA-256.
+Decompression writes in bounded blocks to a temporary SD file before activation;
+it does not change installed artwork or HOME behavior. Cancellation or failed
+verification keeps the installed app. Allow SD space for the expanded file,
+compressed temporary file and the previous launcher.
+
+Releases continue to provide raw CIA/3DSX assets and the v1 manifest for FBI,
+Universal-Updater and older clients. The published v1.0.8 updater uses those
+raw downloads; its first upgrade to a gzip-capable version is uncompressed.
+
 Checks use GitHub's latest stable release API. Drafts and prereleases are
 excluded. Each release provides `Pet3DS.cia`, `Pet3DS-UI.3dsx`, standalone
 `Pet3DS-UI.smdh`, and a size/hash manifest `Pet3DS-update.txt`. Downloads are

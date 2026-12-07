@@ -6,7 +6,10 @@
 
 // Only explicitly built installation-test starters use this pinned prerelease.
 // The installed target and ordinary builds always return to stable GitHub API.
-#ifdef PET3DS_UPDATE_INSTALL_TEST
+#if defined(PET3DS_UPDATE_GZIP_TEST)
+#define UPDATE_CHECK_URL "https://github.com/mchjcr/Pet3DS/releases/download/test-gzip-20261207-5967b01/Pet3DS-update-test.txt"
+#define UPDATE_PARSE_RELEASE updateParse
+#elif defined(PET3DS_UPDATE_INSTALL_TEST)
 #define UPDATE_CHECK_URL "https://github.com/mchjcr/Pet3DS/releases/download/test-cia-20261206-247efe88/Pet3DS-update-test.txt"
 #define UPDATE_PARSE_RELEASE updateParse
 #else
@@ -15,14 +18,24 @@
 #endif
 
 static inline bool updateDownloadUrl(char *url, size_t capacity, const UpdateRelease *release, const char *name) {
-#ifdef PET3DS_UPDATE_INSTALL_TEST
+    if (strcmp(name, "Pet3DS.cia") && strcmp(name, "Pet3DS-UI.3dsx") &&
+        strcmp(name, "Pet3DS-UI.smdh") && strcmp(name, "Pet3DS.cia.gz") &&
+        strcmp(name, "Pet3DS-UI.3dsx.gz")) return false;
+#if defined(PET3DS_UPDATE_GZIP_TEST) || defined(PET3DS_UPDATE_INSTALL_TEST)
     (void)release;
     const char *asset = !strcmp(name, "Pet3DS.cia") ? "Pet3DS-install-target.cia" :
         !strcmp(name, "Pet3DS-UI.3dsx") ? "Pet3DS-install-target.3dsx" :
-        !strcmp(name, "Pet3DS-UI.smdh") ? "Pet3DS-install-target.smdh" : NULL;
+        !strcmp(name, "Pet3DS-UI.smdh") ? "Pet3DS-install-target.smdh" :
+        !strcmp(name, "Pet3DS.cia.gz") ? "Pet3DS-install-target.cia.gz" :
+        !strcmp(name, "Pet3DS-UI.3dsx.gz") ? "Pet3DS-install-target.3dsx.gz" : NULL;
     if (!asset) return false;
+#ifdef PET3DS_UPDATE_GZIP_TEST
+    int size = snprintf(url, capacity,
+        "https://github.com/mchjcr/Pet3DS/releases/download/test-gzip-20261207-5967b01/%s", asset);
+#else
     int size = snprintf(url, capacity,
         "https://github.com/mchjcr/Pet3DS/releases/download/test-cia-20261206-247efe88/%s", asset);
+#endif
 #else
     int size = snprintf(url, capacity,
         "https://github.com/mchjcr/Pet3DS/releases/download/v%s/%s", release->version, name);

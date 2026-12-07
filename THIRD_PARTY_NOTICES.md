@@ -82,3 +82,8 @@ under Luma. The configuration schema/runtime selectors were reviewed against
 [Luma3DS v13.5](https://github.com/LumaTeam/Luma3DS/tree/v13.5). Pet3DS implements
 its own bounded INI editor and does not redistribute either project's firmware
 or theme installer.
+
+Compressed updater downloads use zlib 1.4, Copyright (C) 1995–2026 Jean-loup
+Gailly and Mark Adler, under the zlib license. Its official source archive is
+SHA-256 pinned and only inflate/checksum support is linked. The unmodified
+notice is preserved in `assets/update/ZLIB-LICENSE.txt`, RomFS and release ZIPs.

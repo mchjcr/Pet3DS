@@ -9,6 +9,7 @@ import tarfile
 import urllib.request
 import os
 from setup_update_tls import ROOT, SHA256
+from setup_update_gzip import setup as setup_gzip
 
 def main():
     source = Path(tempfile.gettempdir()) / "pet3ds-tls-host/mbedtls-3.6.5"
@@ -94,6 +95,7 @@ int main(void) {{
     puts("Production HTTPS: verified GitHub redirects/download, bad hash/size, cancellation and certificate rejection passed");
 }}
 '''
+    gzip_test = bool(os.environ.get("PET3DS_GZIP_TEST_FEED"))
     install_test = bool(os.environ.get("PET3DS_UPDATE_TEST_FEED"))
     if install_test:
         cases = '''
@@ -111,6 +113,23 @@ int main(void) {{
     puts("Live installation test feed: manifest and all target downloads passed SHA-256/size verification");
 '''
         tests = tests.replace('    free(json);', '    free(json);\n' + cases)
+    if gzip_test:
+        cases = '''
+    char *testText=malloc(65537);assert(testText);
+    assert(transfer(UPDATE_CHECK_URL,NULL,65536,NULL,testText,NULL));
+    UpdateRelease target;assert(UPDATE_PARSE_RELEASE(testText,&target));free(testText);
+    assert(updateVersionCompare(target.version,"1.0.9-dev")>0);
+    assert(target.launcherGzip.size>0 && target.ciaGzip.size>0);
+    assert(fetchExecutable(&target,true,"target.3dsx"));
+    assert(fileMagic("target.3dsx","3DSX") && access("target.3dsx.gz",F_OK)!=0);
+    assert(fetchExecutable(&target,false,"target.cia"));
+    assert(access("target.cia.gz",F_OK)!=0);
+    char url[256];assert(updateDownloadUrl(url,sizeof(url),&target,"Pet3DS-UI.smdh"));
+    assert(download(url,"target.smdh",&target.metadata) && fileMagic("target.smdh","SMDH"));
+    puts("Live gzip feed: production HTTPS download + decompression verified both compressed/original hashes for CIA and 3DSX");
+'''
+        tests=tests.replace('    free(json);','    free(json);\n'+cases)
+        download += production[production.index("static bool fileMagic"):production.index("const char *updateCheck")]
     with tempfile.TemporaryDirectory(prefix="pet3ds-https-check-") as directory:
         path = Path(directory)
         roots = path / "romfs:/update"
@@ -121,10 +140,15 @@ int main(void) {{
                         "-out", str(path/"untrusted.pem")], stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL, check=True)
         (path / "check.c").write_text(headers + progress + transport + download + tests)
+        extra=[]
+        if gzip_test:
+            zlib_source,zlib_library=setup_gzip(host=True)
+            extra=["-I",str(zlib_source),str(ROOT/"source/update_gzip.c"),str(zlib_library)]
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
-            *(["-DPET3DS_UPDATE_INSTALL_TEST"] if install_test else []),
+            *(["-DPET3DS_UPDATE_GZIP_TEST"] if gzip_test else ["-DPET3DS_UPDATE_INSTALL_TEST"] if install_test else []),
             "-I", str(ROOT/"include"), "-I", str(source/"include"), str(path/"check.c"),
             str(ROOT/"source/update.c"),
+            *extra,
             "-L", str(source/"library"), "-lmbedtls", "-lmbedx509", "-lmbedcrypto", "-o", str(path/"check")], check=True)
         subprocess.run([str(path/"check")], cwd=path, check=True)
 

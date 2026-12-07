@@ -443,6 +443,43 @@ static bool fileMagic(const char *path, const char *magic) {
     fclose(file);
     return ok;
 }
+static bool unpackProgress(void *context, const char *label, uint32_t done, uint32_t total) {
+    (void)context;
+    return progress(label, done, total);
+}
+static bool fetchExecutable(const UpdateRelease *release, bool homebrew, const char *staged) {
+    const UpdateAsset *original = homebrew ? &release->launcher : &release->cia;
+    const UpdateAsset *compressed = homebrew ? &release->launcherGzip : &release->ciaGzip;
+    const char *name = homebrew ? "Pet3DS-UI.3dsx" : "Pet3DS.cia";
+    char url[256], packed[552];
+    if (!compressed->size) {
+        return updateDownloadUrl(url, sizeof(url), release, name) && download(url, staged, original);
+    }
+    snprintf(packed, sizeof(packed), "%s.gz", staged);
+#ifdef PET3DS_STARTUP_TEST
+    uint64_t started = networkMilliseconds(), downloaded = 0;
+#endif
+    bool ok = updateDownloadUrl(url, sizeof(url), release, homebrew ? "Pet3DS-UI.3dsx.gz" : "Pet3DS.cia.gz") &&
+              download(url, packed, compressed);
+    if (ok) {
+#ifdef PET3DS_STARTUP_TEST
+        downloaded = networkMilliseconds();
+#endif
+        startupTrace("Update: compressed download verified; decompressing to SD");
+        ok = updateUnpackGzip(packed, staged, compressed, original, unpackProgress, NULL);
+        startupTrace(ok ? "Update: decompressed executable verified" : "Update: decompression verification failed");
+#ifdef PET3DS_STARTUP_TEST
+        char timing[128];
+        snprintf(timing, sizeof(timing), "Update gzip: download %llu ms; unpack %llu ms; %lu -> %lu bytes",
+            (unsigned long long)(downloaded - started), (unsigned long long)(networkMilliseconds() - downloaded),
+            (unsigned long)compressed->size, (unsigned long)original->size);
+        startupTrace(timing);
+#endif
+    }
+    remove(packed);
+    if (!ok) remove(staged);
+    return ok;
+}
 const char *updateCheck(UpdateRelease *release, UpdateProgress fn, void *context) {
     const char *result = networkStart(fn, context);
     if (result) return result;
@@ -502,13 +539,10 @@ const char *updateInstall(const UpdateRelease *release, const char *launcherPath
     }
     if (!homebrew) strcpy(target, STAGE "Pet3DS.cia");
     snprintf(staged, sizeof(staged), "%s.new", target);
-    if (!updateDownloadUrl(url, sizeof(url), release, homebrew ? "Pet3DS-UI.3dsx" : "Pet3DS.cia")) {
-        networkStop(); return fail("Invalid update download path.");
-    }
     startupTrace("Update: downloading and verifying executable");
-    bool ok = download(url, staged, homebrew ? &release->launcher : &release->cia);
+    bool ok = fetchExecutable(release, homebrew, staged);
     if (ok && homebrew) ok = fileMagic(staged, "3DSX");
-    if (!ok) { networkStop(); return fail("Download or checksum verification failed. The installed app was kept."); }
+    if (!ok) { networkStop(); return fail("Download, decompression or checksum verification failed. The installed app was kept."); }
     if (homebrew) {
         char metadata[512], metadataStage[544], metadataBackup[544];
         strcpy(metadata, target); strcpy(metadata + strlen(metadata) - 5, ".smdh");

@@ -24,7 +24,8 @@ CFLAGS += $(INCLUDE) -D__3DS__ -fstack-usage
 CFLAGS += $(EXTRA_CFLAGS)
 LDFLAGS = -specs=3dsx.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 TLS_ROOT := $(if $(TOPDIR),$(TOPDIR),$(CURDIR))/build/tls/mbedtls-3.6.5
-LIBS := -lcitro2d -lcitro3d -lmbedtls -lmbedx509 -lmbedcrypto -lctru -lm
+GZIP_ROOT := $(if $(TOPDIR),$(TOPDIR),$(CURDIR))/build/gzip
+LIBS := -lcitro2d -lcitro3d -lz -lmbedtls -lmbedx509 -lmbedcrypto -lctru -lm
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 export OUTPUT := $(CURDIR)/$(TARGET)
@@ -32,8 +33,8 @@ export TOPDIR := $(CURDIR)
 export VPATH := $(CURDIR)/source
 export DEPSDIR := $(CURDIR)/$(BUILD)
 export OFILES := $(notdir $(patsubst %.c,%.o,$(filter-out source/home_native.c,$(wildcard source/*.c))))
-export INCLUDE := -I$(CURDIR)/include -I$(CTRULIB)/include -I$(TLS_ROOT)/include
-export LIBPATHS := -L$(CTRULIB)/lib -L$(TLS_ROOT)/library
+export INCLUDE := -I$(CURDIR)/include -I$(CTRULIB)/include -I$(TLS_ROOT)/include -I$(GZIP_ROOT)/zlib-1.4
+export LIBPATHS := -L$(CTRULIB)/lib -L$(TLS_ROOT)/library -L$(GZIP_ROOT)/arm
 export LD := $(CC)
 export _3DSXDEPS := $(OUTPUT).smdh
 ROMFS_STAGE := $(shell python3 $(CURDIR)/tools/stage_romfs.py --path)
@@ -46,11 +47,13 @@ all: assets
 
 assets:
 	$(PYTHON) tools/setup_update_tls.py
+	$(PYTHON) tools/setup_update_gzip.py
 	@mkdir -p romfs/update
 	cp assets/update/cacert.pem romfs/update/cacert.pem
 	cp assets/update/MBEDTLS-LICENSE.txt romfs/update/MBEDTLS-LICENSE.txt
 	cp assets/update/MPL-LICENSE.txt romfs/update/MPL-LICENSE.txt
 	cp assets/update/JSMN-LICENSE.txt romfs/update/JSMN-LICENSE.txt
+	cp assets/update/ZLIB-LICENSE.txt romfs/update/ZLIB-LICENSE.txt
 	$(PYTHON) tools/build_assets.py
 	$(PYTHON) tools/build_home_support.py
 	$(PYTHON) tools/build_battery_support.py

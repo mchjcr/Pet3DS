@@ -1,6 +1,7 @@
 """Package CIA/3DSX builds and generate FBI and Universal-Updater download QRs."""
 
 import argparse
+import gzip
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -17,11 +18,27 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = "Pet3DS-UI"
 
 
-def write_update_manifest(output, version):
+def write_update_gzip(output):
+    for name in ("Pet3DS.cia", APP + ".3dsx"):
+        data = (output / name).read_bytes()
+        if not data or len(data) > 64 * 1024 * 1024:
+            raise ValueError("Executable exceeds updater limits: " + name)
+        compressed = gzip.compress(data, compresslevel=6, mtime=0)
+        if len(compressed) >= len(data):
+            raise ValueError("Compressed update does not reduce download size: " + name)
+        if gzip.decompress(compressed) != data:
+            raise ValueError("Compressed update roundtrip failed: " + name)
+        (output / (name + ".gz")).write_bytes(compressed)
+
+
+def write_update_manifest(output, version, compressed=False):
     if not re.fullmatch(r"v\d+\.\d+\.\d+", version):
         return False
-    lines = ["PET3DS-UPDATE 1", "version " + version[1:]]
-    for key, name in (("cia", "Pet3DS.cia"), ("3dsx", APP + ".3dsx"), ("smdh", APP + ".smdh")):
+    lines = ["PET3DS-UPDATE " + ("2" if compressed else "1"), "version " + version[1:]]
+    assets = [("cia", "Pet3DS.cia"), ("3dsx", APP + ".3dsx"), ("smdh", APP + ".smdh")]
+    if compressed:
+        assets += [("cia-gzip", "Pet3DS.cia.gz"), ("3dsx-gzip", APP + ".3dsx.gz")]
+    for key, name in assets:
         data = (output / name).read_bytes()
         if not data or len(data) > 64 * 1024 * 1024:
             raise ValueError(f"{name} exceeds the internal updater's supported size")
@@ -77,6 +94,7 @@ def main():
     # The in-app updater reads this fixed, bounded format from latest/download,
     # then downloads immutable versioned assets and checks their hashes.
     write_update_manifest(output, args.version)
+    write_update_gzip(output)
     internal = output / "validation"
     internal.mkdir()
     shutil.copy2(ROOT / "build/cia/validation.json", internal / "CIA-VALIDATION.json")
@@ -160,6 +178,7 @@ def main():
         package.write(ROOT / "assets/update/MBEDTLS-LICENSE.txt", "LICENSES/MBEDTLS.txt")
         package.write(ROOT / "assets/update/MPL-LICENSE.txt", "LICENSES/MPL.txt")
         package.write(ROOT / "assets/update/JSMN-LICENSE.txt", "LICENSES/JSMN.txt")
+        package.write(ROOT / "assets/update/ZLIB-LICENSE.txt", "LICENSES/ZLIB.txt")
         for name in ("THIRD_PARTY_NOTICES.md", "LICENSE"):
             if (ROOT / name).is_file():
                 package.write(ROOT / name, name)
