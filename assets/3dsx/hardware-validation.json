@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "date": "2026-12-06",
+      "confirmed_by": "mchjcr",
+      "status": "cleanup_smoke_test_confirmed",
+      "version": "1.0.8",
+      "source_commit": "5fae6974795087c73814cb0693cdfa827e8cb49d",
+      "artifact": "Pet3DS-CleanupTest.3dsx",
+      "visible_name": "Pet3DS Cleanup Test",
+      "console_path": "/3ds/Pet3DS-CleanupTest/Pet3DS-CleanupTest.3dsx",
+      "3dsx_sha256": "11425b59bd1bd92df0828f8533b78219124cb97f974ea56d625f6ca97015ff94",
+      "smdh_sha256": "45dc98628e076a84e646b27bc61a73eb4c972eb8c85e96ef01db6b13e232f20d",
+      "base_3dsx_sha256": "dcbf201161e6be9b710a4762594b9ce308003aa92378761dd6b1343ba23623e8",
+      "metadata_changes": "Launcher metadata only; executable and embedded RomFS unchanged",
+      "transfer_verification": "FTP re-download SHA-256 matched before activation",
+      "user_confirmation": "Todo funciona ok",
+      "scope": "General successful console report after testing the cleanup build; individual scenarios were not separately reported."
+    }
+  ]
+}

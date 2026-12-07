@@ -66,6 +66,12 @@ binary or regional combination has been separately tested. See the
 [CIA hardware record](../assets/cia/hardware-validation.json) and
 [3DSX updater hardware record](../assets/update/3dsx-hardware-validation.json).
 
+The user also confirmed that **Pet3DS Cleanup Test**, built from cleanup commit
+`5fae697`, works on the console. Its executable and RomFS match the normal
+v1.0.8 3DSX; only launcher metadata differs. This is a general smoke-test report,
+with hashes and the exact confirmation in the
+[3DSX cleanup hardware record](../assets/3dsx/hardware-validation.json).
+
 Separate EUR/JPN console tests, 3DSX HOME reload, enabling a disabled Luma
 patching setting, update interruption scenarios, ×2 size and tilt still need
 dedicated hardware coverage. Detailed development results and crash analysis
