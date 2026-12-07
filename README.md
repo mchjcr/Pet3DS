@@ -1,34 +1,34 @@
 # Pet3DS
 
-**v1.0.8 adds in-app updates, aquarium decorations and kawaii food, plus HOME
-reload after pet changes.** CIA and 3DSX share the same engine and saved selection.
-The catalogue contains **58 species, 132 variants and 870 animation choices**.
-The fish bowl swims in place; coral and food remain stationary.
-See [in-app updates](docs/updates.md) and [HOME reload](docs/luma-home-reload.md).
-
 [![Latest release](https://img.shields.io/github/v/release/mchjcr/Pet3DS)](https://github.com/mchjcr/Pet3DS/releases/latest)
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
 
-Add animated [VS Code Pets](https://github.com/tonybaloney/vscode-pets) to the
-HOME Menu of USA, EUR and JPN Nintendo 3DS systems, including Old and New models in
-standard and XL sizes. Choose and preview your pets in the graphical
-app, then tap **Apply** to install the engine and HOME patch automatically.
-Use **Restart console** once when installing new HOME code. Later pet-only
-changes offer **Return to HOME** on reviewed Luma versions.
+Add animated pets and characters to the HOME Menu of USA, EUR and JPN Nintendo
+3DS systems, including Old and New models in standard and XL sizes. Choose and
+preview your selection in the graphical app, then tap **Apply** to install the
+engine and HOME patch.
 
-Pet3DS includes 27 species, 95 variants, and 732 animations from VS Code Pets
-1.37.0. Place up to three pets across both screens, choose a color and size, and
-use automatic behavior or a fixed animation. Cats, squirrels, and Totoro can
+The current release is **v1.0.8**. CIA and 3DSX share the same engine, resources
+and saved selection. The catalogue contains **58 species, 132 variants and
+870 animation choices**:
+
+- The original [VS Code Pets](https://github.com/tonybaloney/vscode-pets) collection.
+- Four Golden Sun Djinn elements, fourteen Pokemon, Hatsune Miku in three styles,
+  and characters from Kirby, Sonic, Mario, Zelda and Digimon.
+- Aquarium and kawaii food decorations: a fish bowl with an in-place swimming
+  animation, pink/gray coral, a cupcake and a sweet bun. Coral and food remain
+  stationary.
+
+Place up to three pets across both screens, choose a color/style and size, and
+use automatic behavior or a fixed animation. Cats, squirrels and Totoro can
 climb the left edge. Moving pets can respond to console tilt, and pets with a
 swipe animation occasionally perform it during their natural sequence.
+See [additional characters and artwork credits](docs/characters.md).
 
-The v1.0.5 catalogue also includes four Golden Sun Djinn elements
-with directional walking, fourteen Pokemon, Hatsune Miku and characters from
-Kirby, Sonic, Mario, Zelda and Digimon. Miku has three selectable styles, and
-the catalogue groups original pets, Pokemon, Digimon and the remaining themes.
-See [additional characters](docs/characters.md) for animations and source
-credits. With the aquarium and food additions, the complete catalogue has 58 species,
-132 variants and 870 animation choices.
+Version 1.0.8 also includes **in-app updates**, Luma game-patching detection and
+**Return to HOME** for later pet-only changes on reviewed Luma versions.
+Installing or changing HOME code requires **Restart console** first.
+See [in-app updates](docs/updates.md) and [HOME reload](docs/luma-home-reload.md).
 
 ## Compatibility and requirements
 
@@ -51,9 +51,13 @@ region choice; a choice that conflicts with the detected HOME is rejected.
 EUR has insufficient executable padding for both engines together. Applying
 both is blocked before replacing the active patch. KOR, CHN and TWN titles are
 recognized for region selection/restoration, but patch profiles are unavailable.
-Regional builds pass desktop/ARM checks. The 1.0.8 development test confirmed
-USA pet rendering and resource reload with battery enabled on Luma 13.5.
-Separate EUR/JPN hardware tests remain pending.
+Regional builds pass desktop/ARM checks. The v1.0.8 development CIA test
+confirmed USA pet rendering and pet-only resource reload with battery enabled
+on Luma 13.5. Separate EUR/JPN hardware tests remain pending.
+
+Luma **13.0–13.5** is reviewed for runtime detection and HOME reload. Other
+versions retain the console-restart workflow; unsupported configuration formats
+use manual instructions for enabling game patching.
 
 KOR, CHN and TWN are in preparation: region recognition is implemented, while
 their pet/battery profiles and hardware tests remain pending. EUR's combined
@@ -95,10 +99,6 @@ this format.
 
 [Direct CIA download](https://github.com/mchjcr/Pet3DS/releases/latest/download/Pet3DS.cia)
 
-**CIA hardware confirmed:** on December 4, 2026, mchjcr installed v1.0.1 through
-FBI after removing the previous app and patch, launched it from HOME, completed
-Apply, and confirmed that the pets appeared after restarting the console.
-
 ### 3DSX: Homebrew Launcher
 
 Open **Universal-Updater → Settings → Select UniStore**, press **Y** or tap the
@@ -116,6 +116,26 @@ under `/cias/` and the Homebrew Launcher files under `/3ds/Pet3DS-UI/`. Choose
 the format you prefer; you do not need to install both. FBI installs the app;
 **Apply** inside Pet3DS installs the HOME pet engine and patch.
 
+## Updating an existing installation
+
+In v1.0.8, Pet3DS checks for newer stable GitHub releases shortly after opening
+when Wi-Fi is connected. You can also open **HOME → Updates** and choose
+**Check updates**. Installation requires confirmation and verifies HTTPS
+certificates, download sizes and SHA-256 hashes. Set the console date correctly
+for certificate validation. Progress shows percentage and
+transferred MiB; **B** cancels a check or download.
+
+- **CIA:** choose **Restart Pet3DS** after installation to open the updated app.
+- **3DSX:** choose **Close Pet3DS**, then reopen it from Homebrew Launcher.
+  The updater replaces the executable and SMDH metadata and retains a launchable
+  `*.previous.3dsx` backup beside the app.
+
+Versions before v1.0.8 need one manual update through FBI, Universal-Updater or
+the release files to obtain the updater. Keep `/3ds/Pet3DS/`: pet selections and
+HOME settings are preserved. Updating the app keeps the active HOME patch;
+**Apply** installs the engine/resources included in the new app when needed.
+See [update instructions and recovery](docs/updates.md).
+
 ## Using the app
 
 In **Catalog**, choose a species, configure its color, screen, behavior, and
@@ -130,13 +150,16 @@ Open **HOME** for **Battery percentage**, **Pets in HOME**, and **Region**.
 Battery percentage replaces the date in the top-screen HUD, using
 [R-YaTian's battery patch](https://github.com/R-YaTian/3ds-battery-patches).
 It can be applied with an empty pet list or with **Pets in HOME: Off**. For EUR,
-turn off either pets or battery. Changes take effect after **Apply** and restart.
+turn off either pets or battery. Battery changes take effect after **Apply** and
+a console restart.
 Turn battery off and Apply to return to the original HUD while keeping pets.
 
-**Save** writes your selection and HOME settings to the SD card. **Apply** saves them and generates
-the HOME patch and resources. **Stock** backs up the active patch and restores
-the original HOME Menu. Follow **Restart console** when HOME code changes, or **Return to HOME** for
-pet-only resource changes. Stock requires a console restart. Applying an empty list
+**Save** writes your selection and HOME settings to the SD card. **Apply** saves
+them and generates the HOME patch and resources. **Stock** backs up the active
+patch and restores the original HOME Menu. Follow **Restart console** for the
+first engine installation/upgrade or other
+HOME code changes. After that restart, pet-only changes can use **Return to HOME**
+on reviewed Luma versions. Stock requires a console restart. Applying an empty list
 restores stock when battery is off. Stock keeps your selection and settings so
 you can apply them again later.
 When exiting with unsaved changes, choose to save, discard, or return to editing.
@@ -147,9 +170,7 @@ shows the pet being configured. The interface uses the 3DS system font.
 
 Use **START** to exit with the app's save/discard prompt. You can also press
 **HOME → Close**; save your changes first, since system closure does not show
-the app's exit prompt. Version v1.0.2 corrects the shutdown wait that could leave
-v1.0.1 stuck on **Closing software**. The new close path passed the desktop
-regression and still needs console confirmation.
+the app's exit prompt.
 
 The following image is a desktop rendering of the production UI with an
 approximate font:
@@ -164,6 +185,9 @@ approximate font:
 | Up, Down in the editor | Choose top or bottom screen |
 | X in the editor | Toggle tilt |
 | Y in the editor | Change size |
+| Y in Catalog, My pets or HOME settings | Open updates |
+| X in Updates | Check for updates |
+| B during an update check/download | Cancel |
 | SELECT | Save |
 | B | Back or cancel |
 | START | Exit |
@@ -232,6 +256,13 @@ and `JPN/` subfolders. The generator checks their SHA-256 hashes against
 `assets/home-profiles.json`.
 These original files are not included in the source repository.
 
+Create the Python environment before running the setup tools:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
 To fetch and extract the exact originals from the public Nintendo CDN used by
 [3DNUS](https://github.com/wyatt8740/3DNUS), run:
 
@@ -243,12 +274,12 @@ To fetch and extract the exact originals from the public Nintendo CDN used by
 This downloads only HOME and verifies decrypted content and extracted hashes.
 It writes no console/NAND data. Battery resources are fetched from pinned r9
 archives during the build, with SHA-256 verification; `bsdtar` or `7z` is required.
+The build also downloads and compiles pinned Mbed TLS 3.6.5 locally for the
+updater. See [updater dependencies](assets/update/README.md).
 
 Import assets from a local installation of VS Code Pets 1.37.0, then build:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python tools/import_extension.py /path/to/tonybaloney.vscode-pets-1.37.0
 make
 ```
@@ -287,14 +318,25 @@ for tool overrides, title ID, and package validation details.
 .venv/bin/python tools/check_ui_shutdown.py
 .venv/bin/python tools/check_ui_texture.py
 .venv/bin/python tools/check_native_atlas.py
+.venv/bin/python tools/check_characters.py
 .venv/bin/python tools/audit_animations.py
 .venv/bin/python tools/check_cia.py
 .venv/bin/python tools/check_3dsx.py
+.venv/bin/python tools/check_updates.py
+.venv/bin/python tools/check_update_feed.py
+.venv/bin/python tools/check_update_auto.py
+.venv/bin/python tools/check_update_worker.py
+.venv/bin/python tools/check_update_install.py
+.venv/bin/python tools/check_update_https.py
+.venv/bin/python tools/check_update_socket.py
+.venv/bin/python tools/check_update_stack.py
+.venv/bin/python tools/check_luma.py
+.venv/bin/python tools/check_home_reload.py
 ```
 
 Installer tests run production C code with AddressSanitizer and
-UndefinedBehaviorSanitizer. They cover all 732 fixed animation selections,
-95 variant profiles, older configurations, three pets across both screens,
+UndefinedBehaviorSanitizer. They cover all 870 fixed animation selections,
+132 variant profiles, older configurations, three pets across both screens,
 stock panels, backups, restoration, and interrupted-operation recovery. ARM
 tests run the generated package and check state transitions, climbing, texture
 coordinates, drawing arguments, registers, the stack, and HOME touch independence.
@@ -306,22 +348,33 @@ disabled, checks GPU completion before resource release, and covers START,
 partial initialization, and repeated cleanup.
 CIA checks compare the embedded executable and all packaged RomFS resources with the
 build inputs and inspect content hashes, SD permissions, services, and metadata.
-The released v1.0.1 CIA also passed a user-confirmed console test: FBI
-installation, launch from HOME, Apply, and pets visible after restart. The
-[hardware record](assets/cia/hardware-validation.json) is tied to the tested
-file's SHA-256 so different builds do not inherit that confirmation.
+Updater checks cover release metadata, allowed download paths, HTTPS, background
+workers, cancellation, file replacement, CIA installation and rollback. Luma
+checks cover configuration detection, confirmation, minimal edits and backups.
+ARM resource-reload checks verify that new pet profiles, animation mappings and
+textures behave like a fresh launch without changing the loaded executable.
 
-The initial single-dog patch was confirmed on hardware on December 3, 2026.
-A later three-pet selection was confirmed working after atlas compaction.
-The CIA workflow and English interface were confirmed on December 4, 2026.
-The ×2 size and tilt control still need dedicated hardware testing.
-Detailed development results and crash analysis are in
-[HOME integration](docs/home-integration.md).
+Hardware testing has confirmed USA pets on Old and New 3DS, the CIA/FBI
+installation workflow, and CIA/3DSX self-update and reopening using development
+test artifacts. The v1.0.8 development CIA engine activation and subsequent
+pet-only HOME reload were confirmed on Luma 13.5. Hardware records identify the
+specific tested artifacts; these confirmations do not imply that every release
+binary or regional combination has been separately tested. See the
+[CIA hardware record](assets/cia/hardware-validation.json) and
+[3DSX updater hardware record](assets/update/3dsx-hardware-validation.json).
+
+Separate EUR/JPN console tests, 3DSX HOME reload, enabling a disabled Luma
+patching setting, update interruption scenarios, ×2 size and tilt still need
+dedicated hardware coverage. Detailed development results and crash analysis
+are in [HOME integration](docs/home-integration.md) and
+[updater development notes](docs/updater-development.md).
 
 ## Documentation
 
 - [Installation and console QR download](docs/installation.md)
 - [In-app updates](docs/updates.md)
+- [Luma configuration and HOME reload](docs/luma-home-reload.md)
+- [Additional characters and sources](docs/characters.md)
 - [Available regions and progress](docs/regions.md)
 - [Disabling pets and recovering from crashes](docs/troubleshooting.md)
 - [HOME engine and installer](docs/home-integration.md)
