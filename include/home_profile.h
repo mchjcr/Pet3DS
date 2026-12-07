@@ -2,9 +2,6 @@
 
 #include "behavior.h"
 
-#define HOME_TITLE "0004003000008F02"
-#define HOME_VERSION 30720
-#define HOME_SETTINGS_ADDRESS 0x329600
 #ifndef HOME_FIND_PANE_ADDRESS
 #define HOME_FIND_PANE_ADDRESS 0x229314
 #endif
@@ -36,5 +33,4 @@ typedef struct {
 } HomeData;
 
 _Static_assert(sizeof(PetProfile) == 232, "Native profile layout");
-_Static_assert(sizeof(HomeSettings) <= 2560, "HOME read-only padding");
 _Static_assert(sizeof(HomeData) == 4280, "HOME runtime resource layout v2");

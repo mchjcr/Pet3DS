@@ -8,8 +8,6 @@ from pathlib import PurePosixPath
 
 import struct
 
-TEXTURE = "PetDogAtlas.bclim"
-
 def decompress_lz11(data):
     if len(data) < 4 or data[0] != 0x11:
         raise ValueError("Expected LZ11 header")
@@ -257,37 +255,6 @@ def append_texture(sections, filename):
     struct.pack_into("<I", result, 4, len(result))
     textures[:] = result
     return count
-
-def footer_pet(layout, native_upper):
-    sections = layout_sections(layout)
-    reference = layout_sections(native_upper)
-    template = pane_section(reference, "P_Home_00")
-    material = materials(section_for(reference, "mat1"))[struct.unpack_from("<H", template, 92)[0]]
-    assert len(material) == 80 and struct.unpack_from("<I", material, 48)[0] == 0x15
-    texture_index = append_texture(sections, TEXTURE)
-    material[20:28] = bytes(4) + bytes((255,)) * 4
-    struct.pack_into("<HBB", material, 52, texture_index, 0, 0)
-    mat_index = add_material(sections, material, "PetDogRGBA")
-    root = bytearray(pane_section(sections, "RootPane"))
-    root[12:28] = b"N_PetRoot".ljust(16, b"\0")
-    struct.pack_into("<3f", root, 36, 0, -110, 0)
-    struct.pack_into("<2f", root, 68, 32, 20)
-    state = bytearray(root)
-    state[12:28] = b"N_PetState".ljust(16, b"\0")
-    state[8] = 0
-    struct.pack_into("<3f", state, 36, 1, 0, 0)
-    struct.pack_into("<3f", state, 48, 0, 0, 0)
-    struct.pack_into("<2f", state, 60, 0, 0)
-    struct.pack_into("<2f", state, 68, 0, 0)
-    _, dog = picture(template, "P_PetDog", mat_index, (0, 0), (32, 20), (255, 255, 255, 255))
-    assert len(dog) == 128 and dog[94] == 1
-    struct.pack_into("<8f", dog, 96, 0, 1, .125, 1, 0, .6875, .125, .6875)
-    additions = [("pan1", root), ("pas1", bytearray(b"pas1\x08\0\0\0")),
-                 ("pic1", dog), ("pan1", state), ("pae1", bytearray(b"pae1\x08\0\0\0"))]
-    # The native action scene animates separately; the pet stays at the footer.
-    last = max(i for i, (kind, _) in enumerate(sections) if kind == "pae1")
-    sections[last:last] = additions
-    return rebuild_layout(layout, sections)
 
 def archive_with_extra_files(original, files):
     """Build a DARC table containing all original paths plus new texture files."""

@@ -12,12 +12,16 @@ import subprocess
 from PIL import Image
 
 from build_assets import ACTIONS, ROOT
-from build_stock_poc import CODE_HASH, LAUNCHER_HASH, CODE_BASE, DRAW
 from native_formats import (
     add_material, append_texture, archive_with_extra_files, darc_entries,
     decompress_lz11, layout_sections, materials, pane_section, picture,
     rebuild_layout, section_for,
 )
+
+USA_PROFILE = json.loads((ROOT / "assets/home-profiles.json").read_text())["USA"]
+CODE_HASH = USA_PROFILE["code_sha256"]
+LAUNCHER_HASH = USA_PROFILE["launcher_sha256"]
+CODE_BASE = 0x100000
 
 STATES = (
     "sitIdle", "walkRight", "walkLeft", "runRight", "runLeft", "lie",
@@ -232,8 +236,7 @@ def stock_layout(layout, upper, screen):
 
 
 def build_engine(code, output, profile=None):
-    profile = profile or {"draw": hex(DRAW), "engine": "0x305600", "find_pane": "0x229314",
-                          "enable_tilt": "0x166ab0", "calculate": "0x1a1ad4"}
+    profile = profile or USA_PROFILE
     draw, engine = int(profile["draw"], 16), int(profile["engine"], 16)
     devkitarm = Path(os.environ.get("DEVKITARM", "/opt/devkitpro/devkitARM"))
     compiler = devkitarm / "bin/arm-none-eabi-gcc"
@@ -262,9 +265,6 @@ def build_engine(code, output, profile=None):
         if address + len(data) > end or code[address - CODE_BASE:address - CODE_BASE + len(data)] != bytes(len(data)):
             raise ValueError(f"Native {section} exceeds verified padding ({len(data)} bytes)")
         records.append((address - CODE_BASE, data))
-    for address, size in ((0x329600, 1864),):
-        if code[address - CODE_BASE:address - CODE_BASE + size] != bytes(size):
-            raise ValueError("Native settings or state overlap original data")
     if code[draw - CODE_BASE:draw - CODE_BASE + 4] != struct.pack("<I", 0xE92D4070):
         raise ValueError("Unexpected draw entry instruction")
     branch = struct.pack("<I", 0xEA000000 | ((engine - draw - 8) >> 2 & 0xFFFFFF))
