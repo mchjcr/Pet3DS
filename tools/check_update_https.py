@@ -124,8 +124,8 @@ int main(void) {{
     assert(fileMagic("target.3dsx","3DSX") && access("target.3dsx.gz",F_OK)!=0);
     assert(fetchExecutable(&target,false,"target.cia"));
     assert(access("target.cia.gz",F_OK)!=0);
-    char url[256];assert(updateDownloadUrl(url,sizeof(url),&target,"Pet3DS-UI.smdh"));
-    assert(download(url,"target.smdh",&target.metadata) && fileMagic("target.smdh","SMDH"));
+    char metadataUrl[256];assert(updateDownloadUrl(metadataUrl,sizeof(metadataUrl),&target,"Pet3DS-UI.smdh"));
+    assert(download(metadataUrl,"target.smdh",&target.metadata) && fileMagic("target.smdh","SMDH"));
     puts("Live gzip feed: production HTTPS download + decompression verified both compressed/original hashes for CIA and 3DSX");
 '''
         tests=tests.replace('    free(json);','    free(json);\n'+cases)
