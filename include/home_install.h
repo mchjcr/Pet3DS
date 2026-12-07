@@ -1,4 +1,5 @@
 #pragma once
+#define HOME_MAX_CREDITS 131072u
 
 #include "pets.h"
 #include "home_options.h"

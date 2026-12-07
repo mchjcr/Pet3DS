@@ -7,12 +7,15 @@ white border matte is made transparent. Coral and food retain static source art.
 All five variants remain in place on either screen, in either size, with tilt
 disabled for movement. Previous variant indices and saved keys remain unchanged.
 Their CC0 sources and authors are listed in the [character credits](../assets/characters/CREDITS.md).
-The complete catalogue contains 58 species, 132 variants and 870 animation choices.
+The complete catalogue contains 61 species, 139 variants and 940 animation choices.
 
 The following characters join the original VS Code Pets collection:
 
 | Character | Variant | Animations |
 | --- | --- | --- |
+| Doki Doki RPG | Monika, Sayori, Natsuki, Yuri, MC | Idle, walk, run, front step, sleep, celebrate, guard, dodge, item, hurt, spell, attack |
+| Hinata | The Last | Idle, walk, run, front step, back step |
+| Sailor Moon | Transformed Usagi | Idle, walk, run, front step, back step |
 | Djinns | Venus / Flint, Mars / Forge, Jupiter / Gust, Mercury / Fizz | Idle, walk, run |
 | Pikachu | Yellow | Idle, walk, run, sleep, pose, nod |
 | Eevee | Brown | Idle, walk, run, sleep, pose, nod |
@@ -83,7 +86,7 @@ directional movement and use the same saved species key with distinct style
 keys. Previous `miku classic` selections still resolve to the original style.
 
 The visible catalogue is grouped as **VS Code Pets → Pokemon → Digimon →
-Golden Sun → Hatsune Miku → Kirby → Mario → Sonic → Zelda → Aquarium →
+Golden Sun → Hatsune Miku → Kirby → Mario → Sonic → Zelda → Doki Doki → Naruto → Sailor Moon → Aquarium →
 Kawaii food**. Original pets keep their previous order; Pokemon follow National Dex order. Other themes remain
 together, with Mario/Luigi/Yoshi and Sonic/Tails/Knuckles in that order.
 `UI_VARIANTS` maps display positions to stored variant indices, so visual
@@ -135,3 +138,40 @@ See [inspected Djinn and Pokemon alternatives](character-options.md) for samples
 Additional variant order is explicit in `assets/characters/sources.json`.
 New additions are appended without renumbering existing saved variants. Each
 Pokemon exposes only actions available in its source; missing Pose or Nod animations are not fabricated.
+
+## Doki Doki RPG
+
+**Doki Doki RPG** is one catalogue option with Monika, Sayori, Natsuki, Yuri and MC
+in that order, using Goldfang’s pixel artwork. The editor labels the selector
+**Character**. Its right-facing 48-pixel walking row supplies three distinct
+poses; the renderer mirrors it for leftward movement. The 64-pixel side-view
+actor sheets supply the additional actions. Cells are reduced to 32 × 32
+and registered at the same bottom baseline. Automatic mode can choose sleep,
+celebration, front steps and item poses; other actions are available in fixed
+mode. These characters do not climb walls.
+
+Miku 8-bit and Doki Doki Shimeji were retired after console review. Saved
+configurations omit those entries while keeping the remaining pets, their
+actions, sizes and screen settings. Doki Doki RPG’s saved species and character
+keys are retained. Unused generated profiles and animations are pruned from
+RomFS.
+
+![Doki Doki RPG action previews](images/pixel-additions-preview.png)
+
+## Hinata and Sailor Moon
+
+Hinata (The Last outfit) and transformed Sailor Moon (Usagi) have separate
+catalogue entries under Naruto and Sailor Moon. Each uses the source's three
+32 × 32 walking poses, cycling the quiet pose between steps, and exposes Idle,
+Walk, Run, Front step and Back step. The right-facing row supplies movement;
+the renderer mirrors it for leftward motion. Front and back stepping animations
+play in place. Neither character climbs or uses fabricated attack/sleep frames.
+
+Only Usagi's first transformed Scout block is cropped from MangaHybrid's large
+character collection. The duplicate Scout block on the green matte is used so the costume’s white
+pixels remain opaque when the page background is removed, including green
+pockets enclosed by her hair and arms. Native artwork and thumbnails were visually
+reviewed after conversion. The previous 136 saved keys remain in order; MC,
+Hinata and transformed Sailor Moon are appended.
+
+![MC, Hinata and Sailor Moon action previews](images/rpg-new-characters-preview.png)

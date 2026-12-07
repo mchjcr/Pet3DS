@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.0.10 — December 7, 2026
+
+- Add Doki Doki RPG with Monika, Sayori, Natsuki, Yuri and MC, each with twelve actions from Goldfang’s pixel-art sheets.
+- Add Hinata (The Last) and transformed Sailor Moon (Usagi), with right-facing walking, running and front/back stepping poses.
+- Expand the catalogue to 61 species, 139 variants and 940 animation choices; preserve previous saved selection keys.
+- Show character names in the Doki Doki RPG selector and keep the collection together in the catalogue.
+- Remove the green matte from Sailor Moon’s frontal poses, including background pockets enclosed by her hair, while preserving costume whites.
+- Omit retired Miku 8-bit and Doki Doki Shimeji entries from saved configurations without losing remaining pets.
+- Prune unused generated animation/profile files and accommodate the growing artist-credit file with a bounded installer limit.
+- Bundle pinned image sources, attribution and the existing compressed/raw update formats for both CIA and 3DSX.
+
+The user confirmed the local character candidate worked apart from the corrected Sailor Moon transparency issue. Host validation covers the corrected assets, saved selections, installer/recovery, USA/EUR/JPN ARM rendering and update paths. The final v1.0.10 binary has not been separately tested on hardware.
+
 ## v1.0.9 — December 6, 2026
 
 - Prefer LZ4 HC compressed update downloads, retaining gzip and raw compatibility.

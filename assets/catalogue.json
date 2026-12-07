@@ -17,6 +17,7 @@
     "deno",
     "djinn",
     "dog",
+    "doki-doki-rpg",
     "eevee",
     "espeon",
     "finley",
@@ -25,6 +26,7 @@
     "frog",
     "gabumon",
     "gengar",
+    "hinata",
     "horse",
     "kirby",
     "knuckles",
@@ -46,6 +48,7 @@
     "rocky",
     "rowlet",
     "rubber-duck",
+    "sailor-moon",
     "skeleton",
     "snail",
     "snake",
@@ -17862,6 +17865,2925 @@
           "width": 16,
           "height": 16,
           "frames": 1
+        }
+      ]
+    },
+    {
+      "type": "doki-doki-rpg",
+      "color": "monika",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "movement_orientation": "right",
+      "source_format": "ddlc-rpg",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle",
+            "idleWithBall"
+          ],
+          "standRight": [
+            "sitIdle"
+          ],
+          "idleWithBall": [
+            "sitIdle"
+          ]
+        }
+      },
+      "character": "Monika",
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              0,
+              96,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            250
+          ],
+          "file": "doki-doki-rpg_monika_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              96,
+              96,
+              144
+            ],
+            [
+              96,
+              96,
+              144,
+              144
+            ],
+            [
+              48,
+              96,
+              96,
+              144
+            ],
+            [
+              0,
+              96,
+              48,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_monika_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              96,
+              96,
+              144
+            ],
+            [
+              96,
+              96,
+              144,
+              144
+            ],
+            [
+              48,
+              96,
+              96,
+              144
+            ],
+            [
+              0,
+              96,
+              48,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "doki-doki-rpg_monika_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              0,
+              96,
+              48
+            ],
+            [
+              96,
+              0,
+              144,
+              48
+            ],
+            [
+              48,
+              0,
+              96,
+              48
+            ],
+            [
+              0,
+              0,
+              48,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_monika_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              192,
+              320,
+              256,
+              384
+            ],
+            [
+              256,
+              320,
+              320,
+              384
+            ],
+            [
+              320,
+              320,
+              384,
+              384
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            220,
+            220,
+            220
+          ],
+          "file": "doki-doki-rpg_monika_lie.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "swipe",
+          "label": "Celebrate",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              192,
+              256,
+              256,
+              320
+            ],
+            [
+              256,
+              256,
+              320,
+              320
+            ],
+            [
+              320,
+              256,
+              384,
+              320
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            160,
+            160,
+            160
+          ],
+          "file": "doki-doki-rpg_monika_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "walldig",
+          "label": "Guard",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              0,
+              64,
+              64,
+              128
+            ],
+            [
+              64,
+              64,
+              128,
+              128
+            ],
+            [
+              128,
+              64,
+              192,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_monika_walldig.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "jump",
+          "label": "Dodge",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              384,
+              64,
+              448,
+              128
+            ],
+            [
+              448,
+              64,
+              512,
+              128
+            ],
+            [
+              512,
+              64,
+              576,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_monika_jump.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "with_ball",
+          "label": "Item",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              384,
+              192,
+              448,
+              256
+            ],
+            [
+              448,
+              192,
+              512,
+              256
+            ],
+            [
+              512,
+              192,
+              576,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_monika_with_ball.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "land",
+          "label": "Hurt",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              192,
+              64,
+              256,
+              128
+            ],
+            [
+              256,
+              64,
+              320,
+              128
+            ],
+            [
+              320,
+              64,
+              384,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_monika_land.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "wallnap",
+          "label": "Spell",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              192,
+              192,
+              256,
+              256
+            ],
+            [
+              256,
+              192,
+              320,
+              256
+            ],
+            [
+              320,
+              192,
+              384,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_monika_wallnap.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "run",
+          "label": "Attack",
+          "source": "ddlc-rpg/monika.png",
+          "source_rects": [
+            [
+              192,
+              128,
+              256,
+              192
+            ],
+            [
+              256,
+              128,
+              320,
+              192
+            ],
+            [
+              320,
+              128,
+              384,
+              192
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_monika_run.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "doki-doki-rpg",
+      "color": "sayori",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "movement_orientation": "right",
+      "source_format": "ddlc-rpg",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle",
+            "idleWithBall"
+          ],
+          "standRight": [
+            "sitIdle"
+          ],
+          "idleWithBall": [
+            "sitIdle"
+          ]
+        }
+      },
+      "character": "Sayori",
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              192,
+              0,
+              240,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            250
+          ],
+          "file": "doki-doki-rpg_sayori_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              192,
+              96,
+              240,
+              144
+            ],
+            [
+              240,
+              96,
+              288,
+              144
+            ],
+            [
+              192,
+              96,
+              240,
+              144
+            ],
+            [
+              144,
+              96,
+              192,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_sayori_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              192,
+              96,
+              240,
+              144
+            ],
+            [
+              240,
+              96,
+              288,
+              144
+            ],
+            [
+              192,
+              96,
+              240,
+              144
+            ],
+            [
+              144,
+              96,
+              192,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "doki-doki-rpg_sayori_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              192,
+              0,
+              240,
+              48
+            ],
+            [
+              240,
+              0,
+              288,
+              48
+            ],
+            [
+              192,
+              0,
+              240,
+              48
+            ],
+            [
+              144,
+              0,
+              192,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_sayori_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              192,
+              320,
+              256,
+              384
+            ],
+            [
+              256,
+              320,
+              320,
+              384
+            ],
+            [
+              320,
+              320,
+              384,
+              384
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            220,
+            220,
+            220
+          ],
+          "file": "doki-doki-rpg_sayori_lie.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "swipe",
+          "label": "Celebrate",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              192,
+              256,
+              256,
+              320
+            ],
+            [
+              256,
+              256,
+              320,
+              320
+            ],
+            [
+              320,
+              256,
+              384,
+              320
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            160,
+            160,
+            160
+          ],
+          "file": "doki-doki-rpg_sayori_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "walldig",
+          "label": "Guard",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              0,
+              64,
+              64,
+              128
+            ],
+            [
+              64,
+              64,
+              128,
+              128
+            ],
+            [
+              128,
+              64,
+              192,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_sayori_walldig.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "jump",
+          "label": "Dodge",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              384,
+              64,
+              448,
+              128
+            ],
+            [
+              448,
+              64,
+              512,
+              128
+            ],
+            [
+              512,
+              64,
+              576,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_sayori_jump.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "with_ball",
+          "label": "Item",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              384,
+              192,
+              448,
+              256
+            ],
+            [
+              448,
+              192,
+              512,
+              256
+            ],
+            [
+              512,
+              192,
+              576,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_sayori_with_ball.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "land",
+          "label": "Hurt",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              192,
+              64,
+              256,
+              128
+            ],
+            [
+              256,
+              64,
+              320,
+              128
+            ],
+            [
+              320,
+              64,
+              384,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_sayori_land.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "wallnap",
+          "label": "Spell",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              192,
+              192,
+              256,
+              256
+            ],
+            [
+              256,
+              192,
+              320,
+              256
+            ],
+            [
+              320,
+              192,
+              384,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_sayori_wallnap.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "run",
+          "label": "Attack",
+          "source": "ddlc-rpg/sayori.png",
+          "source_rects": [
+            [
+              192,
+              128,
+              256,
+              192
+            ],
+            [
+              256,
+              128,
+              320,
+              192
+            ],
+            [
+              320,
+              128,
+              384,
+              192
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_sayori_run.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "doki-doki-rpg",
+      "color": "natsuki",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "movement_orientation": "right",
+      "source_format": "ddlc-rpg",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle",
+            "idleWithBall"
+          ],
+          "standRight": [
+            "sitIdle"
+          ],
+          "idleWithBall": [
+            "sitIdle"
+          ]
+        }
+      },
+      "character": "Natsuki",
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              480,
+              0,
+              528,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            250
+          ],
+          "file": "doki-doki-rpg_natsuki_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              480,
+              96,
+              528,
+              144
+            ],
+            [
+              528,
+              96,
+              576,
+              144
+            ],
+            [
+              480,
+              96,
+              528,
+              144
+            ],
+            [
+              432,
+              96,
+              480,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_natsuki_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              480,
+              96,
+              528,
+              144
+            ],
+            [
+              528,
+              96,
+              576,
+              144
+            ],
+            [
+              480,
+              96,
+              528,
+              144
+            ],
+            [
+              432,
+              96,
+              480,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "doki-doki-rpg_natsuki_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              480,
+              0,
+              528,
+              48
+            ],
+            [
+              528,
+              0,
+              576,
+              48
+            ],
+            [
+              480,
+              0,
+              528,
+              48
+            ],
+            [
+              432,
+              0,
+              480,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_natsuki_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              192,
+              320,
+              256,
+              384
+            ],
+            [
+              256,
+              320,
+              320,
+              384
+            ],
+            [
+              320,
+              320,
+              384,
+              384
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            220,
+            220,
+            220
+          ],
+          "file": "doki-doki-rpg_natsuki_lie.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "swipe",
+          "label": "Celebrate",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              192,
+              256,
+              256,
+              320
+            ],
+            [
+              256,
+              256,
+              320,
+              320
+            ],
+            [
+              320,
+              256,
+              384,
+              320
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            160,
+            160,
+            160
+          ],
+          "file": "doki-doki-rpg_natsuki_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "walldig",
+          "label": "Guard",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              0,
+              64,
+              64,
+              128
+            ],
+            [
+              64,
+              64,
+              128,
+              128
+            ],
+            [
+              128,
+              64,
+              192,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_natsuki_walldig.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "jump",
+          "label": "Dodge",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              384,
+              64,
+              448,
+              128
+            ],
+            [
+              448,
+              64,
+              512,
+              128
+            ],
+            [
+              512,
+              64,
+              576,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_natsuki_jump.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "with_ball",
+          "label": "Item",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              384,
+              192,
+              448,
+              256
+            ],
+            [
+              448,
+              192,
+              512,
+              256
+            ],
+            [
+              512,
+              192,
+              576,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_natsuki_with_ball.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "land",
+          "label": "Hurt",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              192,
+              64,
+              256,
+              128
+            ],
+            [
+              256,
+              64,
+              320,
+              128
+            ],
+            [
+              320,
+              64,
+              384,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_natsuki_land.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "wallnap",
+          "label": "Spell",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              192,
+              192,
+              256,
+              256
+            ],
+            [
+              256,
+              192,
+              320,
+              256
+            ],
+            [
+              320,
+              192,
+              384,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_natsuki_wallnap.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "run",
+          "label": "Attack",
+          "source": "ddlc-rpg/natsuki.png",
+          "source_rects": [
+            [
+              192,
+              128,
+              256,
+              192
+            ],
+            [
+              256,
+              128,
+              320,
+              192
+            ],
+            [
+              320,
+              128,
+              384,
+              192
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_natsuki_run.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "doki-doki-rpg",
+      "color": "yuri",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "movement_orientation": "right",
+      "source_format": "ddlc-rpg",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle",
+            "idleWithBall"
+          ],
+          "standRight": [
+            "sitIdle"
+          ],
+          "idleWithBall": [
+            "sitIdle"
+          ]
+        }
+      },
+      "character": "Yuri",
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              336,
+              0,
+              384,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            250
+          ],
+          "file": "doki-doki-rpg_yuri_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              336,
+              96,
+              384,
+              144
+            ],
+            [
+              384,
+              96,
+              432,
+              144
+            ],
+            [
+              336,
+              96,
+              384,
+              144
+            ],
+            [
+              288,
+              96,
+              336,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_yuri_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              336,
+              96,
+              384,
+              144
+            ],
+            [
+              384,
+              96,
+              432,
+              144
+            ],
+            [
+              336,
+              96,
+              384,
+              144
+            ],
+            [
+              288,
+              96,
+              336,
+              144
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "doki-doki-rpg_yuri_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              336,
+              0,
+              384,
+              48
+            ],
+            [
+              384,
+              0,
+              432,
+              48
+            ],
+            [
+              336,
+              0,
+              384,
+              48
+            ],
+            [
+              288,
+              0,
+              336,
+              48
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_yuri_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              192,
+              320,
+              256,
+              384
+            ],
+            [
+              256,
+              320,
+              320,
+              384
+            ],
+            [
+              320,
+              320,
+              384,
+              384
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            220,
+            220,
+            220
+          ],
+          "file": "doki-doki-rpg_yuri_lie.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "swipe",
+          "label": "Celebrate",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              192,
+              256,
+              256,
+              320
+            ],
+            [
+              256,
+              256,
+              320,
+              320
+            ],
+            [
+              320,
+              256,
+              384,
+              320
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            160,
+            160,
+            160
+          ],
+          "file": "doki-doki-rpg_yuri_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "walldig",
+          "label": "Guard",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              0,
+              64,
+              64,
+              128
+            ],
+            [
+              64,
+              64,
+              128,
+              128
+            ],
+            [
+              128,
+              64,
+              192,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_yuri_walldig.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "jump",
+          "label": "Dodge",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              384,
+              64,
+              448,
+              128
+            ],
+            [
+              448,
+              64,
+              512,
+              128
+            ],
+            [
+              512,
+              64,
+              576,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_yuri_jump.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "with_ball",
+          "label": "Item",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              384,
+              192,
+              448,
+              256
+            ],
+            [
+              448,
+              192,
+              512,
+              256
+            ],
+            [
+              512,
+              192,
+              576,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_yuri_with_ball.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "land",
+          "label": "Hurt",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              192,
+              64,
+              256,
+              128
+            ],
+            [
+              256,
+              64,
+              320,
+              128
+            ],
+            [
+              320,
+              64,
+              384,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_yuri_land.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "wallnap",
+          "label": "Spell",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              192,
+              192,
+              256,
+              256
+            ],
+            [
+              256,
+              192,
+              320,
+              256
+            ],
+            [
+              320,
+              192,
+              384,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_yuri_wallnap.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "run",
+          "label": "Attack",
+          "source": "ddlc-rpg/yuri.png",
+          "source_rects": [
+            [
+              192,
+              128,
+              256,
+              192
+            ],
+            [
+              256,
+              128,
+              320,
+              192
+            ],
+            [
+              320,
+              128,
+              384,
+              192
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_yuri_run.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "doki-doki-rpg",
+      "color": "mc",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "movement_orientation": "right",
+      "source_format": "ddlc-rpg",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "lie",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "lie": [
+            "sitIdle"
+          ],
+          "swipe": [
+            "sitIdle",
+            "idleWithBall"
+          ],
+          "standRight": [
+            "sitIdle"
+          ],
+          "idleWithBall": [
+            "sitIdle"
+          ]
+        }
+      },
+      "character": "MC",
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              192,
+              96,
+              240
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            250
+          ],
+          "file": "doki-doki-rpg_mc_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              288,
+              96,
+              336
+            ],
+            [
+              96,
+              288,
+              144,
+              336
+            ],
+            [
+              48,
+              288,
+              96,
+              336
+            ],
+            [
+              0,
+              288,
+              48,
+              336
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_mc_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              288,
+              96,
+              336
+            ],
+            [
+              96,
+              288,
+              144,
+              336
+            ],
+            [
+              48,
+              288,
+              96,
+              336
+            ],
+            [
+              0,
+              288,
+              48,
+              336
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "doki-doki-rpg_mc_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "ddlc-rpg/world.png",
+          "source_rects": [
+            [
+              48,
+              192,
+              96,
+              240
+            ],
+            [
+              96,
+              192,
+              144,
+              240
+            ],
+            [
+              48,
+              192,
+              96,
+              240
+            ],
+            [
+              0,
+              192,
+              48,
+              240
+            ]
+          ],
+          "source_flip": false,
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "doki-doki-rpg_mc_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "lie",
+          "label": "Sleep",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              192,
+              320,
+              256,
+              384
+            ],
+            [
+              256,
+              320,
+              320,
+              384
+            ],
+            [
+              320,
+              320,
+              384,
+              384
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            220,
+            220,
+            220
+          ],
+          "file": "doki-doki-rpg_mc_lie.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "swipe",
+          "label": "Celebrate",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              192,
+              256,
+              256,
+              320
+            ],
+            [
+              256,
+              256,
+              320,
+              320
+            ],
+            [
+              320,
+              256,
+              384,
+              320
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            160,
+            160,
+            160
+          ],
+          "file": "doki-doki-rpg_mc_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "walldig",
+          "label": "Guard",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              0,
+              64,
+              64,
+              128
+            ],
+            [
+              64,
+              64,
+              128,
+              128
+            ],
+            [
+              128,
+              64,
+              192,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_mc_walldig.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "jump",
+          "label": "Dodge",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              384,
+              64,
+              448,
+              128
+            ],
+            [
+              448,
+              64,
+              512,
+              128
+            ],
+            [
+              512,
+              64,
+              576,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_mc_jump.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "with_ball",
+          "label": "Item",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              384,
+              192,
+              448,
+              256
+            ],
+            [
+              448,
+              192,
+              512,
+              256
+            ],
+            [
+              512,
+              192,
+              576,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_mc_with_ball.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "land",
+          "label": "Hurt",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              192,
+              64,
+              256,
+              128
+            ],
+            [
+              256,
+              64,
+              320,
+              128
+            ],
+            [
+              320,
+              64,
+              384,
+              128
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_mc_land.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "wallnap",
+          "label": "Spell",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              192,
+              192,
+              256,
+              256
+            ],
+            [
+              256,
+              192,
+              320,
+              256
+            ],
+            [
+              320,
+              192,
+              384,
+              256
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            180,
+            180,
+            180
+          ],
+          "file": "doki-doki-rpg_mc_wallnap.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        },
+        {
+          "name": "run",
+          "label": "Attack",
+          "source": "ddlc-rpg/mc.png",
+          "source_rects": [
+            [
+              192,
+              128,
+              256,
+              192
+            ],
+            [
+              256,
+              128,
+              320,
+              192
+            ],
+            [
+              320,
+              128,
+              384,
+              192
+            ]
+          ],
+          "source_flip": true,
+          "duration_ms": [
+            140,
+            140,
+            140
+          ],
+          "file": "doki-doki-rpg_mc_run.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 3
+        }
+      ]
+    },
+    {
+      "type": "hinata",
+      "color": "last",
+      "label": "Hinata",
+      "family": "Naruto",
+      "movement_orientation": "right",
+      "source_format": "rpg-walk-sheet",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "rpg-walk/hinata.png",
+          "source_rects": [
+            [
+              32,
+              0,
+              64,
+              32
+            ]
+          ],
+          "duration_ms": [
+            250
+          ],
+          "file": "hinata_last_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "rpg-walk/hinata.png",
+          "source_rects": [
+            [
+              32,
+              64,
+              64,
+              96
+            ],
+            [
+              64,
+              64,
+              96,
+              96
+            ],
+            [
+              32,
+              64,
+              64,
+              96
+            ],
+            [
+              0,
+              64,
+              32,
+              96
+            ]
+          ],
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "hinata_last_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "rpg-walk/hinata.png",
+          "source_rects": [
+            [
+              32,
+              64,
+              64,
+              96
+            ],
+            [
+              64,
+              64,
+              96,
+              96
+            ],
+            [
+              32,
+              64,
+              64,
+              96
+            ],
+            [
+              0,
+              64,
+              32,
+              96
+            ]
+          ],
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "hinata_last_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "rpg-walk/hinata.png",
+          "source_rects": [
+            [
+              32,
+              0,
+              64,
+              32
+            ],
+            [
+              64,
+              0,
+              96,
+              32
+            ],
+            [
+              32,
+              0,
+              64,
+              32
+            ],
+            [
+              0,
+              0,
+              32,
+              32
+            ]
+          ],
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "hinata_last_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "swipe",
+          "label": "Back step",
+          "source": "rpg-walk/hinata.png",
+          "source_rects": [
+            [
+              32,
+              96,
+              64,
+              128
+            ],
+            [
+              64,
+              96,
+              96,
+              128
+            ],
+            [
+              32,
+              96,
+              64,
+              128
+            ],
+            [
+              0,
+              96,
+              32,
+              128
+            ]
+          ],
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "hinata_last_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "type": "sailor-moon",
+      "color": "transformed",
+      "label": "Sailor Moon",
+      "family": "Sailor Moon",
+      "movement_orientation": "right",
+      "source_format": "rpg-walk-sheet",
+      "behavior": {
+        "starting_state": "sitIdle",
+        "speed": 2,
+        "transitions": {
+          "sitIdle": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "swipe",
+            "standRight"
+          ],
+          "walkRight": [
+            "sitIdle",
+            "walkRight",
+            "walkLeft",
+            "runRight"
+          ],
+          "walkLeft": [
+            "sitIdle",
+            "walkLeft",
+            "walkRight",
+            "runLeft"
+          ],
+          "runRight": [
+            "sitIdle",
+            "walkRight",
+            "runRight",
+            "runLeft"
+          ],
+          "runLeft": [
+            "sitIdle",
+            "walkLeft",
+            "runLeft",
+            "runRight"
+          ],
+          "swipe": [
+            "sitIdle"
+          ],
+          "standRight": [
+            "sitIdle"
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "label": "Idle",
+          "source": "rpg-walk/sailor-moon.png",
+          "source_rects": [
+            [
+              512,
+              21,
+              544,
+              53
+            ]
+          ],
+          "duration_ms": [
+            250
+          ],
+          "file": "sailor-moon_transformed_idle.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 1
+        },
+        {
+          "name": "walk",
+          "label": "Walk",
+          "source": "rpg-walk/sailor-moon.png",
+          "source_rects": [
+            [
+              512,
+              85,
+              544,
+              117
+            ],
+            [
+              544,
+              85,
+              576,
+              117
+            ],
+            [
+              512,
+              85,
+              544,
+              117
+            ],
+            [
+              480,
+              85,
+              512,
+              117
+            ]
+          ],
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "sailor-moon_transformed_walk.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "walk_fast",
+          "label": "Run",
+          "source": "rpg-walk/sailor-moon.png",
+          "source_rects": [
+            [
+              512,
+              85,
+              544,
+              117
+            ],
+            [
+              544,
+              85,
+              576,
+              117
+            ],
+            [
+              512,
+              85,
+              544,
+              117
+            ],
+            [
+              480,
+              85,
+              512,
+              117
+            ]
+          ],
+          "duration_ms": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "file": "sailor-moon_transformed_walk_fast.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "stand",
+          "label": "Front step",
+          "source": "rpg-walk/sailor-moon.png",
+          "source_rects": [
+            [
+              512,
+              21,
+              544,
+              53
+            ],
+            [
+              544,
+              21,
+              576,
+              53
+            ],
+            [
+              512,
+              21,
+              544,
+              53
+            ],
+            [
+              480,
+              21,
+              512,
+              53
+            ]
+          ],
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "sailor-moon_transformed_stand.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
+        },
+        {
+          "name": "swipe",
+          "label": "Back step",
+          "source": "rpg-walk/sailor-moon.png",
+          "source_rects": [
+            [
+              512,
+              117,
+              544,
+              149
+            ],
+            [
+              544,
+              117,
+              576,
+              149
+            ],
+            [
+              512,
+              117,
+              544,
+              149
+            ],
+            [
+              480,
+              117,
+              512,
+              149
+            ]
+          ],
+          "duration_ms": [
+            150,
+            150,
+            150,
+            150
+          ],
+          "file": "sailor-moon_transformed_swipe.p3a",
+          "width": 32,
+          "height": 32,
+          "frames": 4
         }
       ]
     }

@@ -92,3 +92,18 @@ LZ4 transport uses LZ4 1.10.0 by Yann Collet and contributors under
 BSD-2-Clause. Its source archive is SHA-256 pinned, and its unmodified library
 notice is preserved in `assets/update/LZ4-LICENSE.txt`, RomFS and release ZIPs.
 HC compression runs during host packaging; the console only decodes frames.
+
+Doki Doki RPG uses Goldfang's walking and side-view actor sheets for Team
+Salvato's Monika, Sayori, Natsuki and Yuri. Selected cells, source URLs, hashes
+and adaptation details are preserved in `assets/characters/sources.json` and
+the character notices. The artist pages do not establish a separate formal
+artwork license; Pet3DS's GPL code license does not relicense those images.
+
+MC also uses Goldfang's RPG actor sheet and world walking block. Hinata uses
+geminidrake's RPG Maker VX edit featuring The Last's outfit, with character
+rights retained by Masashi Kishimoto and the original owners. Sailor Moon uses
+MangaHybrid's RPG Maker VX sprites; only Usagi's transformed Scout block is
+exported. Naoko Takeuchi / PNP, Toei Animation and other original rights holders
+retain their character/artwork rights. Artist attribution, RPG Maker source
+references, image hashes and processing details are preserved in the character
+notices and source manifest.

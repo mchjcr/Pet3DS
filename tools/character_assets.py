@@ -3,7 +3,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from collections import deque
 import hashlib
-from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -351,6 +350,107 @@ def cozy_variant(entry):
                             "source": entry["file"], "images": frames, "duration_ms": durations}]}
 
 
+def ddlc_rpg_variant(entry):
+    world = Image.open(ASSETS / "source" / entry["world_file"]).convert("RGBA")
+    battle = Image.open(ASSETS / "source" / entry["battle_file"]).convert("RGBA")
+    assert world.size == (576, 384) and battle.height == 384 and battle.width in (576, 577)
+    x = entry["world_x"]
+    y = entry.get("world_y", 0)
+    # Goldfang follows RPG Maker's 3-frame, 4-direction walking blocks and
+    # side-view actor layout. Only the named actions below are exported.
+    records = (
+        ("idle", "Idle", world, entry["world_file"], 48, [(x + 48, y)], 250),
+        ("walk", "Walk", world, entry["world_file"], 48, [(x + i * 48, y + 96) for i in (1, 2, 1, 0)], 150),
+        ("walk_fast", "Run", world, entry["world_file"], 48, [(x + i * 48, y + 96) for i in (1, 2, 1, 0)], 90),
+        ("stand", "Front step", world, entry["world_file"], 48, [(x + i * 48, y) for i in (1, 2, 1, 0)], 150),
+        ("lie", "Sleep", battle, entry["battle_file"], 64, [(i * 64, 320) for i in (3, 4, 5)], 220),
+        ("swipe", "Celebrate", battle, entry["battle_file"], 64, [(i * 64, 256) for i in (3, 4, 5)], 160),
+        ("walldig", "Guard", battle, entry["battle_file"], 64, [(i * 64, 64) for i in (0, 1, 2)], 180),
+        ("jump", "Dodge", battle, entry["battle_file"], 64, [(i * 64, 64) for i in (6, 7, 8)], 140),
+        ("with_ball", "Item", battle, entry["battle_file"], 64, [(i * 64, 192) for i in (6, 7, 8)], 180),
+        ("land", "Hurt", battle, entry["battle_file"], 64, [(i * 64, 64) for i in (3, 4, 5)], 180),
+        ("wallnap", "Spell", battle, entry["battle_file"], 64, [(i * 64, 192) for i in (3, 4, 5)], 180),
+        ("run", "Attack", battle, entry["battle_file"], 64, [(i * 64, 128) for i in (3, 4, 5)], 140),
+    )
+    animations = []
+    for action, label, sheet, source, cell, origins, duration in records:
+        images, rects = [], []
+        for left, top in origins:
+            rect = (left, top, left + cell, top + cell)
+            frame = sheet.crop(rect)
+            # Side-view battle actors face left. Walking row 2 faces right.
+            if sheet is battle:
+                frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            frame = frame.resize((32, 32), Image.Resampling.NEAREST)
+            frame.putalpha(frame.getchannel("A").point(lambda alpha: 255 if alpha >= 128 else 0))
+            bounds = frame.getchannel("A").getbbox()
+            assert bounds, (entry["color"], action)
+            canvas = Image.new("RGBA", (32, 32))
+            canvas.alpha_composite(frame, (0, 32 - bounds[3]))
+            images.append(canvas)
+            rects.append(rect)
+        animations.append({"name": action, "label": label, "source": source,
+                           "source_rects": rects, "source_flip": sheet is battle,
+                           "images": images, "duration_ms": [duration] * len(images)})
+    variant = directional_variant(entry, animations, "ddlc-rpg")
+    variant["character"] = entry["character"]
+    variant["behavior"]["transitions"].update({"swipe": ["sitIdle", "idleWithBall"],
+                                                "idleWithBall": ["sitIdle"]})
+    return variant
+
+
+def rpg_walk_variant(entry):
+    sheet = Image.open(ASSETS / "source" / entry["file"]).convert("RGBA")
+    assert sheet.size == tuple(entry["sheet_size"])
+    x, y = entry["origin"]
+    animations = []
+    for action, label, row, columns, duration in (
+        ("idle", "Idle", 0, (1,), 250),
+        ("walk", "Walk", 2, (1, 2, 1, 0), 150),
+        ("walk_fast", "Run", 2, (1, 2, 1, 0), 90),
+        ("stand", "Front step", 0, (1, 2, 1, 0), 150),
+        ("swipe", "Back step", 3, (1, 2, 1, 0), 150),
+    ):
+        frames, rects = [], []
+        for column in columns:
+            left, top = x + column * 32, y + row * 32
+            rect = (left, top, left + 32, top + 32)
+            frame = sheet.crop(rect)
+            if "background" in entry:
+                # Remove the edge-connected page matte. Sailor Moon's green
+                # matte distinguishes background from her white costume.
+                background = tuple(entry["background"])
+                pixels = frame.load()
+                queue = deque([(i, j) for i in range(32) for j in (0, 31)] +
+                              [(i, j) for j in range(32) for i in (0, 31)])
+                seen = set()
+                while queue:
+                    i, j = queue.popleft()
+                    if (i, j) in seen or not (0 <= i < 32 and 0 <= j < 32):
+                        continue
+                    seen.add((i, j))
+                    if pixels[i, j][:3] != background:
+                        continue
+                    pixels[i, j] = (0, 0, 0, 0)
+                    queue.extend(((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)))
+                if entry.get("background_enclosed"):
+                    # This sheet reserves the matte green for background,
+                    # including pockets enclosed by Usagi's pigtails and arms.
+                    frame.putdata([(0, 0, 0, 0) if pixel[:3] == background else pixel
+                                   for pixel in frame.get_flattened_data()])
+            frame.putalpha(frame.getchannel("A").point(lambda alpha: 255 if alpha >= 128 else 0))
+            bounds = frame.getchannel("A").getbbox()
+            assert bounds, (entry["species"], action)
+            canvas = Image.new("RGBA", (32, 32))
+            canvas.alpha_composite(frame, (0, 32 - bounds[3]))
+            frames.append(canvas)
+            rects.append(rect)
+        animations.append({"name": action, "label": label, "source": entry["file"],
+                           "source_rects": rects, "images": frames,
+                           "duration_ms": [duration] * len(frames)})
+    return directional_variant(entry, animations, "rpg-walk-sheet")
+
+
 def character_variants():
     manifest = json.loads((ASSETS / "sources.json").read_text())
     ensure_sources(manifest)
@@ -361,6 +461,8 @@ def character_variants():
     variants += [baked_variant(entry) for entry in manifest["baked_characters"]]
     variants += [miku_style_variant(entry) for entry in manifest["miku_styles"]]
     variants += [cozy_variant(entry) for entry in manifest.get("cozy_characters", [])]
+    variants += [ddlc_rpg_variant(entry) for entry in manifest.get("ddlc_rpg_characters", [])]
+    variants += [rpg_walk_variant(entry) for entry in manifest.get("rpg_walk_characters", [])]
     order = [tuple(pair) for pair in manifest["catalogue_order"]]
     keys = [(v["type"], v["color"]) for v in variants]
     if len(set(order)) != len(order) or set(keys) != set(order):

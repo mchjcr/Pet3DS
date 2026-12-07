@@ -40,8 +40,8 @@ the package fixtures used by the subsequent ARM and reload checks.
 ```
 
 Installer tests run production C code with AddressSanitizer and
-UndefinedBehaviorSanitizer. They cover all 870 fixed animation selections,
-132 variant profiles, older configurations, three pets across both screens,
+UndefinedBehaviorSanitizer. They cover all 940 fixed animation selections,
+139 variant profiles, older configurations, three pets across both screens,
 stock panels, backups, restoration, and interrupted-operation recovery.
 Backup-retention regressions cover per-region limits, failed activation,
 journal-close failures, completed recovery, failed deletion/retry and preserving
@@ -104,3 +104,11 @@ v1.0.9 3DSX update/install/reopen trial succeeded. This confirms that transport
 and activation path, with qualitative performance feedback. Exact timings, a
 separate compressed CIA installation, and exhaustive interruption coverage
 remain pending; the standard release branding has different artifact hashes.
+
+The local character candidate (versioned 1.0.9 during development) was reviewed
+on the user’s console: MC, Hinata and transformed Sailor Moon worked, with a
+green-matte transparency issue in frontal Sailor Moon poses. The exact candidate
+hash and report are recorded in the CIA hardware file. v1.0.10 corrects all exact
+matte-green pixels, including enclosed pockets, and verifies costume whites.
+That final release binary has host validation; a separate final-binary console
+test is not claimed.

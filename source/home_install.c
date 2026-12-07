@@ -716,7 +716,7 @@ const char *homeApplyOptions(const Pet *pets, unsigned count, uint64_t operation
         (battery && !writeBattery(region, count != 0))) return "Could not generate the patch";
     if (codeChanged(region) && !requireRestart()) return "Could not record the required HOME engine restart";
     FileData credits = {0};
-    valid = readFile("romfs:/home/PET-CREDITS.txt", &credits, 65536) &&
+    valid = readFile("romfs:/home/PET-CREDITS.txt", &credits, HOME_MAX_CREDITS) &&
             writeFile(STAGE "/PET-CREDITS.txt", credits.data, credits.size);
     free(credits.data);
     if (!valid || !journalWrite(&operation)) return "Could not save the installation";

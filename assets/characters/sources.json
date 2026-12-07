@@ -1354,6 +1354,38 @@
     "cozy/food_sprites_0.png": {
       "url": "https://opengameart.org/sites/default/files/food_sprites_0.png",
       "sha256": "ca91bcd497ce680213c0c14debf738cc7f9f455a6125a60e36c2ac0a644d0cae"
+    },
+    "ddlc-rpg/world.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e994dd8-c49f-43ea-8b73-a21aef0de3a7/dbz3o7r-468f5744-05bb-4671-ba09-dff46aaaeae7.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZTk5NGRkOC1jNDlmLTQzZWEtOGI3My1hMjFhZWYwZGUzYTcvZGJ6M283ci00NjhmNTc0NC0wNWJiLTQ2NzEtYmEwOS1kZmY0NmFhYWVhZTcucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.mltpCkel32B-0YEym5sixJhHhNxybxydihR1CRJflh8",
+      "sha256": "6395bee2d59d13e7abfb7f2a5b36dd7ccb5322aa12423840a5f6d65b19d9d1bd"
+    },
+    "ddlc-rpg/monika.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e994dd8-c49f-43ea-8b73-a21aef0de3a7/dbz3oas-9fb82b76-4e11-417d-ba14-d7ef75947df3.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZTk5NGRkOC1jNDlmLTQzZWEtOGI3My1hMjFhZWYwZGUzYTcvZGJ6M29hcy05ZmI4MmI3Ni00ZTExLTQxN2QtYmExNC1kN2VmNzU5NDdkZjMucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.fipUNRX2TXHuGjKvq5PM4qj-LFdjAOT4AZPyq464Vfg",
+      "sha256": "a3ebbb723674290751f369d9f3c3efa01cbc26eb9f94a7104a251702eb9a1709"
+    },
+    "ddlc-rpg/sayori.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e994dd8-c49f-43ea-8b73-a21aef0de3a7/dbz3oo1-ff6ec5a0-1f61-4375-a488-7cc2ea3f0fbb.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZTk5NGRkOC1jNDlmLTQzZWEtOGI3My1hMjFhZWYwZGUzYTcvZGJ6M29vMS1mZjZlYzVhMC0xZjYxLTQzNzUtYTQ4OC03Y2MyZWEzZjBmYmIucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.ymPQnn3rZJadS17j9l-5b1ZZ_LsyV6N17Nb1KlJaF44",
+      "sha256": "511a7dc97a30ec1a8426e14ab19aa18d487ef84e81ae381c857a8e55210cbaf7"
+    },
+    "ddlc-rpg/natsuki.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e994dd8-c49f-43ea-8b73-a21aef0de3a7/dbz3olk-0e1b3b32-c5e5-41d9-b123-421b82e9c52b.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZTk5NGRkOC1jNDlmLTQzZWEtOGI3My1hMjFhZWYwZGUzYTcvZGJ6M29say0wZTFiM2IzMi1jNWU1LTQxZDktYjEyMy00MjFiODJlOWM1MmIucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.l_ZrKvOgp6oyD9shvGGUGQKqsSeg0awX7E5IWi_4t3k",
+      "sha256": "1b78ee63795c3725d1456a91bb1169a848bc103ba97bbde0636c669c93e3f838"
+    },
+    "ddlc-rpg/yuri.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e994dd8-c49f-43ea-8b73-a21aef0de3a7/dbz3qik-3003389b-454d-4f05-8a18-41a39c2ab523.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZTk5NGRkOC1jNDlmLTQzZWEtOGI3My1hMjFhZWYwZGUzYTcvZGJ6M3Fpay0zMDAzMzg5Yi00NTRkLTRmMDUtOGExOC00MWEzOWMyYWI1MjMucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.9h18f8rXtR0S0aqbZxhQ5BIG_efkGZ5DHxsF8zfwrcU",
+      "sha256": "e73d2f265d59ea86fce3c64a2b71838d91f87d569ac2ead273cc87568bf30075"
+    },
+    "ddlc-rpg/mc.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e994dd8-c49f-43ea-8b73-a21aef0de3a7/dbz3r7g-c2ccbab2-279f-406a-a4c6-24546e8609fe.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZTk5NGRkOC1jNDlmLTQzZWEtOGI3My1hMjFhZWYwZGUzYTcvZGJ6M3I3Zy1jMmNjYmFiMi0yNzlmLTQwNmEtYTRjNi0yNDU0NmU4NjA5ZmUucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.O9WjLGj5apArhcnpeL83N3dy8Sm5sUplaHzAaqE_Tp8",
+      "sha256": "b1ac50495285136483d9c1cf645732b380df54f765337623b58f3bd1ce992b1e"
+    },
+    "rpg-walk/hinata.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/d64ba61c-28f7-4478-aba0-5ecd81c50a0f/d9kayb0-c5c2dbbe-0750-4afd-9f1a-872ebce48481.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9kNjRiYTYxYy0yOGY3LTQ0NzgtYWJhMC01ZWNkODFjNTBhMGYvZDlrYXliMC1jNWMyZGJiZS0wNzUwLTRhZmQtOWYxYS04NzJlYmNlNDg0ODEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.QNLKqHL5tTCcqRASWwZ9311uy6aM2tc7OSz5-ZxNwNs",
+      "sha256": "6c677ce5ec1ef21f94a998b295290780a4b585777c526aae58025bfdb9ad4140"
+    },
+    "rpg-walk/sailor-moon.png": {
+      "url": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/6a9ead18-0e2b-4834-9dba-b8d647de0271/d6aflvj-98dd4d26-e840-45a4-bebe-7baad42754a9.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi82YTllYWQxOC0wZTJiLTQ4MzQtOWRiYS1iOGQ2NDdkZTAyNzEvZDZhZmx2ai05OGRkNGQyNi1lODQwLTQ1YTQtYmViZS03YmFhZDQyNzU0YTkucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.uzDDZXcVhBPsAqSK4Qurvn6SnyB3ewhd25eCc4GV6lk",
+      "sha256": "77968504602a471e072fed999a8244b7ad540987bd1bee4d1c27ba9e668310bb"
     }
   },
   "miku": {
@@ -1518,6 +1550,34 @@
     [
       "bun",
       "cream"
+    ],
+    [
+      "doki-doki-rpg",
+      "monika"
+    ],
+    [
+      "doki-doki-rpg",
+      "sayori"
+    ],
+    [
+      "doki-doki-rpg",
+      "natsuki"
+    ],
+    [
+      "doki-doki-rpg",
+      "yuri"
+    ],
+    [
+      "doki-doki-rpg",
+      "mc"
+    ],
+    [
+      "hinata",
+      "last"
+    ],
+    [
+      "sailor-moon",
+      "transformed"
     ]
   ],
   "djinn_sheet": {
@@ -1982,6 +2042,114 @@
         32,
         48
       ]
+    }
+  ],
+  "pixel_sources": {
+    "rpg-world": "https://www.deviantart.com/goldfang/art/Doki-Doki-RPG-Sprite-sheet-1-724085847",
+    "rpg-monika": "https://www.deviantart.com/goldfang/art/Monika-Battle-Sprite-Sheet-724085956",
+    "rpg-sayori": "https://www.deviantart.com/goldfang/art/Sayori-Sprite-Sheet-724086433",
+    "rpg-natsuki": "https://www.deviantart.com/goldfang/art/Natsuki-Sprite-Sheet-724086344",
+    "rpg-yuri": "https://www.deviantart.com/goldfang/art/Yuri-Sprite-Sheet-724088828",
+    "mc": "https://www.deviantart.com/goldfang/art/MC-Sprite-Sheet-724089724",
+    "hinata": "https://www.deviantart.com/geminidrake/art/RPG-Maker-VX-Sprite---Hinata-Hyuga-578298924",
+    "sailor-moon": "https://www.deviantart.com/mangahybrid/art/RPG-Maker-VX-Sailor-Moon-Sprites---New-Version-380321407"
+  },
+  "ddlc_rpg_characters": [
+    {
+      "species": "doki-doki-rpg",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "color": "monika",
+      "character": "Monika",
+      "world_file": "ddlc-rpg/world.png",
+      "battle_file": "ddlc-rpg/monika.png",
+      "world_x": 0,
+      "speed": 2
+    },
+    {
+      "species": "doki-doki-rpg",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "color": "sayori",
+      "character": "Sayori",
+      "world_file": "ddlc-rpg/world.png",
+      "battle_file": "ddlc-rpg/sayori.png",
+      "world_x": 144,
+      "speed": 2
+    },
+    {
+      "species": "doki-doki-rpg",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "color": "natsuki",
+      "character": "Natsuki",
+      "world_file": "ddlc-rpg/world.png",
+      "battle_file": "ddlc-rpg/natsuki.png",
+      "world_x": 432,
+      "speed": 2
+    },
+    {
+      "species": "doki-doki-rpg",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "color": "yuri",
+      "character": "Yuri",
+      "world_file": "ddlc-rpg/world.png",
+      "battle_file": "ddlc-rpg/yuri.png",
+      "world_x": 288,
+      "speed": 2
+    },
+    {
+      "species": "doki-doki-rpg",
+      "label": "Doki Doki RPG",
+      "family": "Doki Doki",
+      "color": "mc",
+      "character": "MC",
+      "world_file": "ddlc-rpg/world.png",
+      "battle_file": "ddlc-rpg/mc.png",
+      "world_x": 0,
+      "world_y": 192,
+      "speed": 2
+    }
+  ],
+  "rpg_walk_characters": [
+    {
+      "species": "hinata",
+      "label": "Hinata",
+      "family": "Naruto",
+      "color": "last",
+      "file": "rpg-walk/hinata.png",
+      "sheet_size": [
+        96,
+        128
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "speed": 2
+    },
+    {
+      "species": "sailor-moon",
+      "label": "Sailor Moon",
+      "family": "Sailor Moon",
+      "color": "transformed",
+      "file": "rpg-walk/sailor-moon.png",
+      "sheet_size": [
+        890,
+        1786
+      ],
+      "origin": [
+        480,
+        21
+      ],
+      "background": [
+        120,
+        195,
+        128
+      ],
+      "speed": 2,
+      "background_enclosed": true
     }
   ]
 }

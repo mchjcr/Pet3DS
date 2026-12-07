@@ -41,7 +41,9 @@ void uiColorLabel(unsigned variant, char *text, unsigned size) {
         {"paint_beige", "Beige paint"}, {"paint_brown", "Brown paint"},
         {"venus", "Venus / Flint"}, {"mars", "Mars / Forge"},
         {"jupiter", "Jupiter / Gust"}, {"mercury", "Mercury / Fizz"},
-        {"classic", "Miku'n POP"}, {"retro", "Retro"}, {"shimeji", "Shimeji"}
+        {"classic", "Miku'n POP"}, {"retro", "Retro"}, {"shimeji", "Shimeji"},
+        {"monika", "Monika"}, {"sayori", "Sayori"}, {"natsuki", "Natsuki"}, {"yuri", "Yuri"},
+        {"mc", "MC"}, {"last", "The Last"}, {"transformed", "Transformed"}
     };
     const char *key = VARIANTS[variant].color;
     const char *label = key;

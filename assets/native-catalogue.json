@@ -12343,5 +12343,734 @@
       ]
     },
     "climbs": false
+  },
+  {
+    "type": "doki-doki-rpg",
+    "color": "monika",
+    "frames": 37,
+    "unique_frames": 30,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "doki-doki-rpg",
+    "color": "sayori",
+    "frames": 37,
+    "unique_frames": 21,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "doki-doki-rpg",
+    "color": "natsuki",
+    "frames": 37,
+    "unique_frames": 25,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "doki-doki-rpg",
+    "color": "yuri",
+    "frames": 37,
+    "unique_frames": 21,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "doki-doki-rpg",
+    "color": "mc",
+    "frames": 37,
+    "unique_frames": 21,
+    "texture_bytes": 65576,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "lie": [
+        "sitIdle",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "lie",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "lie": [
+        "sitIdle"
+      ],
+      "swipe": [
+        "sitIdle",
+        "idleWithBall"
+      ],
+      "standRight": [
+        "sitIdle"
+      ],
+      "idleWithBall": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "hinata",
+    "color": "last",
+    "frames": 17,
+    "unique_frames": 9,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
+  },
+  {
+    "type": "sailor-moon",
+    "color": "transformed",
+    "frames": 17,
+    "unique_frames": 9,
+    "texture_bytes": 32808,
+    "texture_format": "RGBA5551",
+    "states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight",
+        "swipe"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft",
+        "swipe"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight",
+        "swipe"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle",
+        "swipe"
+      ]
+    },
+    "source_states": {
+      "sitIdle": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "swipe",
+        "standRight"
+      ],
+      "walkRight": [
+        "sitIdle",
+        "walkRight",
+        "walkLeft",
+        "runRight"
+      ],
+      "walkLeft": [
+        "sitIdle",
+        "walkLeft",
+        "walkRight",
+        "runLeft"
+      ],
+      "runRight": [
+        "sitIdle",
+        "walkRight",
+        "runRight",
+        "runLeft"
+      ],
+      "runLeft": [
+        "sitIdle",
+        "walkLeft",
+        "runLeft",
+        "runRight"
+      ],
+      "swipe": [
+        "sitIdle"
+      ],
+      "standRight": [
+        "sitIdle"
+      ]
+    },
+    "climbs": false
   }
 ]

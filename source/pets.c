@@ -219,6 +219,9 @@ bool configLoad(Pet *pets, unsigned *count) {
         valid = loadedCount < MAX_PETS &&
                 fields == (legacy ? 4 : version3 ? 7 : 6) && scale >= 1 && scale <= 2 && automatic <= 1 && screen <= 1 && tilt <= 1;
         if (!valid) break;
+        // Retired packs are omitted while the remaining saved pets still load.
+        if (!strcmp(species, "doki-doki") ||
+            (!strcmp(species, "miku") && !strcmp(color, "8bit"))) continue;
         bool found = false;
         for (unsigned v = 0; v < VARIANT_COUNT && !found; v++) {
             const Variant *variant = &VARIANTS[v];

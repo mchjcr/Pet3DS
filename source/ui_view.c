@@ -4,6 +4,7 @@
 #include "app_version.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #define RGB(r, g, b) ((uint32_t)(r) | (uint32_t)(g) << 8 | (uint32_t)(b) << 16 | 0xFF000000u)
 static const uint32_t INK = RGB(23, 42, 57), MUTED = RGB(94, 113, 125);
@@ -142,7 +143,7 @@ static void card(const UiState *ui, const UiCanvas *c, UiHit hit) {
         snprintf(label, sizeof(label), colors > 1 ? "%u colors" : "%u color", colors);
         text(c, (UiRect){hit.rect.x + 52, hit.rect.y + 24, 86, 13}, 0.34f, MUTED, uiSpeciesGroup(variant), UI_TEXT_LEFT);
         if (colors > 1) {
-            snprintf(label, sizeof(label), "%u styles", colors);
+            snprintf(label, sizeof(label), !strcmp(uiSpeciesGroup(variant), "Doki Doki") ? "%u characters" : "%u styles", colors);
             text(c, (UiRect){hit.rect.x + 52, hit.rect.y + 38, 86, 12}, 0.32f, DEEP_ACCENT, label, UI_TEXT_LEFT);
         }
     }
@@ -154,7 +155,8 @@ static void editor(const UiState *ui, const UiCanvas *c) {
     c->thumbnail(c->context, ui->draft.variant, (UiRect){20, 48, 48, 32});
     char color[80];
     uiColorLabel(ui->draft.variant, color, sizeof(color));
-    text(c, (UiRect){120, 36, 152, 11}, 0.34f, MUTED, "Color", UI_TEXT_CENTER);
+    text(c, (UiRect){120, 36, 152, 11}, 0.34f, MUTED,
+         !strcmp(uiSpeciesGroup(ui->draft.variant), "Doki Doki") ? "Character" : "Color", UI_TEXT_CENTER);
     text(c, (UiRect){120, 49, 152, 32}, 0.49f, INK, color, UI_TEXT_CENTER);
     text(c, (UiRect){12, 86, 296, 12}, 0.35f, MUTED, "Screen", UI_TEXT_LEFT);
     text(c, (UiRect){12, 130, 296, 11}, 0.34f, MUTED, "Behavior", UI_TEXT_LEFT);

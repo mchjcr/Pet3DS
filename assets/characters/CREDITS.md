@@ -169,3 +169,63 @@ in v1.0.5; their original rights remain separate from the code license.
 
 Source URLs and SHA-256 hashes are pinned in `sources.json`. Bowl, coral and food
 stay in place, including with tilt enabled; no walking animation is fabricated.
+
+## Doki Doki RPG
+
+**Doki Doki RPG** artwork is by **Goldfang**, featuring Team Salvato's Monika,
+Sayori, Natsuki and Yuri:
+
+- [Walking sheet](https://www.deviantart.com/goldfang/art/Doki-Doki-RPG-Sprite-sheet-1-724085847)
+- [Monika](https://www.deviantart.com/goldfang/art/Monika-Battle-Sprite-Sheet-724085956)
+- [Sayori](https://www.deviantart.com/goldfang/art/Sayori-Sprite-Sheet-724086433)
+- [Natsuki](https://www.deviantart.com/goldfang/art/Natsuki-Sprite-Sheet-724086344)
+- [Yuri](https://www.deviantart.com/goldfang/art/Yuri-Sprite-Sheet-724088828)
+
+Pet3DS uses the right-facing 48-pixel walking row and selected 64-pixel
+side-view actor poses, mirrored into its right-facing convention. Cells are
+reduced to 32 × 32 and aligned at the bottom. Natsuki's source has one extra
+padding column outside the 576-pixel actor grid. All four provide Idle, Walk,
+Run, Front step, Sleep, Celebrate, Guard, Dodge, Item, Hurt, Spell and Attack.
+The last actions animate their supplied poses; they do not create a combat
+system, item inventory or spell effects. Fixed actions animate in place.
+Automatic movement can also choose sleep, celebration, front steps and item
+poses. These RPG characters do not climb walls.
+
+The public artist pages do not establish a separate formal artwork license.
+The artwork retains its original rights and is not relicensed under Pet3DS's
+GPL code license. Exact image URLs and SHA-256 hashes are pinned in
+`sources.json`; only the selected images are included in generated assets.
+
+## MC, Hinata and Sailor Moon
+
+**MC** joins Doki Doki RPG, using Goldfang's
+[MC Sprite Sheet](https://www.deviantart.com/goldfang/art/MC-Sprite-Sheet-724089724)
+and the lower-left 48-pixel walking block of the already pinned world sheet.
+It uses the same twelve actions and registration as the other Doki Doki RPG
+characters. Doki Doki Literature Club character rights remain with Team Salvato;
+Goldfang is credited for these fan-made RPG sprites.
+
+**Hinata Hyuga** uses geminidrake's
+[RPG Maker VX sprite](https://www.deviantart.com/geminidrake/art/RPG-Maker-VX-Sprite---Hinata-Hyuga-578298924),
+featuring the outfit from **The Last**. The artist credits Masashi Kishimoto
+for Hinata and identifies the work as an edited sprite, with hair/eye-color
+inspiration credited on the linked source page. Original character and RPG
+Maker-derived artwork retain their owners' rights.
+
+**Sailor Moon / Usagi Tsukino, transformed** uses MangaHybrid's
+[RPG Maker VX Sailor Moon sprites](https://www.deviantart.com/mangahybrid/art/RPG-Maker-VX-Sailor-Moon-Sprites---New-Version-380321407).
+The source asks for attribution and references RPG Maker VX resources/tools.
+Sailor Moon character rights belong to Naoko Takeuchi / PNP and associated
+rights holders, including Toei Animation. Pet3DS crops only the first transformed
+Scout block on the green matte at `(480, 21)`; civilian forms and the rest of the cast are not
+exported into the catalogue or animation assets.
+
+Hinata and Sailor Moon retain their 32 × 32 cells, with right-facing walking
+row 2 and bottom-baseline alignment. The renderer mirrors this direction when
+moving left. Each exposes Idle, Walk, Run, Front step and Back step. Run uses
+faster walking; Front/Back step animate the respective source walking rows in
+place. No attack/sleep sprites are invented. Sailor Moon's page matte is removed
+for every exact green-matte pixel, including enclosed hair/arm pockets; costume
+whites are preserved. Source URLs and image hashes are pinned in `sources.json`.
+These artist pages do not establish a separate formal license for all derived
+artwork; the sprites are not relicensed under Pet3DS's GPL code license.

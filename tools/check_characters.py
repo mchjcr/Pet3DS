@@ -32,6 +32,9 @@ GROUPS = (
     (("miku", "retro"), ("miku", "shimeji"), ("miku", "classic")),
     (("fishbowl", "blue"), ("coral", "pink"), ("cupcake", "pink")),
     (("bun", "cream"), ("coral", "gray"), ("miku", "classic")),
+    (("doki-doki-rpg", "monika"), ("doki-doki-rpg", "sayori"), ("miku", "classic")),
+    (("doki-doki-rpg", "natsuki"), ("doki-doki-rpg", "yuri"), ("miku", "classic")),
+    (("doki-doki-rpg", "mc"), ("hinata", "last"), ("sailor-moon", "transformed")),
 )
 
 DJINN_CHECK = r'''
@@ -103,7 +106,57 @@ MIKU_CHECK = r'''
                 animationFree(&pet.animation);
             }
         }
-        assert(checked == 18);
+        assert(checked == 25);
+        return 0;
+    }
+'''
+
+PIXEL_CHECK = r'''
+    if (!strcmp(argv[1], "pixel-packs")) {
+        unsigned checked = 0;
+        for (unsigned v = 0; v < VARIANT_COUNT; v++) {
+            bool doki = !strcmp(VARIANTS[v].species, "doki-doki-rpg");
+            bool walkers = !strcmp(VARIANTS[v].species, "hinata") || !strcmp(VARIANTS[v].species, "sailor-moon");
+            if (!doki && !walkers) continue;
+            checked++;
+            assert(VARIANTS[v].animationCount == (doki ? 12 : 5));
+            for (unsigned screen = 0; screen <= 1; screen++)
+            for (unsigned scale = 1; scale <= 2; scale++)
+            for (unsigned action = 0; action < VARIANTS[v].animationCount; action++) {
+                Pet pet = {.variant=v, .action=action, .scale=scale,
+                           .automatic=0, .screen=screen, .tilt=1};
+                assert(petLoad(&pet) && pet.profile.speed > 0 && !pet.profile.nextCount[PET_CLIMB]);
+                pet.motion.x = 90;
+                for (unsigned frame = 0; frame < 180; frame++) {
+                    assert(petUpdate(&pet, 0.05f, screen ? 400 : 320, frame % 2 ? 1 : -1));
+                    assert(pet.motion.x == 90 && pet.motion.y == 0);
+                    assert(pet.currentAnimation == action && !pet.motion.tiltDriven);
+                    assert(pet.motion.frame < pet.animation.frameCount);
+                }
+                animationFree(&pet.animation);
+            }
+        }
+        assert(checked == 7);
+        Pet pets[MAX_PETS] = {0};
+        unsigned count = 0;
+        FILE *file = fopen("sdmc:/3ds/Pet3DS/pets.cfg", "w");
+        assert(file);
+        fputs("PET3DS 3\nmiku 8bit walk 1 1 0 1\ndoki-doki monika idle 1 1 0 1\n"
+              "doki-doki-rpg yuri lie 2 0 1 0\n", file);
+        assert(!fclose(file));
+        assert(configLoad(pets, &count) && count == 1);
+        assert(!strcmp(VARIANTS[pets[0].variant].species, "doki-doki-rpg"));
+        assert(!strcmp(VARIANTS[pets[0].variant].color, "yuri"));
+        assert(pets[0].scale == 2 && !pets[0].automatic && pets[0].screen == 1 && !pets[0].tilt);
+        assert(!strcmp(ANIMATIONS[VARIANTS[pets[0].variant].firstAnimation + pets[0].action].name, "lie"));
+        assert(configSave(pets, count));
+        animationFree(&pets[0].animation);
+        file = fopen("sdmc:/3ds/Pet3DS/pets.cfg", "w");
+        assert(file);
+        fputs("PET3DS 3\nmiku 8bit idle 1 1 0 1\ndoki-doki sayori idle 1 1 0 1\n", file);
+        assert(!fclose(file));
+        count = 0;
+        assert(configLoad(pets, &count) && count == 0);
         return 0;
     }
 '''
@@ -129,7 +182,7 @@ def main():
     catalogue = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
     expected = {pair for group in GROUPS for pair in group}
     added = {(v["type"], v["color"]): v for v in catalogue if "family" in v}
-    assert set(added) == expected and len(catalogue) == 132
+    assert set(added) == expected and len(catalogue) == 139
     assert not any("family" in v for v in catalogue[:95]), "Original catalogue indices changed"
     for pair, variant in added.items():
         count = 0
@@ -162,7 +215,39 @@ def main():
         else:
             assert variant["behavior"]["speed"] > 0
             assert variant["movement_orientation"] == "right"
-        if "source_format" in variant:
+        if variant.get("source_format") == "ddlc-rpg":
+            counts = [a["frames"] for a in variant["animations"]]
+            assert len(counts) == 12
+            assert counts[:3] == [1, 4, 4]
+            assert variant["movement_orientation"] == "right"
+            assert "climbWallLeft" not in variant["behavior"]["transitions"]
+            for animation in variant["animations"]:
+                assert len(animation["source_rects"]) == animation["frames"]
+                assert all(duration > 0 and duration % 10 == 0 for duration in animation["duration_ms"])
+                if pair[0] == "doki-doki-rpg":
+                    packed = (ROOT / "romfs/pets" / animation["file"]).read_bytes()
+                    start = 12 + animation["frames"] * 2
+                    for frame in range(animation["frames"]):
+                        image = Image.frombytes("RGBA", (32, 32), packed[start+frame*4096:start+(frame+1)*4096])
+                        assert image.getchannel("A").getbbox()[3] == 32, (pair, animation["name"])
+        elif variant.get("source_format") == "rpg-walk-sheet":
+            assert [a["name"] for a in variant["animations"]] == ["idle", "walk", "walk_fast", "stand", "swipe"]
+            assert [a["frames"] for a in variant["animations"]] == [1, 4, 4, 4, 4]
+            assert "climbWallLeft" not in variant["behavior"]["transitions"]
+            for animation in variant["animations"]:
+                data = (ROOT / "romfs/pets" / animation["file"]).read_bytes()
+                start = 12 + animation["frames"] * 2
+                for frame in range(animation["frames"]):
+                    image = Image.frombytes("RGBA", (32, 32), data[start+frame*4096:start+(frame+1)*4096])
+                    assert image.getchannel("A").getbbox()[3] == 32
+                    assert image.getpixel((31, 0))[3] == 0
+                    if pair[0] == "sailor-moon":
+                        assert not any(pixel == (120, 195, 128, 255) for pixel in image.get_flattened_data()), "Enclosed background remains"
+                        source = Image.open(ROOT / "assets/characters/source" / animation["source"]).convert("RGBA")
+                        original = source.crop(tuple(animation["source_rects"][frame]))
+                        whites = lambda picture: sum(pixel == (255, 255, 255, 255) for pixel in picture.get_flattened_data())
+                        assert whites(image) == whites(original), "Costume whites lost"
+        elif "source_format" in variant and variant["family"] != "Doki Doki":
             assert [a["name"] for a in variant["animations"]] == ["idle", "walk", "walk_fast"]
             counts = [a["frames"] for a in variant["animations"]]
             if variant["source_format"].startswith("miku-"):
@@ -194,7 +279,7 @@ def main():
         config.parent.mkdir(parents=True)
         source = temp / "check.c"
         source.write_text(HARNESS.replace('    const char *error = NULL;',
-                                         '    const char *error = NULL;\n' + DJINN_CHECK + MIKU_CHECK, 1))
+                                         '    const char *error = NULL;\n' + DJINN_CHECK + MIKU_CHECK + PIXEL_CHECK, 1))
         binary = temp / "check"
         files = ["pets.c", "behavior.c", "home_options.c", "storage.c", "home_install.c"]
         subprocess.run(["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-g", "-fsanitize=address,undefined",
@@ -202,6 +287,7 @@ def main():
                         *[str(ROOT / "source" / name) for name in files], "-o", str(binary)], check=True)
         subprocess.run([str(binary), "djinn-idle"], cwd=temp, check=True)
         subprocess.run([str(binary), "miku-directions"], cwd=temp, check=True)
+        subprocess.run([str(binary), "pixel-packs"], cwd=temp, check=True)
         titles = {name: profile["title"] for name, profile in json.loads((ROOT / "assets/home-profiles.json").read_text()).items()}
         for region in ("USA", "EUR", "JPN"):
             for number, group in enumerate(GROUPS):
@@ -214,6 +300,7 @@ def main():
                 subprocess.run([str(binary), command, operation], cwd=temp, check=True)
                 package = output / region / f"group-{number + 1}"
                 shutil.copytree(sd / "luma/titles" / titles[region], package, dirs_exist_ok=True)
+                assert (package / "PET-CREDITS.txt").read_bytes() == (staged_romfs() / "home/PET-CREDITS.txt").read_bytes()
                 machine = Machine(package, region)
                 assert machine.count == 3
                 stationary = [i for i, profile in enumerate(machine.profiles) if profile.speed == 0]

@@ -202,6 +202,25 @@
         "Disabled Luma-setting enablement on hardware",
         "Offline, cancellation and sleep/HOME interruption cases"
       ]
+    },
+    {
+      "artifact": "Pet3DS.cia (local character candidate)",
+      "version": "1.0.9",
+      "release": "local-characters-20261207",
+      "cia_sha256": "04eb50b70f899b16785f6992985cc31bd5a39d3571e32200aa6ea8c2ba60d7e1",
+      "date": "2026-12-07",
+      "confirmed_by": "mchjcr",
+      "status": "character_smoke_test_with_transparency_issue",
+      "setup": "Installed the development character CIA using the local FBI QR; user reviewed MC, Hinata and transformed Sailor Moon",
+      "checks": [
+        "User reported the other additions worked correctly and authorized release publication after the transparency correction"
+      ],
+      "issues": [
+        "Green background remained enclosed by Sailor Moon hair in frontal poses"
+      ],
+      "pending": [
+        "The corrected v1.0.10 release binary has not been separately console-tested"
+      ]
     }
   ]
 }

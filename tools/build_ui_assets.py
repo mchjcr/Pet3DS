@@ -10,7 +10,7 @@ from PIL import Image
 from build_assets import ROOT
 
 GROUP_ORDER = ["VS Code Pets", "Pokemon", "Digimon", "Golden Sun", "Hatsune Miku",
-               "Kirby", "Mario", "Sonic", "Zelda", "Aquarium", "Kawaii food"]
+               "Kirby", "Mario", "Sonic", "Zelda", "Doki Doki", "Naruto", "Sailor Moon", "Aquarium", "Kawaii food"]
 FAMILY_ORDER = {"Mario": ["mario", "luigi", "yoshi"], "Sonic": ["sonic", "tails", "knuckles"]}
 
 LABELS = {
@@ -30,6 +30,8 @@ LABELS = {
     "knuckles": "Knuckles", "yoshi": "Yoshi", "mario": "Mario", "luigi": "Luigi",
     "link": "Link", "agumon": "Agumon", "gabumon": "Gabumon",
     "fishbowl": "Fish bowl", "coral": "Coral", "cupcake": "Cupcake", "bun": "Sweet bun",
+    "doki-doki-rpg": "Doki Doki RPG",
+    "hinata": "Hinata", "sailor-moon": "Sailor Moon",
 }
 
 

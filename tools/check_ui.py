@@ -98,7 +98,7 @@ int main(void) {
     uiCommand(&ui,UI_COMMIT,0);
     assert(!ui.dirty && ui.count==2 && ui.pets[0].animation.pixels==unchangedPixels);
     uiCommand(&ui,UI_TAB_CATALOGUE,0);
-    assert(uiItemCount(&ui)==UI_SPECIES_COUNT && UI_SPECIES_COUNT==58);
+    assert(uiItemCount(&ui)==UI_SPECIES_COUNT && UI_SPECIES_COUNT==61);
     hitboxes(&ui);
     snapshot(&ui,"catalog");
     uiCommand(&ui,UI_PICK_CARD,1);
@@ -268,7 +268,39 @@ int main(void) {
         uiCommand(&ui,UI_PICK_CARD,i);
         assert(ui.mode==UI_EDITOR && ui.draft.animation.frameCount>0);
         const char *species=UI_SPECIES[i].key;
-        if(!strcmp(species,"djinn")) {
+        if(!strcmp(species,"doki-doki-rpg")) {
+            const char *characters[] = {"Monika", "Sayori", "Natsuki", "Yuri", "MC"};
+            unsigned actions = 12;
+            unsigned first = ui.draft.variant;
+            assert(UI_SPECIES[i].count == 5);
+            for(unsigned character=0;character<5;character++) {
+                char label[64];uiColorLabel(ui.draft.variant,label,sizeof(label));
+                assert(!strcmp(label,characters[character]));
+                assert(!ui.draft.profile.nextCount[PET_CLIMB]);
+                uiCommand(&ui,UI_MODE_FIXED,0);
+                unsigned seen=0;
+                for(unsigned action=0;action<actions;action++) {
+                    assert(ui.draft.action == action);
+                    seen++;
+                    uiCommand(&ui,UI_ANIMATION_NEXT,0);
+                }
+                assert(seen == actions && ui.draft.action == 0);
+                char name[64];snprintf(name,sizeof(name),"edit-%s-%u",species,character);
+                snapshot(&ui,name);
+                uiCommand(&ui,UI_COLOR_NEXT,0);
+            }
+            assert(ui.draft.variant == first);
+        } else if(!strcmp(species,"hinata") || !strcmp(species,"sailor-moon")) {
+            const char *labels[] = {"Idle", "Walk", "Run", "Front step", "Back step"};
+            assert(UI_SPECIES[i].count == 1 && !ui.draft.profile.nextCount[PET_CLIMB]);
+            uiCommand(&ui,UI_MODE_FIXED,0);
+            for(unsigned action=0;action<5;action++) {
+                assert(!strcmp(uiAnimationLabel(&ui.draft),labels[action]));
+                uiCommand(&ui,UI_ANIMATION_NEXT,0);
+            }
+            assert(ui.draft.action == 0);
+            char name[64];snprintf(name,sizeof(name),"edit-%s",species);snapshot(&ui,name);
+        } else if(!strcmp(species,"djinn")) {
             assert(!strcmp(uiAnimationLabel(&ui.draft),"Idle"));
             snapshot(&ui,"edit-djinn");
             uiCommand(&ui,UI_COLOR_NEXT,0);
@@ -450,7 +482,7 @@ def main():
         subprocess.run([str(binary)], cwd=temp, check=True)
         variants = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
         order = json.loads((ROOT / "build/ui-catalogue-order.json").read_text())
-        group_names = ["VS Code Pets", "Pokemon", "Digimon", "Golden Sun", "Hatsune Miku", "Kirby", "Mario", "Sonic", "Zelda", "Aquarium", "Kawaii food"]
+        group_names = ["VS Code Pets", "Pokemon", "Digimon", "Golden Sun", "Hatsune Miku", "Kirby", "Mario", "Sonic", "Zelda", "Doki Doki", "Naruto", "Sailor Moon", "Aquarium", "Kawaii food"]
         assert list(dict.fromkeys(row["group"] for row in order)) == group_names
         assert [row["species"] for row in order[:27]] == list(dict.fromkeys(v["type"] for v in variants[:95]))
         assert sorted(index for row in order for index in row["variants"]) == list(range(len(variants)))

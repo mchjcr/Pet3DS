@@ -6,7 +6,7 @@ private build inputs. Both CIA and 3DSX are included in each release.
 
 Set the final version in `include/app_version.h` before building; remove the
 `-dev` suffix for a public release. The app, launcher descriptions and CIA
-metadata all derive from this header. The example below assumes the next stable version, `1.0.9`.
+metadata all derive from this header. The example below assumes the next stable version, `1.0.10`.
 
 ```sh
 .venv/bin/python tools/setup_cia_tools.py
@@ -21,8 +21,8 @@ release files:
 
 ```sh
 .venv/bin/python -m pip install -r requirements-release.txt
-.venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.9
-.venv/bin/python tools/check_release.py --version v1.0.9
+.venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.10
+.venv/bin/python tools/check_release.py --version v1.0.10
 ```
 
 Use a new version tag for each release and match it to `include/app_version.h`. The
@@ -31,7 +31,7 @@ hash match the package. Files are written to `build/releases/<version>/`; this
 directory must not already exist.
 
 Publish the twelve root files for a compressed stable release: `Pet3DS.cia`,
-`Pet3DS-UI.3dsx`, `Pet3DS-UI.smdh`, `Pet3DS-update.txt`, `Pet3DS-v1.0.9.zip`,
+`Pet3DS-UI.3dsx`, `Pet3DS-UI.smdh`, `Pet3DS-update.txt`, `Pet3DS-v1.0.10.zip`,
 `Pet3DS.unistore`, `fbi-qr.png`, `download-qr.png`, `Pet3DS.cia.gz` and
 `Pet3DS-UI.3dsx.gz`, `Pet3DS.cia.lz4` and `Pet3DS-UI.3dsx.lz4`. Raw assets and the v1 manifest remain available to older
 clients; new clients read both raw and compressed size/hash metadata from GitHub. The manifest and standalone

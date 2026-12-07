@@ -7,9 +7,13 @@ Animated pets and characters for the Nintendo 3DS HOME Menu. Choose and preview
 up to three pets across both screens, then tap **Apply** to install them.
 CIA and 3DSX include the same engine and share your saved selection.
 
-The current release, **v1.0.9**, includes **58 species, 132 variants and
-870 animation choices**: VS Code Pets, Pokemon, Golden Sun Djinns, Hatsune Miku,
-Kirby, Mario, Sonic, Zelda, Digimon, aquarium decorations and kawaii food.
+The current release, **v1.0.10**, includes **61 species, 139 variants and
+940 animation choices**: VS Code Pets, Pokemon, Golden Sun Djinns, Hatsune Miku,
+Kirby, Mario, Sonic, Zelda, Digimon, Doki Doki RPG, Hinata, Sailor Moon,
+aquarium decorations and kawaii food. Doki Doki RPG offers Monika, Sayori,
+Natsuki, Yuri and MC with twelve actions each. Hinata and transformed Sailor
+Moon have five actions with directional walking. Miku retains Miku'n POP,
+Retro and Shimeji styles.
 Moving pets support automatic behavior, fixed animations and optional tilt
 control. Cats, squirrels and Totoro can climb the left edge. The fish bowl
 animates in place; coral and food stay stationary.

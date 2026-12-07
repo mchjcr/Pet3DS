@@ -327,6 +327,10 @@ def main():
     native.mkdir(parents=True, exist_ok=True)
     variants = json.loads((ROOT / "assets/catalogue.json").read_text())["variants"]
     records = [build_variant(variant, native, speeds) for variant in variants]
+    expected_names = {f"{variant['type']}_{variant['color']}" for variant in variants}
+    for path in native.iterdir():
+        if path.suffix in (".p3p", ".p3t") and path.stem not in expected_names:
+            path.unlink()
     (ROOT / "assets/native-catalogue.json").write_text(json.dumps(records, indent=2) + "\n")
     credits = (ROOT / "assets/vscode-pets/CREDITS.md").read_text()
     credits += "\n" + (ROOT / "assets/vscode-pets/LICENSE").read_text()
@@ -347,6 +351,10 @@ def main():
     credits += (ROOT / "assets/characters/source/kirby/README.md").read_text()
     credits += "\nRetro Miku source README:\n"
     credits += (ROOT / "assets/characters/source/miku-retro/README.md").read_text()
+    credits_limit = int(re.search(r"#define HOME_MAX_CREDITS (\d+)u",
+                                 (ROOT / "include/home_install.h").read_text())[1])
+    if len(credits.encode("utf-8")) > credits_limit:
+        raise ValueError("Bundled character credits exceed the HOME installer limit")
     (output / "PET-CREDITS.txt").write_text(credits)
     print(f"Native engine {code_size}/2560 bytes, {len(records)} native profiles with species state graphs")
 
