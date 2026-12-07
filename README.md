@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/code-GPL--3.0-blue.svg)](LICENSE)
 
 Animated pets and characters for the Nintendo 3DS HOME Menu. Choose and preview
-up to three pets across both screens, then tap **Apply** to install them.
+up to three pets across both screens, then tap **Apply** to install them. 
 CIA and 3DSX include the same engine and share your saved selection.
 
 The current release, **v1.0.10**, includes **61 species, 139 variants and
