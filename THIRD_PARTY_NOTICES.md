@@ -18,7 +18,8 @@ Release builds contain processed sprites and a HOME template derived from
 Nintendo HOME USA version 30720 resources. These resources retain their owners'
 rights. Nintendo originals and locally imported source sprites are excluded
 from the source repository. Building locally requires supplying compatible
-original files and the VS Code Pets extension assets as described in the README.
+original files and the VS Code Pets extension assets as described in
+[building from source](https://github.com/mchjcr/Pet3DS/blob/main/docs/building.md).
 
 Battery support is based on [R-YaTian/3ds-battery-patches](https://github.com/R-YaTian/3ds-battery-patches),
 release r9, with credits to nowrep, LittleFIve233, Trademarked69, James-Makoto
@@ -56,7 +57,7 @@ art remains credited to HAL Laboratory/Nintendo and SEGA/Sonic Team.
 Agumon/Gabumon use dannyphang/digimon-up-sprites, whose source credits the
 artwork to Bandai Namco. Original Digimon rights are retained. These source
 projects' code licenses do not relicense their game-derived artwork.
-See [additional character notices](assets/characters/CREDITS.md) for source
+See [additional character notices](https://github.com/mchjcr/Pet3DS/blob/main/assets/characters/CREDITS.md) for source
 terms, attribution and adaptations. Full selected SpriteCollab credit records
 are included in generated `PET-CREDITS.txt`; original source files are excluded
 from Git and verified by the pinned hashes in `assets/characters/sources.json`.
@@ -64,12 +65,12 @@ from Git and verified by the pinned hashes in `assets/characters/sources.json`.
 
 Fish-bowl artwork by Blake Speers / Volcano of Bears, coral by pezleha, and cute
 food by cwendeku are sourced from OpenGameArt under CC0. Credits and pinned source
-records are included in [character notices](assets/characters/CREDITS.md).
+records are included in [character notices](https://github.com/mchjcr/Pet3DS/blob/main/assets/characters/CREDITS.md).
 
 The updater links Mbed TLS 3.6.5 under Apache-2.0. Its source archive is pinned in
 `tools/setup_update_tls.py`; the full license is included in RomFS. The Mozilla CA
 bundle distributed by curl is included under MPL-2.0. See
-[updater dependencies](assets/update/README.md) for source details and hashes.
+[updater dependencies](https://github.com/mchjcr/Pet3DS/blob/main/assets/update/README.md) for source details and hashes.
 
 The updater uses the MIT-licensed jsmn tokenizer by Serge Zaitsev. Its full license
 is included in the vendored header and packaged `JSMN-LICENSE.txt`. Update memory

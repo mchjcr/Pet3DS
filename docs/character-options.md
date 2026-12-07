@@ -1,7 +1,7 @@
 # Character candidates and directional artwork
 
-These samples were inspected for future additions. Miku, Charmander, Vulpix,
-Riolu and Lucario are included in v1.0.5. Jigglypuff, Snorlax, Mew and
+These samples preserve source research and future candidates. Miku, Charmander,
+Vulpix, Riolu and Lucario are already included. Jigglypuff, Snorlax, Mew and
 Mudkip remain research options.
 
 ## Golden Sun Djinns

@@ -4,32 +4,21 @@ These steps apply to both CIA and 3DSX. Pet3DS installs its HOME patch on the SD
 card when you tap **Apply**. Uninstalling the CIA or deleting the `.3dsx` does
 not remove that patch.
 
-## Save failed in v1.0.3
+## Save or Apply fails
 
-v1.0.3 was withdrawn after a console report that Save and Apply both
-failed to write the selection. These buttons share the HOME settings/pet
-configuration save step; the old message did not identify which file failed.
+Use the current release if you are still running v1.0.3, which had a saving bug
+fixed in v1.0.4. Current builds show the failing operation, file and filesystem
+error. Check SD free space and record the message before changing files.
+Keep `pets.cfg`, `home.cfg` and their `.bak` copies for diagnosis and recovery.
+Deleting the selection is not required to update the app.
 
-v1.0.4 checks existing directories first, uses a temporary
-file and backup for both configurations, and displays the failing operation,
-path and filesystem error. Its desktop regression passes, and mchjcr confirmed
-CIA saving on the affected console. The 3DSX uses the same corrected executable;
-its console saving and the corrected build's Apply still need confirmation.
-Keep existing configurations for diagnosis rather
-than deleting them to work around the failure. The fallback files are
-`/3ds/Pet3DS/home.cfg.bak` and `/3ds/Pet3DS/pets.cfg.bak`.
+## Stuck on Closing software
 
-## Stuck on Closing software after HOME → Close
-
-Earlier builds can wait indefinitely during graphics cleanup when closed from
-HOME. Use **START** inside the app to exit on v1.0.1. Version v1.0.2 corrects
-the shutdown wait in both CIA and 3DSX; update using FBI or Universal-Updater.
-The corrected path passed a desktop regression, and console confirmation of
-HOME → Close is still pending.
-
-If the console is already stuck, turn it off by holding POWER, then restart.
-If HOME starts normally, install the app update. If HOME itself fails to start,
-use the patch-disabling procedure below.
+Use **START** to exit inside the app. If already frozen, hold POWER to turn the
+console off, then restart. Early versions had a graphics cleanup wait corrected
+in v1.0.2; install the current release if using one of those builds. If the
+problem occurs on the current version, preserve a crash dump and report it.
+If HOME itself cannot start, follow the patch-disabling procedure below.
 
 ## If you can still open the app
 

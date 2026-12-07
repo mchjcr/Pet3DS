@@ -1,6 +1,6 @@
 # Miku source and adaptation
 
-Miku is included in the v1.0.5 catalogue. See
+Miku is included in the current catalogue. See
 [character behavior and validation](characters.md) and
 [bundled artwork credits](../assets/characters/CREDITS.md).
 
@@ -12,7 +12,7 @@ metadata and hashes are pinned in `assets/characters/sources.json`.
 
 ![The three selectable Miku styles](images/miku-styles-preview.png)
 
-The recommended candidate is the pixel artwork distributed by
+The integrated Miku'n POP style uses pixel artwork distributed by
 [MikuPet](https://github.com/CharlesWiiFlowers/MikuPet/tree/2976ad7085c38baf671fa4667046833b3872fa08/assets/characters/miku),
 originally from **Miku'n POP**, by **BYP Studio and Chaim Videogames**.
 It preserves Miku's silhouette and twin tails at Pet3DS's native 32 × 32 size.
@@ -21,8 +21,7 @@ The downloaded source contains 20 idle frames and three walking frames for each
 direction, with 100 ms frame durations. Cropping the original 64 × 100 cells to
 the common rectangle `(0, 36, 64, 100)` and reducing by exactly two with
 nearest-neighbor scaling produces 32 × 32 frames with binary transparency.
-This fits the existing frame budget. Only those supplied actions are confirmed;
-running could reuse walking with faster timing, as the current characters do.
+This fits the existing frame budget. Run reuses the supplied walking sequence with faster timing.
 
 A frame from
 [MikuShimeji](https://github.com/HayasakaAi-0204/MikuShimeji/tree/79eb0468b84c357553c9498c8674163f32509009)
@@ -51,4 +50,4 @@ The ignored `build/miku-research/` directory contains the downloaded files,
 32-pixel strips, animated previews and `miku-options-preview.png`.
 The samples record the initial research. Production assets now use the pinned
 files in `assets/characters/sources.json` and the conversion in
-`tools/character_assets.py` and are included in v1.0.5.
+`tools/character_assets.py` and are included in the app.

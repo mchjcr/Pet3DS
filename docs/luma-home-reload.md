@@ -1,67 +1,54 @@
 # Luma configuration and HOME reload
 
-Pet3DS checks Luma's game patching before Apply. If it is disabled and the
-reviewed SD configuration is writable, **Enable and apply** asks for explicit
-confirmation. It explains that other Luma patches will also load and one console
-restart is needed. **Back** leaves both Luma configuration and HOME untouched.
-Save alone never changes Luma.
+## Enable game patching
 
-The bounded editor supports INI format 3.0–3.16, rejects missing/duplicate or
-invalid fields, changes only the `enable_game_patching` value byte, preserves
-comments/other settings, and keeps `/luma/config.ini.pet3ds-backup`. It stages
-the new file and checks for concurrent edits before activation. A failed rename
-attempts rollback. A leftover `config.ini.pet3ds-old` blocks another edit and
-must be inspected for recovery; do not reboot without a valid `config.ini`.
-Missing, legacy binary, future-format, NAND-mode and unreviewed runtime
-configurations use manual boot-menu instructions instead of being rewritten.
+Before Apply, Pet3DS checks Luma's active game-patching setting. If it is disabled
+and a reviewed SD configuration is writable, **Enable and apply** asks for
+confirmation, explains that other Luma patches will also load, and requires one
+console restart. **Back** leaves the configuration and HOME untouched.
+Save alone does not change Luma.
 
-The active setting is separate from the saved INI. Enabling the saved option
-cannot update Luma's already-running loader; one reboot is necessary then.
-When patching is already active, successful Apply/Stock offers **Return to HOME**.
-Closing the dialog frees GPU/UI/RomFS resources, then sends `0x202` to subscribers.
-An unsuccessful notification shows instructions to restart the console.
+The INI editor supports formats 3.0–3.16. It changes only the
+`enable_game_patching` value, preserves other settings/comments and retains
+`/luma/config.ini.pet3ds-backup`. It stages the edit, checks for concurrent
+changes and attempts rollback if activation fails. Missing, legacy binary,
+future-format, NAND-mode and unreviewed runtime configurations use manual
+boot-menu instructions instead.
 
-This is the mechanism used in [Anemone's exit function](https://github.com/astronautlevel2/Anemone3DS/blob/a0118a0dd09617f963e168555c3e9615375207c7/source/main.c#L167).
-Anemone's `homebrew` flag only selects hardware reset on legacy homebrew without
-Luma's extension; modern Luma-hosted 3DSX uses the same notification as CIA.
-Pet3DS does not terminate HOME directly or write into its running memory.
-The first console test established that this strategy reloads resources while
-pet profiles stored in the executable can remain cached (see the correction below).
+A leftover `config.ini.pet3ds-old` blocks another edit and needs recovery
+inspection. Do not reboot without a valid `config.ini`. The saved INI and active
+loader setting are separate: changing the saved option takes effect on reboot.
 
-The first 1.0.7 test confirmed a coral color change but showed corrupted sprites
-after changing another pet. The saved selection and active patch were correct.
-The original engine read pet profiles from code-patched rodata, while the reload
-updated textures. A texture from a new species could therefore be indexed with
-the old size, atlas geometry and animation graph.
+## Restart or return to HOME
 
-In 1.0.8, each layout's `N_PetRuntime` resource also contains `HomeSettings` and
-all pet profiles. Its runtime grows from 3,572 to 4,280 bytes; the engine checks
-the USD1 section size before accessing the extension. The old settings address
-is unused. Pet selection changes now leave `code.ips` identical while replacing
-the profiles, frame mappings and textures together. ARM tests swap these
-resources in a running engine without changing its executable or old settings;
-new motion, geometry and UVs match a fresh launch, including with battery enabled.
+The first engine installation/upgrade, battery-code changes and restoring Stock
+require **Restart console**. Apply records
+`/3ds/Pet3DS/home-restart-pending.bin` when code changes. Accepting the restart
+requests `APT_HardwareResetAsync` after cleanup and clears the marker; cancelling
+retains it, and the next app launch reminds the user.
 
-The engine upgrade itself needs one full console restart. Apply records
-`/3ds/Pet3DS/home-restart-pending.bin` when the executable patch changes, and
-offers **Restart console** instead of **Return to HOME**. Accepting requests
-`APT_HardwareResetAsync` after cleanup, then clears the pending marker. Back
-cancels the restart request and retains the marker. Reopening Pet3DS reminds the
-user if that restart remains pending. After activating the new engine, pet-only
-changes use **Return to HOME**. Battery-code changes and restoring stock still
-require a console restart. The user confirmed the 1.0.8 development CIA activation and subsequent pet-only
-reload workflow on Luma 13.5. Separate 3DSX HOME-reload and interruption checks
-remain pending.
+After activating the v2 engine, pet-only changes leave its executable unchanged
+and replace profiles, animation mappings and textures together. **Return to HOME**
+releases UI/GPU/RomFS resources and publishes notification `0x202` to reload
+HOME resources. A failed notification falls back to restart instructions.
 
-Luma's internal config selectors are explicitly unstable. Runtime config/SD-mode
-queries and notification support are limited to reviewed Luma 13.0–13.5;
-unsupported versions retain the console-restart workflow. References:
+This follows [Anemone's exit notification](https://github.com/astronautlevel2/Anemone3DS/blob/a0118a0dd09617f963e168555c3e9615375207c7/source/main.c#L167).
+Pet3DS does not terminate HOME or write into its running memory. Modern
+Luma-hosted CIA and 3DSX use the same notification; the 3DSX path still needs a
+separate console reload test.
+
+## Compatibility and validation
+
+Runtime selectors/SD-mode queries are reviewed for Luma **13.0–13.5**;
+unsupported versions use console restarts. Internal selectors are unstable, so
+support must be reviewed before extending that range. References:
 [runtime selectors](https://github.com/LumaTeam/Luma3DS/blob/v13.5/k11_extension/source/svc/GetSystemInfo.c),
 [configuration schema](https://github.com/LumaTeam/Luma3DS/blob/v13.5/arm9/source/config.h).
 
-The user's FTP-read INI reports Luma 13.5, format 3.16, and patching enabled.
-No live configuration was edited during development. Host tests cover minimal
-edits, retained backups, malformed/duplicate inputs, rollback, SD/version guards,
-notification failures, and UI confirmation/cancellation/closing. The 1.0.8 development CIA pet-only reload passed on the console. Stock requires
-a full restart; disabled-setting enablement has host tests and still needs a
-separate console test.
+Host checks cover bounded INI edits, backups, malformed/duplicate inputs,
+rollback, configuration/version guards and notification failures. ARM reload
+checks compare new profiles/geometry/UVs with a fresh launch and reject the
+legacy resource ABI. The v1.0.8 development CIA activation and subsequent
+pet-only reload were confirmed on Luma 13.5. Enabling a disabled patching setting
+and additional interruption cases still need separate console coverage. See
+[hardware status](https://github.com/mchjcr/Pet3DS/blob/main/docs/validation.md#hardware-status).

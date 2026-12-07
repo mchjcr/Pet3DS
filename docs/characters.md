@@ -1,16 +1,15 @@
 # Additional characters
 
-The v1.0.6 development catalogue also adds **Fish bowl**, **Coral** (pink/gray),
+The current catalogue includes **Fish bowl**, **Coral** (pink/gray),
 **Cupcake** and **Sweet bun**, grouped under **Aquarium** and **Kawaii food**.
 The fish bowl retains nine swimming frames at the original timing; its connected
 white border matte is made transparent. Coral and food retain static source art.
 All five variants remain in place on either screen, in either size, with tilt
 disabled for movement. Previous variant indices and saved keys remain unchanged.
 Their CC0 sources and authors are listed in the [character credits](../assets/characters/CREDITS.md).
-This brings the development catalogue to 58 species, 132 variants and 870 animation choices.
+The complete catalogue contains 58 species, 132 variants and 870 animation choices.
 
-Pet3DS v1.0.5 adds the following characters to the existing VS Code
-Pets collection:
+The following characters join the original VS Code Pets collection:
 
 | Character | Variant | Animations |
 | --- | --- | --- |
@@ -42,8 +41,7 @@ Pets collection:
 | Agumon | Orange | Idle, walk, run |
 | Gabumon | Blue | Idle, walk, run |
 
-These additions bring the catalogue to **54 species, 127 variants and
-865 animation choices**. The original 95 variant indices are retained. Existing
+The original 95 variant indices are retained. Existing
 saved selections still load by species/color/action. Up to three pets can be
 mixed across the two screens; Pokemon and Miku automatic movement and tilt use the current engine.
 The new characters do not climb walls.
@@ -85,8 +83,8 @@ directional movement and use the same saved species key with distinct style
 keys. Previous `miku classic` selections still resolve to the original style.
 
 The visible catalogue is grouped as **VS Code Pets → Pokemon → Digimon →
-Golden Sun → Hatsune Miku → Kirby → Mario → Sonic → Zelda**. Original pets keep
-their previous order; Pokemon follow National Dex order. Other themes remain
+Golden Sun → Hatsune Miku → Kirby → Mario → Sonic → Zelda → Aquarium →
+Kawaii food**. Original pets keep their previous order; Pokemon follow National Dex order. Other themes remain
 together, with Mario/Luigi/Yoshi and Sonic/Tails/Knuckles in that order.
 `UI_VARIANTS` maps display positions to stored variant indices, so visual
 sorting and non-adjacent Miku styles do not rewrite existing selections.
@@ -135,6 +133,5 @@ the source frames and visually reviewed before enabling movement.
 See [inspected Djinn and Pokemon alternatives](character-options.md) for samples.
 
 Additional variant order is explicit in `assets/characters/sources.json`.
-New additions are appended, preserving the previous development catalogue's
-125 indices, including Miku. Each Pokemon exposes only actions available in
-its source; missing Pose or Nod animations are not fabricated.
+New additions are appended without renumbering existing saved variants. Each
+Pokemon exposes only actions available in its source; missing Pose or Nod animations are not fabricated.

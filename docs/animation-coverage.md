@@ -1,6 +1,10 @@
 # Animation coverage
 
-The audit checked 27 species, 95 variants, and 732 animations. All resources are present, and their frame counts match the engine profiles. The installer's fixed-mode test also loads all 732 selections.
+The current catalogue contains 58 species, 132 variants and 870 animation
+choices. The audit checks resource presence and frame counts against engine
+profiles; the installer checks all fixed-mode selections. The table below
+describes the original VS Code Pets species; see [additional characters](characters.md)
+for the rest of the catalogue.
 
 The production C engine ran for 20 virtual minutes per variant in automatic mode with tilt disabled. Observed animations match those reachable from each species' initial state.
 

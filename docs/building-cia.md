@@ -32,7 +32,8 @@ native `cc` and `c++` compilers.
 
 ## Build and inspect
 
-Supply the original HOME and extension resources as described in the README.
+Supply the original HOME and extension resources as described in
+[building from source](building.md).
 Then run:
 
 ```sh
@@ -41,10 +42,10 @@ make cia
 ```
 
 `make` builds the `.3dsx`; `make cia` builds it and creates `Pet3DS.cia`.
-The version is read from `include/app_version.h`. Development builds currently
-show `1.0.5-dev` in the app and launcher descriptions, with numeric CIA metadata
-`1.0.5`. Before a public release, set the final label in that header and rebuild
-both formats. Packaging rejects a stale executable or a mismatched `--version`.
+The version is read from `include/app_version.h`. Development labels append
+`-dev` in the app and launcher descriptions; CIA metadata uses the corresponding
+numeric version. Before a public release, set the final label in that header
+and rebuild both formats. Packaging rejects a stale executable or a mismatched `--version`.
 For packaging an already current build:
 
 ```sh
@@ -87,7 +88,8 @@ to the SD card and uses the existing `/3ds/Pet3DS/` configuration directory.
 
 The RSF grants direct SD read/write access and the services needed by the
 current app: APT, graphics, HID, configuration, power management, filesystem,
-and `am:u` for the HOME version query. It requests a 256 KiB stack and the
+`am:u` for HOME queries/CIA updates, `soc:U` for networking, `ac:u` for
+connection status and `ps:ps` for RNG. It requests a 256 KiB stack and the
 normal application memory layout. It does not request access to NAND archives;
 HOME version information is obtained through AM.
 
@@ -98,10 +100,7 @@ main thread priority, and stack size. Its report is `build/cia/validation.json`.
 Homebrew uses test signatures, so installation and execution require Luma3DS.
 Content integrity checks are separate from Nintendo signature validation.
 
-The released v1.0.1 CIA was confirmed on hardware by mchjcr on December 4, 2026:
-fresh FBI installation, launch from HOME, Apply, and pets visible after restart.
-The evidence is recorded in `assets/cia/hardware-validation.json` with the tested
-file's SHA-256. Build and inspection reports mark hardware validation as
-`confirmed` only when the version and hash match that record. Other builds use
-`not_recorded` until their own console test is recorded. Package inspection and
-user-confirmed console testing are reported separately.
+Build and inspection reports mark hardware validation as `confirmed` only when
+the version and SHA-256 match an entry in `assets/cia/hardware-validation.json`.
+Other builds use `not_recorded`; package inspection and console testing remain
+separate. See [current validation status](validation.md#hardware-status).

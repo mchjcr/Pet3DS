@@ -14,8 +14,8 @@ Enable **Enable game patching** in Luma's
 configuration: hold SELECT while turning on the console, enable the setting,
 and press START to save. Supported Luma SD configurations can also be enabled
 from Pet3DS after explicit confirmation, with a retained backup. Luma 13.0–13.5
-is reviewed for automatic configuration detection and HOME reload. If the option
-cannot be verified, update Luma before applying patches.
+is reviewed for automatic configuration detection and HOME reload. Other configurations use the manual boot-menu
+instructions; review [Luma compatibility](luma-home-reload.md).
 
 Hardware operation has been confirmed on New 3DS and Escorpion73849’s Old 3DS
 (o3DS). Standard and XL models use the same pixel
@@ -29,11 +29,6 @@ same saved selection, and provide Apply and Stock restoration.
 | --- | --- | --- |
 | `.cia` | FBI, from a direct QR or an SD card file | Pet3DS icon in HOME |
 | `.3dsx` | Universal-Updater or copy files to the SD card | Homebrew Launcher |
-
-**CIA v1.0.1 was confirmed on hardware by mchjcr on December 4, 2026.** After
-removing the earlier app and HOME patch, the user installed the CIA with FBI,
-opened it from HOME, completed Apply, and confirmed that the pets appeared
-after restarting the console.
 
 ## Option 1: CIA with FBI
 
@@ -113,22 +108,10 @@ the app does not replace the active HOME patch until you tap **Apply** again.
 **HOME → Close** uses the system's close flow; save first because the app cannot
 show its save/discard prompt during that closure.
 
-Version v1.0.2 corrects a graphics shutdown wait that could leave earlier builds
-stuck on **Closing software**. Install the updated CIA or 3DSX using your chosen
-method above. The fix passed desktop regression checks; HOME → Close still
-needs confirmation on hardware. On v1.0.1, use START to avoid the reported hang.
-
 ## Crashes or a HOME boot loop
 
-If Pet3DS still opens, tap **Stock** and restart. If HOME cannot load, turn the
-console off, hold **SELECT** at startup, uncheck **Enable game patching**, and
-press **START**. This stops the HOME patch from loading and temporarily disables
-patching for other titles too.
-
-For permanent removal, move `/luma/titles/0004003000008F02/` out of the active
-titles directory. Before opening Pet3DS again, also move any pending
-`/3ds/Pet3DS/home-operation.bin` journal so automatic recovery cannot restore an
-older patch. Keep your selection and backups. Follow the full
-[manual cleanup and recovery instructions](troubleshooting.md) before
-re-enabling game patching. Uninstalling the CIA or deleting the 3DSX alone does
-not remove the active HOME patch.
+If Pet3DS opens, tap **Stock** and restart. If HOME cannot load, hold **SELECT**
+at boot, disable **Enable game patching**, then press **START**. Follow the
+[recovery guide](troubleshooting.md) for regional paths, pending journals and
+manual cleanup before re-enabling patching. Uninstalling the app alone does
+not remove its HOME patch.

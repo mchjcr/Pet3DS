@@ -13,27 +13,13 @@ metadata all derive from this header. The example below assumes `1.0.8`.
 make cia
 .venv/bin/python tools/check_cia.py
 .venv/bin/python tools/check_3dsx.py
-.venv/bin/python tools/check_storage.py
-.venv/bin/python tools/check_romfs_stage.py
-.venv/bin/python tools/check_updates.py
-.venv/bin/python tools/check_update_worker.py
-.venv/bin/python tools/check_update_socket.py
-.venv/bin/python tools/check_update_install.py
-.venv/bin/python tools/check_update_auto.py
-.venv/bin/python tools/check_update_feed.py
-.venv/bin/python tools/check_luma.py
-.venv/bin/python tools/check_home_reload.py
-.venv/bin/python tools/check_update_stack.py
-.venv/bin/python tools/check_update_https.py
-.venv/bin/python tools/check_characters.py
-.venv/bin/python tools/check_home_install.py
-.venv/bin/python tools/check_home_native.py
-.venv/bin/python tools/check_home_region.py
-.venv/bin/python tools/check_battery_native.py
-.venv/bin/python tools/check_home_native.py --package build/native-check-EUR --region EUR
-.venv/bin/python tools/check_home_native.py --package build/native-check-JPN --region JPN
-.venv/bin/python tools/check_ui.py
-.venv/bin/python tools/check_ui_shutdown.py
+```
+
+Run the full [validation suite](validation.md) before packaging. Its ARM/reload
+checks depend on installer-generated fixtures. Then prepare and inspect the
+release files:
+
+```sh
 .venv/bin/python -m pip install -r requirements-release.txt
 .venv/bin/python tools/prepare_release.py --repository mchjcr/Pet3DS --version v1.0.8
 .venv/bin/python tools/check_release.py --version v1.0.8

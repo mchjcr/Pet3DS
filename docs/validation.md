@@ -1,0 +1,74 @@
+# Validation
+
+Run after [building the app](building.md). `check_home_install.py` generates
+the package fixtures used by the subsequent ARM and reload checks.
+
+```sh
+.venv/bin/python tools/check_home_install.py
+.venv/bin/python tools/check_storage.py
+.venv/bin/python tools/check_home_native.py
+.venv/bin/python tools/check_home_region.py
+.venv/bin/python tools/check_battery_native.py
+.venv/bin/python tools/check_home_native.py --package build/native-check-EUR --region EUR
+.venv/bin/python tools/check_home_native.py --package build/native-check-JPN --region JPN
+.venv/bin/python tools/check_home_native.py --package build/native-battery-check
+.venv/bin/python tools/check_home_native.py --package build/native-battery-check-JPN --region JPN
+.venv/bin/python tools/check_ui.py
+.venv/bin/python tools/check_ui_shutdown.py
+.venv/bin/python tools/check_ui_texture.py
+.venv/bin/python tools/check_native_atlas.py
+.venv/bin/python tools/check_characters.py
+.venv/bin/python tools/audit_animations.py
+.venv/bin/python tools/check_cia.py
+.venv/bin/python tools/check_3dsx.py
+.venv/bin/python tools/check_romfs_stage.py
+.venv/bin/python tools/check_updates.py
+.venv/bin/python tools/check_update_feed.py
+.venv/bin/python tools/check_update_auto.py
+.venv/bin/python tools/check_update_worker.py
+.venv/bin/python tools/check_update_install.py
+.venv/bin/python tools/check_update_https.py
+.venv/bin/python tools/check_update_socket.py
+.venv/bin/python tools/check_update_stack.py
+.venv/bin/python tools/check_luma.py
+.venv/bin/python tools/check_home_reload.py
+.venv/bin/python tools/check_home_reload.py --package build/native-battery-check
+```
+
+Installer tests run production C code with AddressSanitizer and
+UndefinedBehaviorSanitizer. They cover all 870 fixed animation selections,
+132 variant profiles, older configurations, three pets across both screens,
+stock panels, backups, restoration, and interrupted-operation recovery. ARM
+tests run the generated package and check state transitions, climbing, texture
+coordinates, drawing arguments, registers, the stack, and HOME touch independence.
+UI checks cover editing, cancellation, limits, pagination, unsaved exits, and
+matching drawn controls to touch regions. Desktop UI previews are generated in
+`build/ui-preview/`.
+The shutdown regression runs the production graphics cleanup with VBlank
+disabled, checks GPU completion before resource release, and covers START,
+partial initialization, and repeated cleanup.
+CIA checks compare the embedded executable and all packaged RomFS resources with the
+build inputs and inspect content hashes, SD permissions, services, and metadata.
+Updater checks cover release metadata, allowed download paths, HTTPS, background
+workers, cancellation, file replacement, CIA installation and rollback. Luma
+checks cover configuration detection, confirmation, minimal edits and backups.
+ARM resource-reload checks verify that new pet profiles, animation mappings and
+textures behave like a fresh launch without changing the loaded executable.
+
+## Hardware status
+
+Hardware testing has confirmed USA pets on Old and New 3DS, the CIA/FBI
+installation workflow, and CIA/3DSX self-update and reopening using development
+test artifacts. The v1.0.8 development CIA engine activation and subsequent
+pet-only HOME reload were confirmed on Luma 13.5. Hardware records identify the
+specific tested artifacts; these confirmations do not imply that every release
+binary or regional combination has been separately tested. See the
+[CIA hardware record](../assets/cia/hardware-validation.json) and
+[3DSX updater hardware record](../assets/update/3dsx-hardware-validation.json).
+
+Separate EUR/JPN console tests, 3DSX HOME reload, enabling a disabled Luma
+patching setting, update interruption scenarios, ×2 size and tilt still need
+dedicated hardware coverage. Detailed development results and crash analysis
+are in [HOME integration](home-integration.md) and
+[updater development notes](updater-development.md).
+
